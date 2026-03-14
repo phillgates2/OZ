@@ -1,0 +1,18 @@
+#ifndef GAME_CMD_GIVE_H
+#define GAME_CMD_GIVE_H
+
+///////////////////////////////////////////////////////////////////////////////
+
+class Give : public AbstractBuiltin
+{
+protected:
+    PostAction doExecute( Context& );
+
+public:
+    Give();
+    ~Give();
+};
+
+///////////////////////////////////////////////////////////////////////////////
+
+#endif // GAME_CMD_GIVE_H

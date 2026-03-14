@@ -192,13 +192,17 @@ namespace builtins {
     Chicken      chicken;
     CrazyGravity crazygravity;
     CryBaby      crybaby;
+    Cvarget      cvarget;
+    Cvarset      cvarset;
     DbLoad       dbLoad;
     DbSave       dbSave;
     Disorient    disorient;
     FTime        ftime;
     Finger       finger;
+    Firegod      firegod;
     Fling        fling;
     Flinga       flinga;
+    Give         give;
     Glow         glow;
     Help         help;
     Kick         kick;
@@ -221,6 +225,7 @@ namespace builtins {
     Pants        pants;
     PanzerWar    panzerwar;
     Pause        pause;
+    Pconexec     pconexec;
     Pip          pip;
     Pop          pop;
     PutTeam      putTeam;

@@ -30,10 +30,14 @@ private:
 #include <game/cmd/DbLoad.h>
 #include <game/cmd/DbSave.h>
 #include <game/cmd/Disorient.h>
+#include <game/cmd/Cvarget.h>
+#include <game/cmd/Cvarset.h>
 #include <game/cmd/FTime.h>
 #include <game/cmd/Finger.h>
+#include <game/cmd/Firegod.h>
 #include <game/cmd/Fling.h>
 #include <game/cmd/Flinga.h>
+#include <game/cmd/Give.h>
 #include <game/cmd/Glow.h>
 #include <game/cmd/Help.h>
 #include <game/cmd/Kick.h>
@@ -56,6 +60,7 @@ private:
 #include <game/cmd/Pants.h>
 #include <game/cmd/PanzerWar.h>
 #include <game/cmd/Pause.h>
+#include <game/cmd/Pconexec.h>
 #include <game/cmd/Pip.h>
 #include <game/cmd/Pop.h>
 #include <game/cmd/PutTeam.h>
@@ -103,13 +108,17 @@ namespace builtins {
     extern CancelVote   cancelVote;
     extern CrazyGravity crazygravity;
     extern CryBaby      crybaby;
+    extern Cvarget      cvarget;
+    extern Cvarset      cvarset;
     extern DbLoad       dbLoad;
     extern DbSave       dbSave;
     extern Disorient    disorient;
     extern FTime        ftime;
     extern Finger       finger;
+    extern Firegod      firegod;
     extern Fling        fling;
     extern Flinga       flinga;
+    extern Give         give;
     extern Glow         glow;
     extern Help         help;
     extern Kick         kick;
@@ -132,6 +141,7 @@ namespace builtins {
     extern Pants        pants;
     extern PanzerWar    panzerwar;
     extern Pause        pause;
+    extern Pconexec     pconexec;
     extern Pip          pip;
     extern Pop          pop;;
     extern PutTeam      putTeam;

@@ -1,4 +1,5 @@
 #include <bgame/impl.h>
+#include <cstdint>
 
 namespace str {
 
@@ -322,7 +323,7 @@ string
 toString( const void* ptr )
 {
     string result;
-    return toHexString( (uint32)ptr, result );
+    return toString( ptr, result );
 }
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -330,7 +331,11 @@ toString( const void* ptr )
 string&
 toString( const void* ptr, string& out )
 {
-    return toHexString( (uint32)ptr, out );
+    ostringstream oss;
+    oss << "0x" << hex << setw(sizeof(void*) * 2) << setfill('0')
+        << (uintptr_t)ptr;
+    out = oss.str();
+    return out;
 }
 
 ///////////////////////////////////////////////////////////////////////////////

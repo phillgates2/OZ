@@ -42,7 +42,7 @@ CXX.opt.PIC  = -fPIC
 CXX.opt.W    = -w #-Wall -Winvalid-pch -Wno-long-double -Wno-unknown-pragmas
 CXX.opt.g    = -g
 CXX.opt.pipe = -pipe
-CXX.opt.std  = -fno-exceptions -fno-rtti -fasm-blocks -fpascal-strings
+CXX.opt.std  = -fno-exceptions -fno-rtti -std=gnu++14 -fasm-blocks -fpascal-strings
 CXX.opt.vis  = -fvisibility=hidden
 
 CXX.ldopts.so = -bundle

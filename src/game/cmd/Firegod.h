@@ -1,0 +1,18 @@
+#ifndef GAME_CMD_FIREGOD_H
+#define GAME_CMD_FIREGOD_H
+
+///////////////////////////////////////////////////////////////////////////////
+
+class Firegod : public AbstractBuiltin
+{
+protected:
+    PostAction doExecute( Context& );
+
+public:
+    Firegod();
+    ~Firegod();
+};
+
+///////////////////////////////////////////////////////////////////////////////
+
+#endif // GAME_CMD_FIREGOD_H

@@ -1,0 +1,56 @@
+Subsystem: cgame
+Copied from noquarter: 11
+Copied from etoz: 4
+External new-path conflicts resolved with noquarter: 5
+Conflicts with existing OZ files kept as OZ (not overwritten): 42
+
+New-path conflicts (noquarter chosen):
+cg_crash.cpp
+cg_osfile.cpp
+cg_osfile.h
+cg_panelhandling.cpp
+cg_uid.cpp
+
+Existing OZ conflicts (kept OZ):
+cg_atmospheric.cpp
+cg_character.cpp
+cg_commandmap.cpp
+cg_consolecmds.cpp
+cg_debriefing.cpp
+cg_draw.cpp
+cg_drawtools.cpp
+cg_effects.cpp
+cg_ents.cpp
+cg_event.cpp
+cg_fireteamoverlay.cpp
+cg_fireteams.cpp
+cg_flamethrower.cpp
+cg_info.cpp
+cg_limbopanel.cpp
+cg_loadpanel.cpp
+cg_local.h
+cg_localents.cpp
+cg_main.cpp
+cg_marks.cpp
+cg_missionbriefing.cpp
+cg_multiview.cpp
+cg_newDraw.cpp
+cg_particles.cpp
+cg_players.cpp
+cg_playerstate.cpp
+cg_polybus.cpp
+cg_popupmessages.cpp
+cg_predict.cpp
+cg_public.h
+cg_scoreboard.cpp
+cg_servercmds.cpp
+cg_snapshot.cpp
+cg_sound.cpp
+cg_spawn.cpp
+cg_statsranksmedals.cpp
+cg_syscalls.cpp
+cg_trails.cpp
+cg_view.cpp
+cg_weapons.cpp
+cg_window.cpp
+tr_types.h

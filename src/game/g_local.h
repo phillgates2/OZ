@@ -6,6 +6,7 @@
 // g_local.h -- local definitions for game module
 
 #include <base/public.h>
+#include <stdint.h>
 #include <bgame/q_shared.h>
 #include <bgame/bg_public.h>
 #include <game/g_public.h>
@@ -1790,7 +1791,7 @@ extern	gentity_t		g_entities[];
 extern	gclient_t		g_clients[];
 extern g_campaignInfo_t g_campaigns[];
 
-#define	FOFS(x) ((int)&(((gentity_t *)0)->x))
+#define	FOFS(x) ((int)(intptr_t)&(((gentity_t *)0)->x))
 
 extern	vmCvar_t	g_OmniBotPath;
 extern	vmCvar_t	g_OmniBotEnable;

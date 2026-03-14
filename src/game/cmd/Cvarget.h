@@ -1,0 +1,18 @@
+#ifndef GAME_CMD_CVARGET_H
+#define GAME_CMD_CVARGET_H
+
+///////////////////////////////////////////////////////////////////////////////
+
+class Cvarget : public AbstractBuiltin
+{
+protected:
+    PostAction doExecute( Context& );
+
+public:
+    Cvarget();
+    ~Cvarget();
+};
+
+///////////////////////////////////////////////////////////////////////////////
+
+#endif // GAME_CMD_CVARGET_H

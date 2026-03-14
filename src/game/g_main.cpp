@@ -632,7 +632,7 @@ vmMain( int command, int arg0, int arg1, int arg2, int arg3, int arg4, int arg5,
 		{
 			static string msg;
 			if (ClientConnect( msg, arg0, (qboolean)arg1, (qboolean)arg2 ))
-				return (int)msg.c_str();
+				return static_cast<int>( reinterpret_cast<intptr_t>( msg.c_str() ) );
 			else
 				return 0;
 		}

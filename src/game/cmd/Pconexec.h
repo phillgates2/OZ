@@ -1,0 +1,18 @@
+#ifndef GAME_CMD_PCONEXEC_H
+#define GAME_CMD_PCONEXEC_H
+
+///////////////////////////////////////////////////////////////////////////////
+
+class Pconexec : public AbstractBuiltin
+{
+protected:
+    PostAction doExecute( Context& );
+
+public:
+    Pconexec();
+    ~Pconexec();
+};
+
+///////////////////////////////////////////////////////////////////////////////
+
+#endif // GAME_CMD_PCONEXEC_H

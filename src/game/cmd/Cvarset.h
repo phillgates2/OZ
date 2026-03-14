@@ -1,0 +1,18 @@
+#ifndef GAME_CMD_CVARSET_H
+#define GAME_CMD_CVARSET_H
+
+///////////////////////////////////////////////////////////////////////////////
+
+class Cvarset : public AbstractBuiltin
+{
+protected:
+    PostAction doExecute( Context& );
+
+public:
+    Cvarset();
+    ~Cvarset();
+};
+
+///////////////////////////////////////////////////////////////////////////////
+
+#endif // GAME_CMD_CVARSET_H

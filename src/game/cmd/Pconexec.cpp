@@ -1,0 +1,49 @@
+#include <bgame/impl.h>
+
+namespace cmd {
+
+///////////////////////////////////////////////////////////////////////////////
+
+Pconexec::Pconexec()
+    : AbstractBuiltin( "pconexec" )
+{
+    __usage << xvalue( "!" + _name ) << ' ' << xvalue( "PLAYER" ) << ' ' << xvalue( "COMMAND" ) << ' ' << _ovalue( "ARG" );
+    __descr << "Execute a command on the target player's console.";
+}
+
+///////////////////////////////////////////////////////////////////////////////
+
+Pconexec::~Pconexec()
+{
+}
+
+///////////////////////////////////////////////////////////////////////////////
+
+AbstractCommand::PostAction
+Pconexec::doExecute( Context& txt )
+{
+    if (txt._args.size() < 4)
+        return PA_USAGE;
+
+    Client* target;
+    if (lookupPLAYER( txt._args[1], txt, target ))
+        return PA_ERROR;
+
+    if (isHigherLevelError( *target, txt ))
+        return PA_ERROR;
+
+    string argument;
+    str::concatArgs( txt._args, argument, 3 );
+
+    trap_SendServerCommand( target->slot, va( "pconexec %s %s", txt._args[2].c_str(), argument.c_str() ) );
+
+    Buffer buf;
+    buf << _name << ": sent to " << xvalue( target->gentity.client->pers.netname ) << " -> " << xvalue( txt._args[2] ) << ' ' << xvalue( argument );
+    printCpm( txt._client, buf, true );
+
+    return PA_NONE;
+}
+
+///////////////////////////////////////////////////////////////////////////////
+
+} // namespace cmd
