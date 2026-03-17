@@ -3,6 +3,8 @@
 
 ///////////////////////////////////////////////////////////////////////////////
 
+#include <game/cmd/AbstractCommand.h>
+
 class AbstractBuiltin : public AbstractCommand
 {
 public:

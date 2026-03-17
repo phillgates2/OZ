@@ -1,4 +1,5 @@
 #include <bgame/impl.h>
+#include <game/AdvancedHitModel.h>
 
 namespace {
 
