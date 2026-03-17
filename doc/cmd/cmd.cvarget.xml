@@ -1,0 +1,29 @@
+<refentry id="cmd.cvarget">
+
+<refmeta>
+    <refentrytitle>cvarget</refentrytitle>
+    <manvolnum>1</manvolnum>
+</refmeta>
+
+<refnamediv>
+    <refname>cvarget</refname>
+    <refpurpose>get a player's CVAR value</refpurpose>
+</refnamediv>
+
+<refsynopsisdiv>
+    <cmdsynopsis>
+        <command>!cvarget</command>
+        <arg><replaceable>player</replaceable></arg>
+        <arg><replaceable>cvar</replaceable></arg>
+    </cmdsynopsis>
+</refsynopsisdiv>
+
+<refsection>
+<title>Description</title>
+<para>
+    <command>!cvarget</command>
+    requests the value of a CVAR from a target player.
+</para>
+</refsection>
+
+</refentry>

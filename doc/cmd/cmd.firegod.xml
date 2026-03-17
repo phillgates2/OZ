@@ -1,0 +1,30 @@
+<refentry id="cmd.firegod">
+
+<refmeta>
+    <refentrytitle>firegod</refentrytitle>
+    <manvolnum>1</manvolnum>
+</refmeta>
+
+<refnamediv>
+    <refname>firegod</refname>
+    <refpurpose>set player on fire with god mode</refpurpose>
+</refnamediv>
+
+<refsynopsisdiv>
+    <cmdsynopsis>
+        <command>!firegod</command>
+        <arg><replaceable>player</replaceable></arg>
+        <arg choice="opt"><replaceable>on|off</replaceable></arg>
+    </cmdsynopsis>
+</refsynopsisdiv>
+
+<refsection>
+<title>Description</title>
+<para>
+    <command>!firegod</command>
+    toggles fire-god mode for a target player.
+    Use the optional argument to force a specific state.
+</para>
+</refsection>
+
+</refentry>

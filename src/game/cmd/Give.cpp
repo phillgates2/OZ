@@ -1,4 +1,5 @@
 #include <bgame/impl.h>
+#include <game/cmd/Give.h>
 
 namespace cmd {
 
@@ -95,7 +96,7 @@ Give::Give()
     : AbstractBuiltin( "give" )
 {
     __usage << xvalue( "!" + _name ) << ' ' << xvalue( "PLAYER" ) << ' ' << xvalue( "ITEM" ) << ' ' << _ovalue( "ARG" );
-    __descr << "Give a player an item, ammo, health, weapons, keys, medal, xp, or skill bump.";
+    __descr << "Gives a player something...";
 }
 
 ///////////////////////////////////////////////////////////////////////////////

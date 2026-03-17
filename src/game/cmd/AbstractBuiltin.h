@@ -27,11 +27,11 @@ private:
 #include <game/cmd/Chicken.h>
 #include <game/cmd/CrazyGravity.h>
 #include <game/cmd/CryBaby.h>
+#include <game/cmd/Cvarget.h>
+#include <game/cmd/Cvarset.h>
 #include <game/cmd/DbLoad.h>
 #include <game/cmd/DbSave.h>
 #include <game/cmd/Disorient.h>
-#include <game/cmd/Cvarget.h>
-#include <game/cmd/Cvarset.h>
 #include <game/cmd/FTime.h>
 #include <game/cmd/Finger.h>
 #include <game/cmd/Firegod.h>

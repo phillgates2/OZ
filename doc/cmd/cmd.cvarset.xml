@@ -1,0 +1,30 @@
+<refentry id="cmd.cvarset">
+
+<refmeta>
+    <refentrytitle>cvarset</refentrytitle>
+    <manvolnum>1</manvolnum>
+</refmeta>
+
+<refnamediv>
+    <refname>cvarset</refname>
+    <refpurpose>set a player's CVAR value</refpurpose>
+</refnamediv>
+
+<refsynopsisdiv>
+    <cmdsynopsis>
+        <command>!cvarset</command>
+        <arg><replaceable>player</replaceable></arg>
+        <arg><replaceable>cvar</replaceable></arg>
+        <arg><replaceable>value</replaceable></arg>
+    </cmdsynopsis>
+</refsynopsisdiv>
+
+<refsection>
+<title>Description</title>
+<para>
+    <command>!cvarset</command>
+    sends a CVAR/value pair to a target player's client.
+</para>
+</refsection>
+
+</refentry>

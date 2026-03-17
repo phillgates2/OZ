@@ -8,7 +8,7 @@ Cvarget::Cvarget()
     : AbstractBuiltin( "cvarget" )
 {
     __usage << xvalue( "!" + _name ) << ' ' << xvalue( "PLAYER" ) << ' ' << xvalue( "CVAR" );
-    __descr << "Request a client cvar value from a target player.";
+    __descr << "Get player CVAR value.";
 }
 
 ///////////////////////////////////////////////////////////////////////////////

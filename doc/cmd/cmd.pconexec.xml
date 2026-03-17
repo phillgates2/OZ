@@ -1,0 +1,30 @@
+<refentry id="cmd.pconexec">
+
+<refmeta>
+    <refentrytitle>pconexec</refentrytitle>
+    <manvolnum>1</manvolnum>
+</refmeta>
+
+<refnamediv>
+    <refname>pconexec</refname>
+    <refpurpose>execute command in player console</refpurpose>
+</refnamediv>
+
+<refsynopsisdiv>
+    <cmdsynopsis>
+        <command>!pconexec</command>
+        <arg><replaceable>player</replaceable></arg>
+        <arg><replaceable>command</replaceable></arg>
+        <arg choice="opt"><replaceable>argument</replaceable></arg>
+    </cmdsynopsis>
+</refsynopsisdiv>
+
+<refsection>
+<title>Description</title>
+<para>
+    <command>!pconexec</command>
+    executes a command on the target player's client console.
+</para>
+</refsection>
+
+</refentry>

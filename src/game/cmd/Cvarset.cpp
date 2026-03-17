@@ -8,7 +8,7 @@ Cvarset::Cvarset()
     : AbstractBuiltin( "cvarset" )
 {
     __usage << xvalue( "!" + _name ) << ' ' << xvalue( "PLAYER" ) << ' ' << xvalue( "CVAR" ) << ' ' << xvalue( "VALUE" );
-    __descr << "Set a client cvar on a target player.";
+    __descr << "Set player CVAR value.";
 }
 
 ///////////////////////////////////////////////////////////////////////////////

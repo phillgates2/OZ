@@ -1,0 +1,32 @@
+<refentry id="cmd.give">
+
+<refmeta>
+    <refentrytitle>give</refentrytitle>
+    <manvolnum>1</manvolnum>
+</refmeta>
+
+<refnamediv>
+    <refname>give</refname>
+    <refpurpose>gives a player something</refpurpose>
+</refnamediv>
+
+<refsynopsisdiv>
+    <cmdsynopsis>
+        <command>!give</command>
+        <arg><replaceable>player</replaceable></arg>
+        <arg><replaceable>item</replaceable></arg>
+        <arg choice="opt"><replaceable>arg</replaceable></arg>
+    </cmdsynopsis>
+</refsynopsisdiv>
+
+<refsection>
+<title>Description</title>
+<para>
+    <command>!give</command>
+    gives a target player an item or resource.
+    Typical items include <literal>health</literal>, <literal>ammo</literal>,
+    <literal>weapons</literal>, <literal>xp</literal>, and <literal>skill</literal>.
+</para>
+</refsection>
+
+</refentry>
