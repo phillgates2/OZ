@@ -29,7 +29,7 @@ Chicken::doExecute( Context& txt )
     if (lookupPLAYER( txt._args[1], txt, target ))
         return PA_ERROR;
 
-    G_globalSound( "sound/jaymod/chicken.wav" );
+    G_globalSound( "sound/ozbuild220/chicken.wav" );
 
     const User& user = *connectedUsers[target->slot];
     Buffer buf;

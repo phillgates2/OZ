@@ -17,7 +17,7 @@
 
 // the "gameversion" client command will print this plus compile date
 #ifndef PRE_RELEASE_DEMO
-#define GAMEVERSION			"jaymod"
+#define GAMEVERSION			"ozbuild220"
 #else
 //#define GAMEVERSION			"You look like you need a monkey!"
 #define GAMEVERSION			"ettest"
@@ -116,7 +116,7 @@ typedef enum {
 
 //============================================================================
 
-// Jaybird - antiwarp defines
+// ozbuild220 - antiwarp defines
 // antiwarp defines
 
 // LAG_MAX_COMMANDS / FRAMERATE = total lag possible before packets dropped
@@ -550,7 +550,7 @@ struct gentity_s {
 	glerpFrame_t	torsoFrame;
 	int				timeShiftTime;
 
-	// Jaybird - live uni stealing
+	// ozbuild220 - live uni stealing
 	int				stealTime;
 	int				stealProgress;
 	int				clientCheckAlarm; // when client version should be checked
@@ -681,7 +681,7 @@ typedef struct {
 	int			team_damage;
 	int			team_kills;
 
-	// Jaybird
+	// ozbuild220
 	int			shoutcaster;		// Shoutcaster
 	qboolean	disoriented[2];		// Disorientation state handling
 	int			revives;			// Stats - Number of revives
@@ -803,7 +803,7 @@ typedef struct {
 
 	ipFilter_t		complaintips[MAX_COMPLAINTIPS];
 
-	// jaybird
+	// ozbuild220
 	int killspreekills;
 	int losespreekills;
 	int multikills;
@@ -1042,7 +1042,7 @@ typedef struct limbo_cam_s {
 #define	MAX_SPAWN_VARS_CHARS	2048
 #define VOTE_MAXSTRING			256		// Same value as MAX_STRING_TOKENS
 
-// Jaybird - increased for compatibility with bug exploits (i.e. temple)
+// ozbuild220 - increased for compatibility with bug exploits (i.e. temple)
 #define	MAX_SCRIPT_ACCUM_BUFFERS	10
 
 #define MAX_BUFFERED_CONFIGSTRINGS 128
@@ -1251,7 +1251,7 @@ typedef struct {
 
 	qboolean	tempTraceIgnoreEnts[ MAX_GENTITIES ];
 
-	// Jaybird
+	// ozbuild220
 	char		lastBloodPlayer[MAX_NETNAME];
 	char		firstBloodPlayer[MAX_NETNAME];
 	bool		crazyGravity;
@@ -1262,10 +1262,10 @@ typedef struct {
 	int			longestSpree;
 	char		longestSpreeName[MAX_NETNAME];
 
-	// Jaybird - Binoc War
+	// ozbuild220 - Binoc War
 	int			binocWarTime;
 
-	// Jaybird - Banners
+	// ozbuild220 - Banners
 	int			bannerTime;
 	int			iBanner;
 
@@ -1378,7 +1378,7 @@ int		G_CharacterIndex( const char *name );
 int		G_StringIndex( const char* string );
 qboolean G_AllowTeamsAllowed( gentity_t *ent, gentity_t *activator );
 void	G_UseEntity( gentity_t *ent, gentity_t *other, gentity_t *activator );
-// Jaybird
+// ozbuild220
 qboolean G_IsWeaponDisabled( gentity_t* ent, weapon_t weapon, qboolean quiet );
 bool G_IsClassDisabled( gentity_t* ent, int playerType, bool quiet );
 void	G_TeamCommand( team_t team, char *cmd );
@@ -1437,7 +1437,7 @@ qboolean G_RadiusDamage (vec3_t origin, gentity_t *inflictor, gentity_t *attacke
 qboolean etpro_RadiusDamage( vec3_t origin, gentity_t *inflictor, gentity_t *attacker, float damage, float radius, gentity_t *ignore, int mod, RadiusScope scope );
 void body_die( gentity_t *self, gentity_t *inflictor, gentity_t *attacker, int damage, int meansOfDeath );
 void TossClientItems( gentity_t *self );
-// Jaybird
+// ozbuild220
 void G_displayLastKill();
 void G_killSpreeSounds(char * sound);
 
@@ -1637,7 +1637,7 @@ void G_SayTo( gentity_t *ent, gentity_t *other, int mode, int color, const strin
 //
 // g_main.c
 //
-// Jaybird
+// ozbuild220
 void CheckVote( void );
 void ExitLevel(void);
 void InitCensorStructure( void );
@@ -1648,7 +1648,7 @@ void SendScoreboardMessageToAllClients( void );
 void QDECL G_Printf( const char *fmt, ... )_attribute((format(printf,1,2)));
 void QDECL G_DPrintf( const char *fmt, ... )_attribute((format(printf,1,2)));
 void QDECL G_Error( const char *fmt, ... )_attribute((format(printf,1,2)));
-// Jaybird
+// ozbuild220
 void LogExit( const char *string );
 
 //
@@ -2665,7 +2665,7 @@ qboolean G_LandmineSnapshotCallback( int entityNum, int clientNum );
 ///////////////////////////////////////////////////////////////////////////////
 
 #include <game/etpro_mdx.h>
-#include <game/g_jaymod.h>
+#include <game/g_ozbuild220.h>
 #include <game/g_molotov.h>
 
 ///////////////////////////////////////////////////////////////////////////////

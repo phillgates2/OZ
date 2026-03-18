@@ -186,7 +186,7 @@ vmCvar_t		g_nextcampaign;
 vmCvar_t		g_disableComplaints;
 
 /*********************
-* Start Jaymod Cvars *
+* Start ozbuild220 Cvars *
 *********************/
 vmCvar_t		sv_uptime;
 vmCvar_t		sv_uptimeStamp;
@@ -279,16 +279,16 @@ vmCvar_t        g_warnMuteLevel;
 vmCvar_t        g_warnBanLevel;
 
 /*********************
-* End Jaymod Cvars   *
+* End ozbuild220 Cvars   *
 *********************/
 
 cvarTable_t		gameCvarTable[] = {
-    // Jaymod CVARS
-    { NULL, "g_jaymod_title",       JAYMOD_title,       CVAR_ROM },
-    { NULL, "g_jaymod_buildTarget", JAYMOD_buildTarget, CVAR_ROM },
-    { NULL, "g_jaymod_repoLCDate",  JAYMOD_repoLCDate,  CVAR_ROM },
-    { NULL, "g_jaymod_repoLCRev",   JAYMOD_repoLCRev,   CVAR_ROM },
-    { NULL, "g_jaymod_repoUUID",    JAYMOD_repoUUID,    CVAR_ROM },
+    // ozbuild220 CVARS
+    { NULL, "g_ozbuild220_title",       OZBUILD220_title,       CVAR_ROM },
+    { NULL, "g_ozbuild220_buildTarget", OZBUILD220_buildTarget, CVAR_ROM },
+    { NULL, "g_ozbuild220_repoLCDate",  OZBUILD220_repoLCDate,  CVAR_ROM },
+    { NULL, "g_ozbuild220_repoLCRev",   OZBUILD220_repoLCRev,   CVAR_ROM },
+    { NULL, "g_ozbuild220_repoUUID",    OZBUILD220_repoUUID,    CVAR_ROM },
 
     { &sv_uptime,      "sv_uptime",      ""  , CVAR_ROM | CVAR_SERVERINFO_NOUPDATE },
     { &sv_uptimeStamp, "sv_uptimeStamp", "-1", CVAR_ROM },
@@ -299,7 +299,7 @@ cvarTable_t		gameCvarTable[] = {
 	{ &g_dragCorpse,		"g_dragCorpse",			"0",		CVAR_ARCHIVE },
 	{ &g_shove,				"g_shove",				"0",		CVAR_ARCHIVE },
 	{ &g_classChange,		"g_classChange",		"0",		CVAR_ARCHIVE },
-	{ &team_maxArtillery,	"team_maxArtillery",	"6",		CVAR_ARCHIVE | CVAR_JAYMODINFO },
+	{ &team_maxArtillery,	"team_maxArtillery",	"6",		CVAR_ARCHIVE | CVAR_OZBUILD220INFO },
 	{ &g_xpSave,			"g_xpSave",				"0",		CVAR_ARCHIVE | CVAR_LATCH },
 	{ &g_xpSaveTimeout,		"g_xpSaveTimeout",		"1h",		CVAR_ARCHIVE },
 	{ &g_xpMax,				"g_xpMax",				"0",		CVAR_ARCHIVE },
@@ -327,7 +327,7 @@ cvarTable_t		gameCvarTable[] = {
 	{ &g_censor,			"g_censor",				"0",		0 },
 	{ &g_censorPenalty,		"g_censorPenalty",		"0",		0 },
 
-	{ &g_watermark,			"g_watermark",			"jaymod",	CVAR_ARCHIVE },
+	{ &g_watermark,			"g_watermark",			"ozbuild220",	CVAR_ARCHIVE },
 	{ &g_watermarkFadeAfter,"g_watermarkFadeAfter",	"60",		CVAR_ARCHIVE },
 	{ &g_watermarkFadeTime,	"g_watermarkFadeTime",	"60",		CVAR_ARCHIVE },
 	{ &g_goomba,			"g_goomba",				"0",		CVAR_ARCHIVE },
@@ -379,9 +379,9 @@ cvarTable_t		gameCvarTable[] = {
     { &g_warnBanLevel,      "g_warnBanLevel",       "100",      0 },
 
     // Some useful mod-info cvars.
-    { NULL, "mod_binary",  JAYMOD_buildTarget, CVAR_SERVERINFO | CVAR_ROM },
-    { NULL, "mod_url",     JAYMOD_website,     CVAR_SERVERINFO | CVAR_ROM },
-    { NULL, "mod_version", JAYMOD_version,     CVAR_SERVERINFO | CVAR_ROM },
+    { NULL, "mod_binary",  OZBUILD220_buildTarget, CVAR_SERVERINFO | CVAR_ROM },
+    { NULL, "mod_url",     OZBUILD220_website,     CVAR_SERVERINFO | CVAR_ROM },
+    { NULL, "mod_version", OZBUILD220_version,     CVAR_SERVERINFO | CVAR_ROM },
 
 	// don't override the cheat state set by the system
 	{ &g_cheats, "sv_cheats", "", 0, qfalse },
@@ -838,7 +838,7 @@ void G_CheckForCursorHints( gentity_t *ent ) {
 
 	VectorCopy( ps->origin, offset );
 
-	// Jaybird - adjust for custom hitboxes
+	// ozbuild220 - adjust for custom hitboxes
 	if (ps->viewangles[PITCH] > 30 && (ps->eFlags & EF_CROUCHING)) {
 		offset[2] += 30;
 	}
@@ -940,7 +940,7 @@ void G_CheckForCursorHints( gentity_t *ent ) {
 			hintDist = CH_FRIENDLY_DIST;	// far, since this will be used to determine whether to shoot bullet weaps or not
 		}
 
-		// Jaybird - live uniform stealing
+		// ozbuild220 - live uniform stealing
 		if(( cvars::bg_covertops.ivalue & COPS_LIVEUNI) && traceEnt->client && ent->client->sess.playerType == PC_COVERTOPS && !G_HasJayFlag( traceEnt, 1, JF_LOSTPANTS ) && traceEnt->client->sess.sessionTeam != ent->client->sess.sessionTeam ) {
 			vec3_t	pforward, eforward;
 			AngleVectors (ent->client->ps.viewangles,		pforward, NULL, NULL);
@@ -1016,7 +1016,7 @@ void G_CheckForCursorHints( gentity_t *ent ) {
 					}
 
 					if(( cvars::bg_covertops.ivalue & COPS_LIVEUNI ) && G_HasJayFlag( ent, 1, JF_LOSTPANTS ) && BODY_TEAM(traceEnt) == ent->client->sess.sessionTeam ) {
-						// Jaybird - live uni stealing
+						// ozbuild220 - live uni stealing
 						hintDist	= 48;
 						hintType	= HINT_UNIFORM;
 						hintVal		= BODY_VALUE(traceEnt);
@@ -1025,7 +1025,7 @@ void G_CheckForCursorHints( gentity_t *ent ) {
 						}
 					}
 					else if( g_classChange.integer && BODY_TEAM(traceEnt) == ent->client->sess.sessionTeam ) {
-						// Jaybird - class stealing
+						// ozbuild220 - class stealing
 						hintDist	= 48;
 						hintType	= HINT_UNIFORM;
 						hintVal		= BODY_VALUE(traceEnt);
@@ -1476,7 +1476,7 @@ void G_UpdateCvars( void )
 	bool fVoteFlags        = false;
 	bool remapped          = false;
 	bool chargetimechanged = false;
-	bool jaymodChanged     = false;
+	bool ozbuild220Changed     = false;
 
     Cvar::update();
 
@@ -1491,8 +1491,8 @@ void G_UpdateCvars( void )
 
         v.lastModificationCount = v.modificationCount;
 
-        if (v.flags & CVAR_JAYMODINFO)
-            jaymodChanged = true;
+        if (v.flags & CVAR_OZBUILD220INFO)
+            ozbuild220Changed = true;
     }
 
 	for ( i = 0, cv = gameCvarTable ; i < gameCvarTableSize ; i++, cv++ ) {
@@ -1609,8 +1609,8 @@ void G_UpdateCvars( void )
 					}
 				}
 	
-				if (cv->cvarFlags & CVAR_JAYMODINFO)
-					jaymodChanged = qtrue;
+				if (cv->cvarFlags & CVAR_OZBUILD220INFO)
+					ozbuild220Changed = qtrue;
 			}
 		}
 	}
@@ -1627,9 +1627,9 @@ void G_UpdateCvars( void )
 		G_RemapTeamShaders();
 	}
 
-	if( jaymodChanged ) {
+	if( ozbuild220Changed ) {
         ammoTableNeedsUpdate = true;
-		G_UpdateJaymodCS();
+		G_Updateozbuild220CS();
 	}
 
 	if( chargetimechanged ) {
@@ -1802,15 +1802,15 @@ void G_InitGame( int levelTime, int randomSeed, int restart ) {
     }
 
 	/*
-     * Reference jaymod-X.Y.Z.pk3 for pure-checks.
+     * Reference ozbuild220-X.Y.Z.pk3 for pure-checks.
      */
-	if (trap_FS_FOpenFile( JAYMOD_packageBase ".dat", &i, FS_READ ) != -1) {
+	if (trap_FS_FOpenFile( OZBUILD220_packageBase ".dat", &i, FS_READ ) != -1) {
         trap_FS_FCloseFile( i );
     }
     else {
         G_Printf( "-------\n");
-        G_Printf( "------- WARNING: unable to open %s .\n", JAYMOD_packageBase ".dat" );
-        G_Printf( "------- Please verify you have installed %s correctly.\n", JAYMOD_pk3 );
+        G_Printf( "------- WARNING: unable to open %s .\n", OZBUILD220_packageBase ".dat" );
+        G_Printf( "------- Please verify you have installed %s correctly.\n", OZBUILD220_pk3 );
         G_Printf( "-------\n");
     }
 
@@ -1911,15 +1911,15 @@ void G_InitGame( int levelTime, int randomSeed, int restart ) {
 	trap_SetConfigstring( CS_CHARGETIMES, cs );
 	trap_SetConfigstring( CS_FILTERCAMS, va( "%i", g_filtercams.integer ) );
 
-	// Jaymod - Watermarking features.
+	// ozbuild220 - Watermarking features.
 	cs[0] = '\0';
 	Info_SetValueForKey( cs, "wmFA", va("%i", g_watermarkFadeAfter.integer));
 	Info_SetValueForKey( cs, "wmFT", va("%i", g_watermarkFadeTime.integer));
 	Info_SetValueForKey( cs, "wmFN", g_watermark.string );
 	trap_SetConfigstring( CS_WATERMARKINFO, cs );
 
-	// Construct the Jaymod Config String
-	G_UpdateJaymodCS();
+	// Construct the ozbuild220 Config String
+	G_Updateozbuild220CS();
 
 	G_SoundIndex( "sound/misc/referee.wav"	);
 	G_SoundIndex( "sound/misc/vote.wav"		);
@@ -1996,7 +1996,7 @@ void G_InitGame( int levelTime, int randomSeed, int restart ) {
 			G_Printf( "Not logging to disk.\n" );
 	}
 
-	// Jaybird - print OSP style servertime
+	// ozbuild220 - print OSP style servertime
 	{
 		time_t t;
 		struct tm *lt;
@@ -2009,7 +2009,7 @@ void G_InitGame( int levelTime, int randomSeed, int restart ) {
 		}
 	}
 
-	// Jaybird - map-specific configs
+	// ozbuild220 - map-specific configs
 	if(g_mapConfigs.string[0]) {
 		Q_strncpyz(mapConfig, "exec ", sizeof(mapConfig));
 		Q_strcat(mapConfig, sizeof(mapConfig), g_mapConfigs.string);
@@ -2024,7 +2024,7 @@ void G_InitGame( int levelTime, int randomSeed, int restart ) {
 		trap_SendConsoleCommand(EXEC_APPEND, mapConfig);
 	}
 
-    // Jaybird - set up map object
+    // ozbuild220 - set up map object
     string err;
     currentMap = &mapDB.fetchByKey( level.rawmapname, err, true );
     if (cvars::gameState.ivalue != GS_WARMUP) {
@@ -2077,7 +2077,7 @@ void G_InitGame( int levelTime, int randomSeed, int restart ) {
 	// reserve some spots for dead player bodies
 	InitBodyQue();
 
-    // Jaybird
+    // ozbuild220
     // If this is campaign mode and it's a new campaign with the reset xp flag set,
     // have the userDB wipe out all xp records if the client is connected or not.
     if (g_gametype.integer == GT_WOLF_CAMPAIGN && level.newCampaign)
@@ -2655,7 +2655,7 @@ void BeginIntermission( void ) {
 		return;		// already active
 	}
 
-	// Jaybird - Custom intermission time
+	// ozbuild220 - Custom intermission time
 	if (g_intermissionTime.integer >= 0) {
 		level.intermissiontime = level.time - ((60 * 1000) - (g_intermissionTime.integer * 1000));
 	}
@@ -3085,7 +3085,7 @@ void CheckIntermissionExit( void ) {
 	// rain - #105 - use the same code as the beginning of round ready to
 	// decide whether enough players are ready to exceed
 	// match_readypercent
-	// Jaybird - untied match_readypercent in favor of g_intermissionreadypercent
+	// ozbuild220 - untied match_readypercent in favor of g_intermissionreadypercent
 	if( level.ref_allready || ( ( ready + notReady > 0 ) && 100 * ready / ( ready + notReady ) >= g_intermissionReadyPercent.value ) ) {
 		level.ref_allready = qfalse;
 		exit = qtrue;
@@ -3964,7 +3964,7 @@ void G_RunFrame( int levelTime ) {
 		level.gameManager->s.otherEntityNum2 = MAX_TEAM_LANDMINES - G_CountTeamLandmines(TEAM_ALLIES);
 	}
 
-	// Jaybird - Jaymod per-server-frame stuff.
+	// ozbuild220 - ozbuild220 per-server-frame stuff.
 	G_Banners();
 	G_BinocWar(qfalse);
     cmd::CrazyGravity::run();

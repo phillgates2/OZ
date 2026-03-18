@@ -1237,7 +1237,7 @@ void G_ParseCampaigns( void ) {
 	memset( &g_campaigns, 0, sizeof(g_campaignInfo_t)*MAX_CAMPAIGNS );
 
 	if( g_campaignFile.string[0] ) {
-		// Jaybird - find the campaign file they specified.
+		// ozbuild220 - find the campaign file they specified.
 		strcpy(filename, "scripts/");
 		strcat(filename, g_campaignFile.string);
 		if( G_LoadCampaignsFromFile(filename) ) {
@@ -1326,7 +1326,7 @@ team_t G_GetTeamFromEntity( gentity_t *ent ) {
 							break;
 		case ET_MISSILE:
 		case ET_GENERAL:	switch( ent->methodOfDeath ) {
-								// Jaybird - throwing knives
+								// ozbuild220 - throwing knives
 								case MOD_AIRSTRIKE:
 								case MOD_ARTY:
 								case MOD_GPG40:

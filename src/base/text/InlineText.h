@@ -29,9 +29,9 @@ public:
     InlineText  ( const void* );
     InlineText  ( const char* );
     InlineText  ( const string& );
-#if defined( JAYMOD_OSX )
+#if defined( OZBUILD220_OSX )
     InlineText  ( size_t );
-#endif // JAYMOD_OSX
+#endif // OZBUILD220_OSX
     ~InlineText ( );
 
     InlineText& operator=( const InlineText& );
@@ -50,9 +50,9 @@ public:
     InlineText& operator() ( const void* );
     InlineText& operator() ( const char* );
     InlineText& operator() ( const string& );
-#if defined( JAYMOD_OSX )
+#if defined( OZBUILD220_OSX )
     InlineText& operator() ( size_t );
-#endif // JAYMOD_OSX
+#endif // OZBUILD220_OSX
 
     ColorManipulator color;
     ios::fmtflags    flags;

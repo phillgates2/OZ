@@ -221,7 +221,7 @@ void P_DamageFeedback( gentity_t *player ) {
 		return;
 	}
 
-	// Jaymod - poison syringes
+	// ozbuild220 - poison syringes
 	if(G_IsPoisoned(player))  {
 		client->ps.eFlags |= EF_POISON;
 		return;
@@ -230,7 +230,7 @@ void P_DamageFeedback( gentity_t *player ) {
 		client->ps.eFlags &= ~EF_POISON;
 	}
 
-	// Jaybird - disorientation
+	// ozbuild220 - disorientation
 	if (client->sess.disoriented[1]) {
 		client->sess.disoriented[2] = qtrue;
 		client->ps.viewangles[ROLL] = 0;
@@ -711,7 +711,7 @@ void SpectatorThink( gentity_t *ent, usercmd_t *ucmd ) {
 	if(client->pers.mvCount < 1) {
 
 		// attack button cycles through spectators
-		// Jaybird - set up flags 1 and 2 for g_spectator
+		// ozbuild220 - set up flags 1 and 2 for g_spectator
 		if (((client->buttons & BUTTON_ATTACK ) && !( client->oldbuttons & BUTTON_ATTACK)) ||
             ((client->wbuttons & WBUTTON_ATTACK2) && !(client->oldwbuttons & WBUTTON_ATTACK2))) {
 			// If they are NOT following someone
@@ -790,7 +790,7 @@ qboolean ClientInactivityTimer( gclient_t *client ) {
 												g_spectatorInactivity.integer);
 
 	} else if ( !client->pers.localClient ) {
-		// Jaybird - Check for shrubbot permission
+		// ozbuild220 - Check for shrubbot permission
 		if ( level.time > client->inactivityTime && client->inactivityWarning && !cmd::entityHasPermission( &g_entities[client-level.clients], priv::base::voteImmunity )) {
 			client->inactivityWarning = qfalse;
 			client->inactivityTime = level.time + 60 * 1000;
@@ -835,7 +835,7 @@ static void G_MedicRegen( gentity_t* ent )
     if (ent->health < ent->client->ps.stats[STAT_MAX_HEALTH]) {
         ent->health += 3;
 
-        // Jaybird - handle g_medics less regen
+        // ozbuild220 - handle g_medics less regen
         if (g_medics.integer & MEDIC_LESSREGEN)
 	        ent->health --;
 
@@ -848,7 +848,7 @@ static void G_MedicRegen( gentity_t* ent )
     else if( ent->health < ent->client->ps.stats[STAT_MAX_HEALTH] * 1.12f) {
         ent->health += 2;
 
-        // Jaybird - handle g_medics less regen
+        // ozbuild220 - handle g_medics less regen
         if (g_medics.integer & MEDIC_LESSREGEN)
 	        ent->health --;
 
@@ -897,16 +897,16 @@ void ClientTimerActions( gentity_t *ent, int msec ) {
 				BG_AnimScriptEvent( &ent->client->ps, ent->client->pers.character->animModelInfo, ANIM_ET_PAIN, qfalse, qtrue );
 
 			// Sound
-			G_ClientSound( ent, "sound/jaymod/heartbeat.wav" );
+			G_ClientSound( ent, "sound/ozbuild220/heartbeat.wav" );
 		}
 	}
 
-	// Jaybird - reset stealTime
+	// ozbuild220 - reset stealTime
 	if( ent->stealProgress && level.time-ent->stealTime > 5000 ) {
 		ent->stealProgress = ent->stealTime = 0;
 	}
 
-	// Jaybird - handle poison needles
+	// ozbuild220 - handle poison needles
 	G_RunPoisonEvents(ent);
 }
 
@@ -1358,7 +1358,7 @@ void ClientThink_real( gentity_t *ent, bool skipServerTime ) {
 		ent->r.svFlags &= ~(SVF_SELF_PORTAL_EXCLUSIVE|SVF_SELF_PORTAL);
 	}
 
-	// Jaybird - Check auth stuff
+	// ozbuild220 - Check auth stuff
 	if( !( ent->r.svFlags & SVF_BOT ) && ent->clientCheckAlarm && level.frameTime >= ent->clientCheckAlarm ) {
 		G_AuthCheck( ent, NULL );
 	}
@@ -1603,7 +1603,7 @@ void ClientThink_real( gentity_t *ent, bool skipServerTime ) {
 	Bot_Util_CheckForSuicide(ent);
 
 	// check for respawning
-	// Jaybird - added playdead check
+	// ozbuild220 - added playdead check
 	if( client->ps.stats[STAT_HEALTH] <= 0 && !(client->ps.eFlags & EF_PLAYDEAD)) {
 		// DHM - Nerve
 
@@ -2152,7 +2152,7 @@ void ClientEndFrame( gentity_t *ent ) {
 		ent->r.contents = CONTENTS_CORPSE;
 	}
 
-	// Jaybird - added playdead check
+	// ozbuild220 - added playdead check
 	if ( ent->health > 0 && ent->r.contents == CONTENTS_CORPSE && !(ent->s.eFlags & EF_MOUNTEDTANK) && !(ent->s.eFlags & EF_PLAYDEAD)) {
 		WolfReviveBbox( ent );
 	}

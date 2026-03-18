@@ -291,7 +291,7 @@ static void WM_DrawClientScore( int x, int y, score_t *score, float *color, floa
 			maxchars -= 2;			
 		}
 
-        // Jaybird - muted icon
+        // ozbuild220 - muted icon
         else if (ci->muted) {
             CG_DrawPic( tempx - 3, y + 1, 14, 14, cgs.media.mutedShader );
             offset += 14;
@@ -452,7 +452,7 @@ static void WM_DrawClientScore_Small( int x, int y, score_t *score, float *color
 
 		// forty - draw no shoot for cov-ops 
 		else if( cgs.clientinfo[cg.clientNum].team != TEAM_SPECTATOR && ci->team == cgs.clientinfo[cg.clientNum].team && ci->powerups & ((1 << PW_OPS_DISGUISED))) { 
-			// Jaybird - size used to be 20/20
+			// ozbuild220 - size used to be 20/20
 			CG_DrawPic( tempx + 1, y + 1, 10, 10, cgs.media.friendShader ); 
 			offset += 14; 
 			tempx += 14; 
@@ -501,7 +501,7 @@ static void WM_DrawClientScore_Small( int x, int y, score_t *score, float *color
 		CG_DrawStringExt( int(tempx + (BG_drawStrlen(ci->name) * MINICHAR_WIDTH + MINICHAR_WIDTH)), y, buf, hcolor, qfalse, qfalse, MINICHAR_WIDTH, MINICHAR_HEIGHT, maxchars );
 	// b033
 
-	// Jaybird
+	// ozbuild220
 	hcolor[0] = hcolor[1] = hcolor[2] = 1;
 
 	tempx += INFO_PLAYER_WIDTH - offset;
@@ -613,14 +613,14 @@ static int WM_TeamScoreboard( int x, int y, team_t team, float fade, int maxrows
 	height = SMALLCHAR_HEIGHT * maxrows;
 	width = INFO_PLAYER_WIDTH + INFO_CLASS_WIDTH + INFO_SCORE_WIDTH + INFO_LATENCY_WIDTH;
 
-	// Jaybird - 10 px change
+	// ozbuild220 - 10 px change
 	CG_FillRect( x-5, y-12, width+5, 31, clrUiBack );
 	CG_FillRect( x-5, y-12, width+5, 31, clrUiBar );	
 	
 	Vector4Set( hcolor, 0, 0, 0, fade );
 	CG_DrawRect_FixedBorder( x-5, y-12, width+5, 31, 1, colorBlack );
 
-	// Jaybird - draw pings
+	// ozbuild220 - draw pings
 	{
 		float stdDeviation = 0;
 		float mean = 0;

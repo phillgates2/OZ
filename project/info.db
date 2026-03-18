@@ -1,11 +1,9 @@
-name  = Jaymod
-namef = jaymod
-namex = ^xJay^4mod
+name  = ozbuild220
+namef = ozbuild220
+namex = ^xozbuild220
 
-website   = http://jaymod.clanfu.org
-author    = Jaybird
-copyright = Copyright (c) 2005-2011 Jaybird. All Rights Reserved.
-irc       = irc.freenode.net #jaymod
+website   = www.overzealousgamers.com
+
 
 versionMajor = 2
 versionMinor = 2

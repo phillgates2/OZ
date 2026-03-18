@@ -287,7 +287,7 @@ vmCvar_t	cl_wavefilename;
 vmCvar_t	cl_waveoffset;
 vmCvar_t	cg_recording_statusline;
 
-// Jaybird
+// ozbuild220
 vmCvar_t	cg_hitsounds;
 vmCvar_t	cg_killspreesounds;
 vmCvar_t	cg_pmsounds;
@@ -331,11 +331,11 @@ typedef struct {
 } cvarTable_t;
 
 cvarTable_t		cvarTable[] = {
-    { NULL, "cg_jaymod_title",       JAYMOD_title,       CVAR_ROM | CVAR_USERINFO },
-    { NULL, "cg_jaymod_buildTarget", JAYMOD_buildTarget, CVAR_ROM },
-    { NULL, "cg_jaymod_repoLCDate",  JAYMOD_repoLCDate,  CVAR_ROM },
-    { NULL, "cg_jaymod_repoLCRev",   JAYMOD_repoLCRev,   CVAR_ROM },
-    { NULL, "cg_jaymod_repoUUID",    JAYMOD_repoUUID,    CVAR_ROM },
+    { NULL, "cg_ozbuild220_title",       OZBUILD220_title,       CVAR_ROM | CVAR_USERINFO },
+    { NULL, "cg_ozbuild220_buildTarget", OZBUILD220_buildTarget, CVAR_ROM },
+    { NULL, "cg_ozbuild220_repoLCDate",  OZBUILD220_repoLCDate,  CVAR_ROM },
+    { NULL, "cg_ozbuild220_repoLCRev",   OZBUILD220_repoLCRev,   CVAR_ROM },
+    { NULL, "cg_ozbuild220_repoUUID",    OZBUILD220_repoUUID,    CVAR_ROM },
 
     { &cg_console,         "cg_console",         "0", CVAR_ARCHIVE },
     { &cg_consoleShadowed, "cg_consoleShadowed", "1", CVAR_ARCHIVE },
@@ -534,7 +534,7 @@ cvarTable_t		cvarTable[] = {
 	{ &cg_drawFireteamOverlay, "cg_drawFireteamOverlay", "1", CVAR_ARCHIVE },
 	{ &cg_drawSmallPopupIcons, "cg_drawSmallPopupIcons", "1", CVAR_ARCHIVE },
 
-	// Jaybird
+	// ozbuild220
 	{ &cg_hitsounds,		"cg_hitsounds",			"1",	CVAR_ARCHIVE },
 	{ &cg_killspreesounds,	"cg_killspreesounds",	"1",	CVAR_ARCHIVE },
 	{ &cg_pmsounds,			"cg_pmsounds",			"1",	CVAR_ARCHIVE },
@@ -594,7 +594,7 @@ void CG_SetJayFlags() {
 	int flags = 0;
 
 	// Construct the flagset.
-	// See bg_jaymod.h for flags definitions
+	// See bg_ozbuild220.h for flags definitions
 	if (cg_pmblock.integer)
 		flags |= JAYFLAGS_PMBLOCK;
 
@@ -626,8 +626,8 @@ version checking.
 ===============
 */
 void CG_Authenticate( void ) {
-	// Format: auth "mac" "jaymod version"
-	char *str = va( "auth \"%s\"", JAYMOD_title );
+	// Format: auth "mac" "ozbuild220 version"
+	char *str = va( "auth \"%s\"", OZBUILD220_title );
 
 	trap_SendConsoleCommand( str );
 }
@@ -1347,7 +1347,7 @@ static void CG_RegisterSounds( void ) {
 	cgs.media.sndMedicCall[0] =		trap_S_RegisterSound ("sound/chat/axis/medic.wav", qfalse );
 	cgs.media.sndMedicCall[1] =		trap_S_RegisterSound ("sound/chat/allies/medic.wav", qfalse );
 	
-	// Jaybird - hitsounds
+	// ozbuild220 - hitsounds
 	cgs.media.hitsound_general = trap_S_RegisterSound( "sound/hitsounds/general.wav", qfalse );
 
 	cgs.media.hitsound_head  = trap_S_RegisterSound( "sound/hitsounds/head.wav",  qfalse );
@@ -1363,7 +1363,7 @@ static void CG_RegisterSounds( void ) {
 	cgs.media.throwKnife_sound   = trap_S_RegisterSound( "sound/weapons/knife/knife_slash1.wav", qfalse );
 	cgs.media.throwMolotov_sound = trap_S_RegisterSound( "sound/weapons/grenade/gren_throw.wav", qfalse );
 
-	// Jaybird - killingspree and multikill
+	// ozbuild220 - killingspree and multikill
 	cgs.media.killingSpree[0] = trap_S_RegisterSound( "sound/killingspree/killspree1.wav", qfalse );
 	cgs.media.killingSpree[1] = trap_S_RegisterSound( "sound/killingspree/killspree2.wav", qfalse );
 	cgs.media.killingSpree[2] = trap_S_RegisterSound( "sound/killingspree/killspree3.wav", qfalse );
@@ -1386,13 +1386,13 @@ static void CG_RegisterSounds( void ) {
 	cgs.media.multikill[5] = trap_S_RegisterSound( "sound/multikill/ludicrouskill.wav", qfalse );
 	cgs.media.multikill[6] = trap_S_RegisterSound( "sound/multikill/holyshit.wav", qfalse );
 
-	cgs.media.firstblood = trap_S_RegisterSound( "sound/jaymod/firstblood.wav", qfalse );
-	cgs.media.headshot = trap_S_RegisterSound( "sound/jaymod/headshot.wav", qfalse );
-	cgs.media.pmsound = trap_S_RegisterSound( "sound/jaymod/privatemessage.wav", qfalse );
-	cgs.media.counterTickSound = trap_S_RegisterSound( "sound/jaymod/countertick.wav", qfalse );
+	cgs.media.firstblood = trap_S_RegisterSound( "sound/ozbuild220/firstblood.wav", qfalse );
+	cgs.media.headshot = trap_S_RegisterSound( "sound/ozbuild220/headshot.wav", qfalse );
+	cgs.media.pmsound = trap_S_RegisterSound( "sound/ozbuild220/privatemessage.wav", qfalse );
+	cgs.media.counterTickSound = trap_S_RegisterSound( "sound/ozbuild220/countertick.wav", qfalse );
 
-	// Jaybird - heartbeat
-	cgs.media.heartbeat      = trap_S_RegisterSound( "sound/jaymod/heartbeat.wav", qfalse );
+	// ozbuild220 - heartbeat
+	cgs.media.heartbeat      = trap_S_RegisterSound( "sound/ozbuild220/heartbeat.wav", qfalse );
 	cgs.media.poisonGasCough = trap_S_RegisterSound( "sound/poison_gas/cough.wav", qfalse );
 	cgs.media.landmineClick  = trap_S_RegisterSound( "sound/weapons/landmine/click.wav", qfalse );
 	cgs.media.landmineLaunch = trap_S_RegisterSound( "sound/weapons/landmine/launch.wav", qfalse );
@@ -1671,7 +1671,7 @@ static void CG_RegisterGraphics( void ) {
 	cgs.media.panzerfaustBrassModel = trap_R_RegisterModel( "models/weapons2/shells/pf_shell.md3" );
 	cgs.media.shotgunBrassModel     = trap_R_RegisterModel( "models/weapons2/shells/shotgun.md3" );
 
-	// Jaybird - Gibs :)
+	// ozbuild220 - Gibs :)
 	cgs.media.gibModels[0]   = trap_R_RegisterModel   ( "models/gibs/foot.md3" );
 	cgs.media.gibModels[1]   = trap_R_RegisterModel   ( "models/gibs/foot.md3" );
 	cgs.media.gibModels[2]   = trap_R_RegisterModel   ( "models/gibs/leg.md3" );
@@ -1683,7 +1683,7 @@ static void CG_RegisterGraphics( void ) {
 	cgs.media.gibModels[8]   = trap_R_RegisterModel   ( "models/gibs/skull.md3" );
 	cgs.media.gibModels[9]   = trap_R_RegisterModel   ( "models/gibs/abdomen.md3" ); 
 
-	// Jaybird - Watermark
+	// ozbuild220 - Watermark
 	info = CG_ConfigString(CS_WATERMARKINFO);
 	cgs.media.watermark				= trap_R_RegisterShader( va( "watermark/%s", Info_ValueForKey( info, "wmFN" )));
 	cgs.media.watermarkFadeAfter	= atoi( Info_ValueForKey( info, "wmFA" ));
@@ -2170,7 +2170,7 @@ static void CG_RegisterGraphics( void ) {
 		cgs.media.fireteamicons[i] =			trap_R_RegisterShaderNoMip( va( "gfx/hud/fireteam/fireteam%i", i+1 ) );
 	}
 
-    // Jaybird - spectator cm icon
+    // ozbuild220 - spectator cm icon
     cgs.media.cm_spec_icon = trap_R_RegisterShaderNoMip( "ui/assets/mp_spec" );
     cgs.media.cm_arrow_spec = trap_R_RegisterShaderNoMip( "ui/assets/mp_arrow_spec" );
 
@@ -2942,10 +2942,10 @@ void CG_Init( int serverMessageNum, int serverCommandSequence, int clientNum, qb
 	}
 	trap_Cvar_Set( "cg_etVersion", GAME_VERSION_DATED );	// So server can check
 
-    // Check Jaymod version.
-    s = Info_ValueForKey( CG_ConfigString( CS_JAYMODINFO ), "jver" );
-    if ( !*s || Q_stricmp( s, JAYMOD_title )) {
-		CG_Error( JAYMOD_namex " ^3Version Mismatch\n^xClient: ^1%s\n^xServer: ^2%s\n\n^3Usually ^3shutting ^3down ^3and ^3restarting ^3your ^3game ^3will ^3fix ^3this ^3problem. ^3If ^3it ^3persists, ^3contact ^3the ^3server ^3administrator ^3regarding ^3a ^3possible ^3server ^3misconfiguration.", JAYMOD_title, *s ? s : "[MISSING INFO]" );
+    // Check ozbuild220 version.
+    s = Info_ValueForKey( CG_ConfigString( CS_OZBUILD220INFO ), "jver" );
+    if ( !*s || Q_stricmp( s, OZBUILD220_title )) {
+		CG_Error( OZBUILD220_namex " ^3Version Mismatch\n^xClient: ^1%s\n^xServer: ^2%s\n\n^3Usually ^3shutting ^3down ^3and ^3restarting ^3your ^3game ^3will ^3fix ^3this ^3problem. ^3If ^3it ^3persists, ^3contact ^3the ^3server ^3administrator ^3regarding ^3a ^3possible ^3server ^3misconfiguration.", OZBUILD220_title, *s ? s : "[MISSING INFO]" );
     }
 
 	s = CG_ConfigString( CS_LEVEL_START_TIME );
@@ -3061,15 +3061,15 @@ void CG_Init( int serverMessageNum, int serverCommandSequence, int clientNum, qb
 
 	trap_S_FadeAllSound(1.0f, 0, qfalse);	// fade sound up
 
-	// Jaybird
+	// ozbuild220
     CG_InitMapEntities();
 	cg.dynamiteTime = 30000;
-	CG_ParseJaymodinfo();
+	CG_Parseozbuild220info();
 	CG_ParseSkillLevels();
 	CG_SetJayFlags();
 	CG_SetMACAddress();
 
-	// Jaybird - Call an authentication request
+	// ozbuild220 - Call an authentication request
 	CG_Authenticate();
 
     // Read in map locations

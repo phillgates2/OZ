@@ -2730,7 +2730,7 @@ void Reached_Train( gentity_t *ent ) {
 
 	// if the path_corner has a speed, use that
 	if ( next->speed ) {
-		// Jaybird - g_moverscale
+		// ozbuild220 - g_moverscale
 		speed = next->speed * (float)g_moverScale.value;
 	} else {
 		// otherwise use the train's speed
@@ -3075,7 +3075,7 @@ void Reached_Train_rotating( gentity_t *ent ) {
 
 	// if the path_corner has a speed, use that
 	if ( next->speed ) {
-		// Jaybird - g_moverscale
+		// ozbuild220 - g_moverscale
 		speed = next->speed * (float)g_moverScale.value;
 	} else {
 		// otherwise use the train's speed
@@ -5083,7 +5083,7 @@ void func_constructiblespawn( gentity_t *ent ) {
 	}
 
 	ent->die = func_constructible_explode;
-	ent->spawnDebug |= 1; // Jaybird - debugging
+	ent->spawnDebug |= 1; // ozbuild220 - debugging
 }
 
 /*QUAKED func_constructible (.9 .75 .15) ? START_BUILT INVULNERABLE AXIS_CONSTRUCTIBLE ALLIED_CONSTRUCTIBLE BLOCK_PATHS_WHEN_BUILT NO_AAS_BLOCKING AAS_SCRIPTED

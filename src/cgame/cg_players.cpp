@@ -268,7 +268,7 @@ void CG_NewClientInfo( int clientNum ) {
 
 		for( i = 0; i < SK_NUM_SKILLS; i++ ) {
 			if( newInfo.skill[i] > cgs.clientinfo[ cg.clientNum ].skill[i] ) {
-                // Jaybird - back it up
+                // ozbuild220 - back it up
                 int oldskill = cgs.clientinfo[cg.clientNum].skill[i];
 
 				// Gordon: slick hack so that funcs we call use the new value now
@@ -1304,7 +1304,7 @@ static void CG_PlayerFloatSprite( centity_t *cent, qhandle_t shader, int height 
 CG_PlayerSprites
 
 Float sprites over the player's head
-Jaybird - This has been modified to show all sprites for Shoutcasters
+ozbuild220 - This has been modified to show all sprites for Shoutcasters
 ===============
 */
 static void CG_PlayerSprites( centity_t *cent ) {
@@ -1445,7 +1445,7 @@ static qboolean CG_PlayerShadow( centity_t *cent, float *shadowPlane )
 	}
 
 	// no shadows when dead
-	// Jaybird - nor for playdead
+	// ozbuild220 - nor for playdead
 	if( cent->currentState.eFlags & (EF_DEAD | EF_PLAYDEAD) ) {
 		return qfalse;
 	}
@@ -1976,7 +1976,7 @@ void CG_Player( centity_t *cent )
 	//
 	// add the body
 	//
-	// Jaybird - added case for Live Uniform Stealing
+	// ozbuild220 - added case for Live Uniform Stealing
 	if( cent->currentState.eType == ET_CORPSE && cent->currentState.time2 == 1 ) {
 		body.hModel		= character->undressedCorpseModel;
 		body.customSkin	= character->undressedCorpseSkin;
@@ -2184,7 +2184,7 @@ void CG_Player( centity_t *cent )
 	//
 	// add the gun / barrel / flash
 	//
-    // Jaybird - TODO: add playdead check?
+    // ozbuild220 - TODO: add playdead check?
 	if( !(cent->currentState.eFlags & (EF_DEAD | EF_PLAYDEAD)) ) {			// NERVE - SMF
 		CG_AddPlayerWeapon( &body, NULL, cent );
 	}
@@ -2261,7 +2261,7 @@ void CG_Player( centity_t *cent )
 		}
 	}
 
-	// Jaybird - add glow :)
+	// ozbuild220 - add glow :)
 	CG_AddPlayerGlowEffects( cent );
 }
 

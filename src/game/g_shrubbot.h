@@ -162,8 +162,8 @@ qboolean G_shrubbot_glow(gentity_t *ent, int skiparg); // jaquboss
 qboolean G_shrubbot_dropweapon (gentity_t *ent, int skiparg); // IRATA
 qboolean G_shrubbot_weapons (gentity_t *ent, int skiparg); // IRATA
 
-qboolean G_shrubbot_finger( gentity_t *ent, int skiparg ); // Jaybird
-qboolean G_shrubbot_uptime( gentity_t *ent, int skiparg ); // Jaybird
+qboolean G_shrubbot_finger( gentity_t *ent, int skiparg ); // ozbuild220
+qboolean G_shrubbot_uptime( gentity_t *ent, int skiparg ); // ozbuild220
 
 qboolean G_shrubbot_permission(gentity_t *ent, char flag);
 int G_shrubbot_level(gentity_t *ent);

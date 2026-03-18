@@ -23,8 +23,8 @@ dnl
 // PUNKBUSTER
 pb_sv_enable
 
-// JAYMOD
-exec jaymod.cfg
+// OZBUILD220
+exec ozbuild220.cfg
 
 // SIMPLE REPEATING MAP SETUP
 set nextmap "map fueldump"

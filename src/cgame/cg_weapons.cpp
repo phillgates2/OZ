@@ -71,7 +71,7 @@ void CG_MachineGunEjectBrassNew( centity_t *cent ) {
 		return;
 	}
 
-	// Jaybird - disabled for now
+	// ozbuild220 - disabled for now
 	if (cent->currentState.weapon == WP_M97)
 		return;
 
@@ -875,7 +875,7 @@ void CG_RailTrail2( clientInfo_t *ci, vec3_t start, vec3_t end) {
 /*
 ==========================
 CG_RailTrail3
-	Jaybird - a modified CG_RailTrail2 for colored hitboxes
+	ozbuild220 - a modified CG_RailTrail2 for colored hitboxes
 ==========================
 */
 void CG_RailTrail3( clientInfo_t *ci, vec3_t start, vec3_t end, int type) {
@@ -903,7 +903,7 @@ void CG_RailTrail3( clientInfo_t *ci, vec3_t start, vec3_t end, int type) {
 	} else if (type == 2){  // Green for etpro box
 		le->color[1] = 1.0f;
 		le->color[0] = le->color[2] = 0;
-    } else {                // Blue for jaymod box
+    } else {                // Blue for ozbuild220 box
         le->color[2] = 1.0f;
         le->color[0] = le->color[1] = 0;
     }
@@ -2121,7 +2121,7 @@ void CG_AddPlayerWeapon( refEntity_t *parent, playerState_t *ps, centity_t *cent
 		return;
 	}
 
-	// Jaybird - Don't draw the weapon when playing dead...
+	// ozbuild220 - Don't draw the weapon when playing dead...
 	if (ps && (ps->eFlags & EF_PLAYDEAD))
 		return;
 
@@ -2700,7 +2700,7 @@ void CG_AddPlayerWeapon( refEntity_t *parent, playerState_t *ps, centity_t *cent
 
 	if( flash.hModel ) {
 		if(weaponNum != WP_FLAMETHROWER ) {	//Ridah, hide the flash also for now
-			// Jaybird - disable muzzle flash
+			// ozbuild220 - disable muzzle flash
 			if (!cg_muzzleFlash.integer && ps && !cg.renderingThirdPerson)
 				return;
 
@@ -2943,7 +2943,7 @@ void CG_AddViewWeapon( playerState_t *ps ) {
 		hand.hModel = weapon->handsModel;
 		hand.renderfx = RF_DEPTHHACK | RF_FIRST_PERSON | RF_MINLIGHT;	//----(SA)	
 
-		// Jaybird - 1st person model scale
+		// ozbuild220 - 1st person model scale
 		if ( weapon->scaleFirstPerson ) {
 			hand.axis[0][0] *= weapon->scaleFirstPerson;
 			hand.axis[0][1] *= weapon->scaleFirstPerson;
@@ -4199,7 +4199,7 @@ void CG_WeaponBank_f(void) {
 		return;
 	}
 
-    // Jaybird - not while playing dead
+    // ozbuild220 - not while playing dead
     if (cg.snap->ps.eFlags & EF_PLAYDEAD)
         return;
 
@@ -4224,7 +4224,7 @@ void CG_WeaponBank_f(void) {
 	} else {
 		num = cg.lastWeapSelInBank[bank];
 		//CG_WeaponIndex(num, &bank, &cycle);
-		// Jaybird - smg on slot 2 for heavy weaps
+		// ozbuild220 - smg on slot 2 for heavy weaps
 		CG_WeaponIndex(num, NULL, &cycle);
 		if( bank != curbank ) {
 			cycle -= 1;

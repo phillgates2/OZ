@@ -2423,7 +2423,7 @@ typedef enum popupMessageType_e {
 	PM_TEAM,
 	PM_GRAPHICOBITUARY,
 	PM_AMMOPICKUP,
-	PM_HEALTHPICKUP,	// Jaybird
+	PM_HEALTHPICKUP,	// ozbuild220
 	PM_WEAPON,
 	PM_DOGTAGS,
 	PM_NUM_TYPES
@@ -2617,7 +2617,7 @@ float	BG_ChargeUsage( weapon_t weapon, int skill[SK_NUM_SKILLS]);
 #define	SPEC_PLAYERGLOW				1
 #define	SPEC_SHOWNAMES				2
 
-// Jaybird - seperate shotgun reload states
+// ozbuild220 - seperate shotgun reload states
 typedef enum {
 	SHOTGUN_NOT_RELOADING,
 	SHOTGUN_RELOADING_BEGIN, // jaquboss - Shotgun reloading

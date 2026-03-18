@@ -251,7 +251,7 @@ Client::addStats(AbstractHitVolume::zone_t zone, int mod)
     switch (zone) {
         case AbstractHitVolume::ZONE_HEAD:
             gclient.sess.aWeaponStats[weap].headshots++;
-                gclient.sess.headshots++;               // Jaybird - track these as well for end-game stats
+                gclient.sess.headshots++;               // ozbuild220 - track these as well for end-game stats
             break;
 
         case AbstractHitVolume::ZONE_ARM_LEFT:
@@ -577,12 +577,12 @@ Client::takeBulletDamageFrom( const TraceContext& trx, Client& actor, int damage
         // Sniper war instant kill
         if (cvars::bg_sniperWar.ivalue) {
             if (mod == MOD_K43_SCOPE || mod == MOD_GARAND_SCOPE)
-                take = (GIB_HEALTH * -1) - 1; // Jaybird - code below prevents this from gibbing.
+                take = (GIB_HEALTH * -1) - 1; // ozbuild220 - code below prevents this from gibbing.
         }
 
-        // Jaybird - g_headshot
+        // ozbuild220 - g_headshot
         if (g_headshot.integer & HEADSHOT_INSTAGIB)
-            take = (GIB_HEALTH * -1) - 1; // Jaybird - code below prevents this from gibbing.
+            take = (GIB_HEALTH * -1) - 1; // ozbuild220 - code below prevents this from gibbing.
 
         gclient.ps.eFlags |= EF_HEADSHOT;
 
@@ -590,7 +590,7 @@ Client::takeBulletDamageFrom( const TraceContext& trx, Client& actor, int damage
         //G_addStatsHeadShot( &actor.gentity, mod );
     }
 
-    // Jaybird - add stats for logging
+    // ozbuild220 - add stats for logging
     actor.addStats(trx.hitvol->zone, mod);
 
     // Reflected friendly fire
@@ -649,7 +649,7 @@ Client::takeBulletDamageFrom( const TraceContext& trx, Client& actor, int damage
         gentity.health = GIB_HEALTH + 1;
 
     if (g_damagexp.integer && !onSameTeam) {
-        // Jaybird - give them some per hit
+        // ozbuild220 - give them some per hit
         // They get 1 XP per 50 damage, so multiple .02 * take
         int skill = G_SkillForMOD( mod );
         if (skill >= 0)
@@ -806,14 +806,14 @@ Client::xpReset()
     memcpy( ammo, gclient.ps.ammo, sizeof(ammo) );
     memcpy( ammoclip, gclient.ps.ammoclip, sizeof(ammoclip) );
 
-    // Jaybird - #4
+    // ozbuild220 - #4
     // Back up and restore weapon charge, otherwise will get full bar
     int classWeaponTime = gclient.ps.classWeaponTime;
 
     // Set default weapons
     SetWolfSpawnWeapons( &gclient );
 
-    // Jaybird - #4
+    // ozbuild220 - #4
     gclient.ps.classWeaponTime = classWeaponTime;
 
     // Restore ammo
@@ -849,7 +849,7 @@ Client::xpRestore()
 
         BG_PlayerStateToEntityState( &gclient.ps, &gentity.s, level.time, qtrue );
 
-        // Jaybird - also give the client some information
+        // ozbuild220 - also give the client some information
         struct tm* currentTime = localtime(&user.timestamp);
         char timestamp[32]; 
         strftime( timestamp, sizeof(timestamp), "%c", currentTime );

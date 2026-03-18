@@ -21,7 +21,7 @@ using cvar::Cvar;
 #include <bgame/Process.h>
 #include <bgame/SampledStat.h>
 
-#include <bgame/bg_jaymod.h>
+#include <bgame/bg_ozbuild220.h>
 #include <bgame/bg_molotov.h>
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -378,7 +378,7 @@ extern const unsigned int aReinfSeeds[MAX_REINFSEEDS];
 #define CS_ENDGAME_STATS				37
 #define CS_CHARGETIMES					38
 #define CS_FILTERCAMS					39
-#define CS_JAYMODINFO					40
+#define CS_OZBUILD220INFO					40
 #define CS_WATERMARKINFO				41
 
 #define CS_AVAILABLESTRIKES				42
@@ -645,7 +645,7 @@ typedef enum {
 #define	PMF_BACKWARDS_RUN	16		// coast down to backwards run
 #define	PMF_TIME_LAND		32		// pm_time is time before rejump
 #define	PMF_TIME_KNOCKBACK	64		// pm_time is an air-accelerate only time
-#define	PMF_DOUBLEJUMPING	128		// Jaybird - double jumping?
+#define	PMF_DOUBLEJUMPING	128		// ozbuild220 - double jumping?
 #define	PMF_TIME_WATERJUMP	256		// pm_time is waterjump
 #define	PMF_RESPAWNED		512		// clear after attack and jump buttons come up
 //#define PMF_PRONE_BIPOD		1024	// prone with a bipod set
@@ -691,7 +691,7 @@ typedef struct {
 	
 	qboolean	releasedFire;
 
-	// Jaybird - Poison syringes
+	// ozbuild220 - Poison syringes
 	poison_t	poisonEvents[MAX_POISONEVENTS];
 
 	int shoveTime;
@@ -700,7 +700,7 @@ typedef struct {
 	a2_molotov_t       a2_molotov;
 	a2_throwingKnife_t a2_throwingKnife;
 
-	// Jaybird - Shotgun
+	// ozbuild220 - Shotgun
 	qboolean	m97reloadInterrupt;
 
     // Fall kills
@@ -848,8 +848,8 @@ typedef enum {
 #define	EF_TAGCONNECT		0x00008000		// connected to another entity via tag
 #define EF_MOUNTEDTANK		EF_TAGCONNECT	// Gordon: duplicated for clarity
 
-#define EF_POISON 			0x00010000		// Jaybird - poisoned
-#define EF_FAKEBMODEL		0x00010000		// Jaybird - overloaded
+#define EF_POISON 			0x00010000		// ozbuild220 - poisoned
+#define EF_FAKEBMODEL		0x00010000		// ozbuild220 - overloaded
 #define	EF_PATH_LINK		0x00020000		// Gordon: linking trains together
 #define EF_ZOOMING			0x00040000		// client is zooming
 #define	EF_PRONE			0x00080000		// player is prone
@@ -857,7 +857,7 @@ typedef enum {
 #define EF_PRONE_MOVING		0x00100000		// player is prone and moving
 #define EF_VIEWING_CAMERA	0x00200000		// player is viewing a camera
 #define EF_AAGUN_ACTIVE		0x00400000		// Gordon: player is manning an AA gun
-#define EF_PLAYDEAD			0X00800000		// Jaybird - playing dead
+#define EF_PLAYDEAD			0X00800000		// ozbuild220 - playing dead
 
 // !! NOTE: only place flags that don't need to go to the client beyond 0x00800000
 #define	EF_SPARE1			0x01000000		// Gordon: freed
@@ -1048,7 +1048,7 @@ extern const char* skillNamesLine2[SK_NUM_SKILLS];
 extern const char* medalNames[SK_NUM_SKILLS];
 
 #define NUM_SKILL_LEVELS 6
-// Jaybird - custom skill levels
+// ozbuild220 - custom skill levels
 extern int skillLevels[SK_NUM_SKILLS][NUM_SKILL_LEVELS];
 
 typedef struct {
@@ -1384,9 +1384,9 @@ typedef enum extWeaponStats_s
 	WS_MG42,				// 19
 	WS_GARAND,				// 20 // Gordon: (carbine and garand)
 	WS_K43,					// 21 // Gordon: (kar98 and k43)
-	WS_POISON_SYRINGE,		// 22 // Jaybird: Poison Syringes
-	WS_THROWING_KNIFE,		// 23 // Jaybird: Throwing knives
-	WS_M97,					// 24 // Jaybird: Shotgun
+	WS_POISON_SYRINGE,		// 22 // ozbuild220: Poison Syringes
+	WS_THROWING_KNIFE,		// 23 // ozbuild220: Throwing knives
+	WS_M97,					// 24 // ozbuild220: Shotgun
 	WS_POISON_GAS,			// 25
     WS_GOOMBA,              // 26
     WS_MOLOTOV,             // 27 // molotov cocktail
@@ -1488,7 +1488,7 @@ typedef enum {
 	// OSP -- keep these 2 entries last
 	MOD_SWITCHTEAM,
 
-	// Jaybird
+	// ozbuild220
 	MOD_GOOMBA,
 	MOD_POISON_SYRINGE,
 	MOD_THROWING_KNIFE,
@@ -1916,7 +1916,7 @@ typedef struct bg_character_s {
 	qhandle_t			undressedCorpseModel;
 	qhandle_t			undressedCorpseSkin;
 
-	// Jaybird
+	// ozbuild220
 	qhandle_t			undressedModel;
 
 	qhandle_t			hudhead;

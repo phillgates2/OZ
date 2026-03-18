@@ -981,7 +981,7 @@ static int CG_CalcFov( void ) {
 		phase = cg.time / 1000.0 * WAVE_FREQUENCY * M_PI * 2;
 		v = WAVE_AMPLITUDE * sin( phase );
 
-		// Jaybird - add some for poison
+		// ozbuild220 - add some for poison
 		if(!(cvars::bg_poisonSyringes.ivalue & POISON_NODISORIENT) && cg.snap->ps.eFlags & EF_POISON)
 			v *= 4;
 
@@ -1971,7 +1971,7 @@ void CG_DrawActiveFrame( int serverTime, stereoFrame_t stereoView, qboolean demo
 	// let the client system know what our weapon, holdable item and zoom settings are
 	trap_SetUserCmdValue( cg.weaponSelect, cg.showGameView ? 0x01 : 0x00, cg.zoomSensitivity, cg.identifyClientRequest );
 
-    // Jaybird - update rate
+    // ozbuild220 - update rate
     CG_AdjustRate();
 }
 

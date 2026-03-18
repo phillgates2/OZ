@@ -161,7 +161,7 @@ int CG_PopupWaitTime() {
 		return cg_popupWaitTime.integer;
 }
 
-// Jaybird - Customize these
+// ozbuild220 - Customize these
 #define PM_FADETIME CG_PopupFadeTime()	// 2500 default
 #define PM_WAITTIME CG_PopupWaitTime()	// 2000 default
 
@@ -169,7 +169,7 @@ int CG_PopupWaitTime() {
 #define PM_WAITTIME_BIG 3500
 
 int CG_TimeForPopup( popupMessageType_t type ) {
-	// Jaybird - cg_popupTime
+	// ozbuild220 - cg_popupTime
 	if( cg_popupTime.integer < 0 )
 		return 0;
 	else if( cg_popupTime.integer > 2000 )
@@ -450,7 +450,7 @@ void CG_DrawPMItems( void ) {
 		return;
 	}
 
-	// Jaybird
+	// ozbuild220
 	if( !cg_numPopups.integer ) {
 		return;
 	}
@@ -460,7 +460,7 @@ void CG_DrawPMItems( void ) {
 		colourText[3] = colour[3] = 1 - ((cg.time - t) / (float)PM_FADETIME);
 	}
 
-	// Jaybird - colored death shader
+	// ozbuild220 - colored death shader
 	switch( cg_pmWaitingList->flag ) {
 		case 1:
 			colourText[2] = 0.f;
@@ -476,7 +476,7 @@ void CG_DrawPMItems( void ) {
 	CG_DrawPic( 4, y, size, size, cg_pmWaitingList->shader );
 	trap_R_SetColor( NULL );
 
-	// Jaybird - colored death shader
+	// ozbuild220 - colored death shader
 	colourText[1] = colourText[2] = 1.f;
 
 	CG_Text_Paint_Ext( 4 + size + 2, y + 12, 0.2f, 0.2f, colourText, cg_pmWaitingList->message, 0, 0, 0, &cgs.media.limboFont2 );
@@ -491,7 +491,7 @@ void CG_DrawPMItems( void ) {
 			colourText[3] = colour[3] = 1.f;
 		}
 
-		// Jaybird - colored death shader
+		// ozbuild220 - colored death shader
 		switch( listItem->flag ) {
 			case 1:
 				colourText[2] = 0.f;
@@ -507,7 +507,7 @@ void CG_DrawPMItems( void ) {
 		CG_DrawPic( 4, y, size, size, listItem->shader );
 		trap_R_SetColor( NULL );
 
-		// Jaybird - colored death shader
+		// ozbuild220 - colored death shader
 		colourText[1] = colourText[2] = 1.f;
 
 		CG_Text_Paint_Ext( 4 + size + 2, y + 12, 0.2f, 0.2f, colourText, listItem->message, 0, 0, 0, &cgs.media.limboFont2 );

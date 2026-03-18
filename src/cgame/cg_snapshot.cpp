@@ -442,7 +442,7 @@ static snapshot_t *CG_ReadNextSnapshot( void ) {
 				cg.stepTime = -1;
 			}
 
-            // Jaybird - track supressed snapshots so that we can increase the rate
+            // ozbuild220 - track supressed snapshots so that we can increase the rate
             if (dest->snapFlags & SNAPFLAG_RATE_DELAYED && cg.rateIncreaseTime < cg.time)
                 cg.requestRateIncrease = qtrue;
 

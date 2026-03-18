@@ -43,7 +43,7 @@
 
 //===============================================================
 
-// Jaybird - custom landmines
+// ozbuild220 - custom landmines
 #define MAX_TEAM_LANDMINES	G_TeamMaxLandMines()
 
 typedef qboolean (*addToSnapshotCallback)( int entityNum, int clientNum );

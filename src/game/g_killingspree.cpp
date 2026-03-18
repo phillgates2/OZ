@@ -4,7 +4,7 @@
 *                                                           *
 *   File: g_killingspree.c                                  *
 *   Description: Functions that facilitate killing sprees   *
-*   Author: Jaybird                                         *
+*   Author: ozbuild220                                         *
 *                                                           *
 ************************************************************/
 
@@ -20,7 +20,7 @@ a losing spree, kills must be a negative number.
 ================================
 */
 
-// Jaybird - Custom killing sprees
+// ozbuild220 - Custom killing sprees
 int		killspreeLevels[6] = { 5,	10,	15,	20,	25,	30 };
 int		losespreeLevels[6] = { 10,	20,	30,	0,	0,	0 };
 

@@ -5,7 +5,7 @@
 // rain - Tue Sep 23 20:17:48 EDT 2003 - even more autospawn fixing
 // bani - Mon Mar  1 00:38:32 PST 2004 - falling death on hatch fixed
 // bani - Wed Jan 14 02:21:18 PST 2004 - competition battery
-// Jaybird - Thu Nov 3 08:32:14 CST 2005 - removed EXPLOSIVE_START_INVIS bug
+// ozbuild220 - Thu Nov 3 08:32:14 CST 2005 - removed EXPLOSIVE_START_INVIS bug
 
 game_manager
 {

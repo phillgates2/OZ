@@ -195,7 +195,7 @@ void G_voteCurrentSetting(gentity_t *ent, const char *cmd, const char *setting)
 // Vote toggling
 int G_voteProcessOnOff(gentity_t *ent, char *arg, char *arg2, qboolean fRefereeCmd, int curr_setting, int vote_allow, int vote_type)
 {
-	// Jaybird - Add Shrubbot permission
+	// ozbuild220 - Add Shrubbot permission
 	if(!vote_allow && ent && !ent->client->sess.referee && !cmd::entityHasPermission( ent, priv::base::voteAny )) {
 		G_voteDisableMessage(ent, aVoteInfo[vote_type].pszVoteName);
 		G_voteCurrentSetting(ent, aVoteInfo[vote_type].pszVoteName, ((curr_setting) ? ENABLED : DISABLED));
@@ -263,7 +263,7 @@ int G_Comp_v(gentity_t *ent, unsigned int dwVoteIndex, char *arg, char *arg2, qb
 		if(trap_Argc() > 2) {
 			G_refPrintf(ent, "Usage: ^3%s %s%s\n", ((fRefereeCmd) ? "\\ref" : "\\callvote"), arg, aVoteInfo[dwVoteIndex].pszVoteHelp);
 			return(G_INVALID);
-		// Jaybird - check for shrubbot permission
+		// ozbuild220 - check for shrubbot permission
 		} else if(vote_allow_comp.integer<=0 && ent && !ent->client->sess.referee && !cmd::entityHasPermission( ent, priv::base::voteAny )) {
 			G_voteDisableMessage(ent, arg);
 			return(G_INVALID);
@@ -303,7 +303,7 @@ int G_Gametype_v(gentity_t *ent, unsigned int dwVoteIndex, char *arg, char *arg2
 	if(arg) {
 		int i = atoi(arg2);
 
-		// Jaybird - check for shrubbot permission
+		// ozbuild220 - check for shrubbot permission
 		if(!vote_allow_gametype.integer && ent && !ent->client->sess.referee && !cmd::entityHasPermission( ent, priv::base::voteAny )) {
 			G_voteDisableMessage(ent, arg);
 			G_GametypeList(ent);
@@ -346,7 +346,7 @@ int G_Kick_v( gentity_t *ent, unsigned int dwVoteIndex, char *arg, char *arg2, q
 	if( arg ) {
 		int pid;
 
-		// Jaybird - check for shrubbot permission
+		// ozbuild220 - check for shrubbot permission
 		if( !vote_allow_kick.integer && ent && !ent->client->sess.referee && !cmd::entityHasPermission( ent, priv::base::voteAny )) {
 			G_voteDisableMessage(ent, arg);
 			return G_INVALID;
@@ -361,7 +361,7 @@ int G_Kick_v( gentity_t *ent, unsigned int dwVoteIndex, char *arg, char *arg2, q
 			return G_INVALID;
 		}
 
-		// Jaybird
+		// ozbuild220
 		if( cmd::entityHasPermission( &g_entities[pid], priv::base::voteImmunity )) {
 			G_refPrintf(ent, "Can't vote to kick admins!");
 			return G_INVALID;
@@ -388,11 +388,11 @@ int G_Kick_v( gentity_t *ent, unsigned int dwVoteIndex, char *arg, char *arg2, q
 	return G_OK;
 }
 
-// Jaybird
+// ozbuild220
 int G_Generic_v(gentity_t *ent, unsigned int dwVoteIndex, char *arg, char *arg2, qboolean fRefereeCmd)
 {
 	if( arg ) {
-		// Jaybird - check for shrubbot permission
+		// ozbuild220 - check for shrubbot permission
 		if(!vote_allow_generic.integer && ent && !ent->client->sess.referee && !cmd::entityHasPermission( ent, priv::base::voteAny )) {
 			G_voteDisableMessage(ent, arg);
 			return(G_INVALID);
@@ -414,7 +414,7 @@ int G_Mute_v(gentity_t *ent, unsigned int dwVoteIndex, char *arg, char *arg2, qb
 	if(arg) {
 		int pid;
 
-		// Jaybird - check for shrubbot permission
+		// ozbuild220 - check for shrubbot permission
 		if(!vote_allow_muting.integer && ent && !ent->client->sess.referee && !cmd::entityHasPermission( ent, priv::base::voteAny )) {
 			G_voteDisableMessage(ent, arg);
 			return(G_INVALID);
@@ -431,7 +431,7 @@ int G_Mute_v(gentity_t *ent, unsigned int dwVoteIndex, char *arg, char *arg2, qb
 			return(G_INVALID);
 		}
 
-		// Jaybird
+		// ozbuild220
 		if( cmd::entityHasPermission( &g_entities[pid], priv::base::voteImmunity )) {
 			G_refPrintf(ent, "Can't vote to mute admins!");
 			return G_INVALID;
@@ -469,7 +469,7 @@ int G_UnMute_v(gentity_t *ent, unsigned int dwVoteIndex, char *arg, char *arg2, 
 	if(arg) {
 		int pid;
 
-		// Jaybird - check for shrubbot permission
+		// ozbuild220 - check for shrubbot permission
 		if(!vote_allow_muting.integer && ent && !ent->client->sess.referee && !cmd::entityHasPermission( ent, priv::base::voteAny )) {
 			G_voteDisableMessage(ent, arg);
 			return(G_INVALID);
@@ -512,7 +512,7 @@ int G_Map_v(gentity_t *ent, unsigned int dwVoteIndex, char *arg, char *arg2, qbo
 		char serverinfo[MAX_INFO_STRING];
 		trap_GetServerinfo(serverinfo, sizeof(serverinfo));
 
-		// Jaybird - check for shrubbot permission
+		// ozbuild220 - check for shrubbot permission
 		if(!vote_allow_map.integer && ent && !ent->client->sess.referee && !cmd::entityHasPermission( ent, priv::base::voteAny )) {
 			G_voteDisableMessage(ent, arg);
 			G_voteCurrentSetting(ent, arg, Info_ValueForKey(serverinfo, "mapname"));
@@ -549,7 +549,7 @@ int G_Campaign_v(gentity_t *ent, unsigned int dwVoteIndex, char *arg, char *arg2
 		char serverinfo[MAX_INFO_STRING];
 		trap_GetServerinfo(serverinfo, sizeof(serverinfo));
 
-		// Jaybird - check for shrubbot permission
+		// ozbuild220 - check for shrubbot permission
 		if(!vote_allow_map.integer && ent && !ent->client->sess.referee && !cmd::entityHasPermission( ent, priv::base::voteAny )) {
 			G_voteDisableMessage(ent, arg);
 			if( g_gametype.integer == GT_WOLF_CAMPAIGN ) {
@@ -608,7 +608,7 @@ int G_MatchReset_v(gentity_t *ent, unsigned int dwVoteIndex, char *arg, char *ar
 {
 	// Vote request (vote is being initiated)
 	if(arg) {
-		// Jaybird - check for shrubbot permission
+		// ozbuild220 - check for shrubbot permission
 		if(!vote_allow_matchreset.integer && ent && !ent->client->sess.referee && !cmd::entityHasPermission( ent, priv::base::voteAny )) {
 			G_voteDisableMessage(ent, arg);
 			return(G_INVALID);
@@ -661,7 +661,7 @@ int G_Nextmap_v(gentity_t *ent, unsigned int dwVoteIndex, char *arg, char *arg2,
 			G_refPrintf(ent, "Usage: ^3%s %s%s\n", ((fRefereeCmd) ? "\\ref" : "\\callvote"), arg, aVoteInfo[dwVoteIndex].pszVoteHelp);
 			return(G_INVALID);
 		} else if(!vote_allow_nextmap.integer && ent && !ent->client->sess.referee && !cmd::entityHasPermission( ent, priv::base::voteAny )) {
-			// Jaybird - check for shrubbot permission
+			// ozbuild220 - check for shrubbot permission
 			G_voteDisableMessage(ent, arg);
 			return(G_INVALID);
 		} else {
@@ -707,7 +707,7 @@ int G_Pub_v(gentity_t *ent, unsigned int dwVoteIndex, char *arg, char *arg2, qbo
 			G_refPrintf(ent, "Usage: ^3%s %s%s\n", ((fRefereeCmd) ? "\\ref" : "\\callvote"), arg, aVoteInfo[dwVoteIndex].pszVoteHelp);
 			return(G_INVALID);
 		} else if(vote_allow_pub.integer<=0 && ent && !ent->client->sess.referee && !cmd::entityHasPermission( ent, priv::base::voteAny )) {
-			// Jaymod - check for shrubbot permission
+			// ozbuild220 - check for shrubbot permission
 			G_voteDisableMessage(ent, arg);
 			return(G_INVALID);
 		}
@@ -731,7 +731,7 @@ int G_Referee_v(gentity_t *ent, unsigned int dwVoteIndex, char *arg, char *arg2,
 	if(arg) {
 		int pid;
 
-		// Jaybird - check for shrubbot permission
+		// ozbuild220 - check for shrubbot permission
 		if(!vote_allow_referee.integer && ent && !ent->client->sess.referee && !cmd::entityHasPermission( ent, priv::base::voteAny )) {
 			G_voteDisableMessage(ent, arg);
 			return(G_INVALID);
@@ -783,7 +783,7 @@ int G_ShuffleTeams_v(gentity_t *ent, unsigned int dwVoteIndex, char *arg, char *
 		if(trap_Argc() > 2) {
 			G_refPrintf(ent, "Usage: ^3%s %s%s\n", ((fRefereeCmd) ? "\\ref" : "\\callvote"), arg, aVoteInfo[dwVoteIndex].pszVoteHelp);	// CHRUKER: b047 - Removed unneeded linebreak
 			return(G_INVALID);
-		// Jaybird - check for shrubbot permission
+		// ozbuild220 - check for shrubbot permission
 		} else if(!vote_allow_shuffleteamsxp.integer && ent && !ent->client->sess.referee && !cmd::entityHasPermission(ent, priv::base::voteAny)) {
 			G_voteDisableMessage(ent, arg);
 			return(G_INVALID);
@@ -857,7 +857,7 @@ int G_SwapTeams_v(gentity_t *ent, unsigned int dwVoteIndex, char *arg, char *arg
 		if(trap_Argc() > 2) {
 			G_refPrintf(ent, "Usage: ^3%s %s%s\n", ((fRefereeCmd) ? "\\ref" : "\\callvote"), arg, aVoteInfo[dwVoteIndex].pszVoteHelp);
 			return(G_INVALID);
-		// Jaybird - check for shrubbot permission
+		// ozbuild220 - check for shrubbot permission
 		} else if(!vote_allow_swapteams.integer && ent && !ent->client->sess.referee && !cmd::entityHasPermission(ent, priv::base::voteAny)) {
 			G_voteDisableMessage(ent, arg);
 			return(G_INVALID);
@@ -917,7 +917,7 @@ int G_Timelimit_v(gentity_t *ent, unsigned int dwVoteIndex, char *arg, char *arg
 {
 	// Vote request (vote is being initiated)
 	if(arg) {
-		// Jaybird - check for shrubbot permission
+		// ozbuild220 - check for shrubbot permission
 		if(!vote_allow_timelimit.integer && ent && !ent->client->sess.referee && !cmd::entityHasPermission(ent, priv::base::voteAny)) {
 			G_voteDisableMessage(ent, arg);
 			G_voteCurrentSetting(ent, arg, g_timelimit.string);
@@ -961,7 +961,7 @@ int G_Warmupfire_v(gentity_t *ent, unsigned int dwVoteIndex, char *arg, char *ar
 									(match_warmupDamage.integer > 2) ? 2 :
 																	   match_warmupDamage.integer;
 
-		// Jaybird - check for shrubbot permission
+		// ozbuild220 - check for shrubbot permission
 		if(!vote_allow_warmupdamage.integer && ent && !ent->client->sess.referee && !cmd::entityHasPermission(ent, priv::base::voteAny)) {
 			G_voteDisableMessage(ent, arg);
 			G_WarmupDamageTypeList(ent);
@@ -1007,7 +1007,7 @@ int G_Unreferee_v(gentity_t *ent, unsigned int dwVoteIndex, char *arg, char *arg
 	if(arg) {
 		int pid;
 
-		// Jaybird - check for shrubbot permission
+		// ozbuild220 - check for shrubbot permission
 		if(!vote_allow_referee.integer && ent && !ent->client->sess.referee && !cmd::entityHasPermission(ent, priv::base::voteAny)) {
 			G_voteDisableMessage(ent, arg);
 			return(G_INVALID);

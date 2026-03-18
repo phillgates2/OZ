@@ -569,7 +569,7 @@ static void CG_MessageMode_f( void ) {
 		trap_Cvar_Set( "cg_messageType", "3" );
 	}
 	
-	// Jaybird - private message
+	// ozbuild220 - private message
 	else if( !Q_stricmp( cmd, "messagemode4" ) )
 	{
 		trap_Cvar_Set( "cg_messageText", "" );
@@ -654,8 +654,8 @@ static void CG_PrivateSend_f( void )
 		
 }
 
-static void CG_PrintJaymodInfo_f( void ) {
-	char *s = Info_ValueForKey( CG_ConfigString( CS_JAYMODINFO ), "jver" );
+static void CG_Printozbuild220Info_f( void ) {
+	char *s = Info_ValueForKey( CG_ConfigString( CS_OZBUILD220INFO ), "jver" );
     const string stitle = s ? s : "undefined";
 
     using namespace text;
@@ -670,17 +670,17 @@ static void CG_PrintJaymodInfo_f( void ) {
     colB.flags |= ios::left;
 
     Buffer buf( xcdim );
-    buf << xheader( JAYMOD_namex ) << ' ' << xheader( "Version Info" )
-        << '\n' << colA( "website " )        << colB( JAYMOD_website )
-        << '\n' << colA( "IRC channel" )     << colB( JAYMOD_irc )
-        << '\n' << colA( "client" )          << colB( JAYMOD_title )
+    buf << xheader( OZBUILD220_namex ) << ' ' << xheader( "Version Info" )
+        << '\n' << colA( "website " )        << colB( OZBUILD220_website )
+        << '\n' << colA( "IRC channel" )     << colB( OZBUILD220_irc )
+        << '\n' << colA( "client" )          << colB( OZBUILD220_title )
         << '\n' << colA( "server" )          << colB( stitle )
-        << '\n' << colA( "repo UUID" )       << colB( JAYMOD_repoUUID )
-        << '\n' << colA( "repo rev" )        << colB( JAYMOD_repoLCRev )
-        << '\n' << colA( "repo date" )       << colB( JAYMOD_repoLCDate )
-        << '\n' << colA( "build stability" ) << colB( JAYMOD_buildStability )
-        << '\n' << colA( "build target" )    << colB( JAYMOD_buildTarget )
-        << '\n' << colA( "build date" )      << colB( JAYMOD_buildDate )
+        << '\n' << colA( "repo UUID" )       << colB( OZBUILD220_repoUUID )
+        << '\n' << colA( "repo rev" )        << colB( OZBUILD220_repoLCRev )
+        << '\n' << colA( "repo date" )       << colB( OZBUILD220_repoLCDate )
+        << '\n' << colA( "build stability" ) << colB( OZBUILD220_buildStability )
+        << '\n' << colA( "build target" )    << colB( OZBUILD220_buildTarget )
+        << '\n' << colA( "build date" )      << colB( OZBUILD220_buildDate )
         << '\n';
 
     ETDevice dev;
@@ -694,7 +694,7 @@ static void CG_PrintJaymodInfo_f( void ) {
 }
 
 static void CG_PrintTextShortcuts_f( void ) {
-	CG_Printf( JAYMOD_namex " ^3Text Shortcuts\n" );
+	CG_Printf( OZBUILD220_namex " ^3Text Shortcuts\n" );
 	CG_Printf( "---------------------\n" );
 	CG_Printf( "^3[a] ^7- The last person who gave you ammo\n" );
 	CG_Printf( "^3[d] ^7- The last person who killed you\n" );
@@ -1120,13 +1120,13 @@ static consoleCommand_t	commands[] =
 	{ "messageMode3", CG_MessageMode_f },
 	{ "messageSend", CG_MessageSend_f },
 
-	// Jaybird - private messaging
+	// ozbuild220 - private messaging
 	{ "messageMode4", CG_MessageMode_f },
 	{ "privateSend", CG_PrivateSend_f },
 
-	// Jaybird
+	// ozbuild220
 	{ "textshortcuts", CG_PrintTextShortcuts_f },
-	{ "jaymodinfo", CG_PrintJaymodInfo_f },
+	{ "ozbuild220info", CG_Printozbuild220Info_f },
 	{ "macinfo",	CG_MacInfo_f },
 	
 	{ "SetWeaponCrosshair", CG_SetWeaponCrosshair_f },
@@ -1312,12 +1312,12 @@ void CG_InitConsoleCommands( void ) {
 	trap_AddCommand ("vsay_team");
 	trap_AddCommand ("where");
 
-	// Jaybird - Jaymod commands
+	// ozbuild220 - ozbuild220 commands
 	trap_AddCommand ("campaigninfo");
 	trap_AddCommand ("m");
 	trap_AddCommand ("messagemode4");
 	trap_AddCommand ("textshortcuts");
-	trap_AddCommand ("jaymodinfo");
+	trap_AddCommand ("ozbuild220info");
 
 	trap_AddCommand ("sclogin");
 	trap_AddCommand ("sclogout");

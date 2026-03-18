@@ -647,7 +647,7 @@ static void CG_DrawPlayerEntity( mapEntityData_t* mEnt, float x, float y, float 
         float offset = 12;
         bool draw = true;
 
-        // Jaybird - check for culling
+        // ozbuild220 - check for culling
         if (scissor) {
             offset *= CM_ALT_SCALE;
 
@@ -1340,7 +1340,7 @@ void CG_DrawMap( float x, float y, float w, float h, int mEntFilter, mapScissor_
 			vec4_t color;
 			Vector4Set( color, 1.f, 1.f, 1.f, alpha );
 			trap_R_SetColor( color );
-            // Jaybird - since the icons now need an alpha background, include a fake one
+            // ozbuild220 - since the icons now need an alpha background, include a fake one
             CG_DrawPic(x, y, w, h, cgs.media.commandCentreMapMask);
 			if( cgs.ccLayers ) {
 				CG_DrawPic(x, y, w, h, cgs.media.commandCentreMapShaderTrans[cgs.ccSelectedLayer] );
@@ -1567,7 +1567,7 @@ void CG_DrawAutoMap( void ) {
 	w = CM_DEFAULT_W;
 	h = CM_DEFAULT_H;
 
-    // Jaybird - Alternate Hud
+    // ozbuild220 - Alternate Hud
 	if (cg_althud.integer) {
 		x = CM_ALT_X;
 		y = CM_ALT_Y;
@@ -1577,7 +1577,7 @@ void CG_DrawAutoMap( void ) {
 
     if( cgs.autoMapExpanded ) {	
 		if( cg.time - cgs.autoMapExpandTime < 100.f ) {
-			// Jaybird - Alternate Hud
+			// ozbuild220 - Alternate Hud
 			if (!cg_althud.integer)
 				y -= ((cg.time - cgs.autoMapExpandTime) / 100.f) * 128.f;
 			else
@@ -1594,7 +1594,7 @@ void CG_DrawAutoMap( void ) {
 			CG_DrawExpandedAutoMap();
 			return;
 		} else if( ( cg.time - cgs.autoMapExpandTime > 150.f ) && ( cg.time - cgs.autoMapExpandTime < 250.f ) ) {
-			// Jaybird - Alternate Hud
+			// ozbuild220 - Alternate Hud
 			if (!cg_althud.integer)
 				y = (y - 128.f) + ((cg.time - cgs.autoMapExpandTime - 150.f) / 100.f) * 128.f;
 			else

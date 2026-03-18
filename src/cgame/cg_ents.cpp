@@ -1136,7 +1136,7 @@ void CG_Missile( centity_t *cent ) {
 		VectorCopy( ent.origin, ent.lightingOrigin );
 		ent.renderfx |= RF_LIGHTING_ORIGIN;
 
-		// Jaybird - modified for Shoutcasters
+		// ozbuild220 - modified for Shoutcasters
 		if( cgs.clientinfo[ cg.clientNum ].team == TEAM_SPECTATOR ) {
 			if(cent->currentState.teamNum < 4 && !cent->currentState.modelindex2) {
 				ent.origin[2] -= 8;

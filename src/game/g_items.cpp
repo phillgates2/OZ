@@ -361,7 +361,7 @@ weapon_t G_GetPrimaryWeaponForClient( gclient_t *client )
 		}
 	}
 
-	// Jaybird - added for fallthrough
+	// ozbuild220 - added for fallthrough
 	if (COM_BitCheck( client->ps.weapons, WP_MP40 ))
 		return WP_MP40;
 	if (COM_BitCheck( client->ps.weapons, WP_THOMPSON ))
@@ -480,7 +480,7 @@ qboolean G_CanPickupWeapon( weapon_t weapon, gentity_t* ent ) {
 /*
 ================
 Pickup_Binocs
-Jaybird - Custom function for adding binocs if picked up.
+ozbuild220 - Custom function for adding binocs if picked up.
 ================
 */
 int Pickup_Binocs( gentity_t *ent, gentity_t *other ) {
@@ -500,7 +500,7 @@ int Pickup_Weapon( gentity_t *ent, gentity_t *other ) {
 	// JPW NERVE -- magic ammo for any two-handed weapon
 	if( ent->item->giTag == WP_AMMO ) {
 
-		// Jaybird - Don't allow ammo pickup while knifeonly is turned on.
+		// ozbuild220 - Don't allow ammo pickup while knifeonly is turned on.
 		if (g_knifeonly.integer)
 			return 0;
 
@@ -515,7 +515,7 @@ int Pickup_Weapon( gentity_t *ent, gentity_t *other ) {
 						G_LogPrintf("Ammo_Pack: %d %d\n", ent->parent - g_entities, other - g_entities);	// OSP
 					}
 				}
-				// Jaybird - shrubbot text shortcuts
+				// ozbuild220 - shrubbot text shortcuts
 				Q_strncpyz(other->client->pers.lastammo, ent->parent->client->pers.netname, sizeof(other->client->pers.lastammo));
 
 				ent->parent->client->PCSpecialPickedUpCount++;
@@ -565,7 +565,7 @@ int Pickup_Weapon( gentity_t *ent, gentity_t *other ) {
 
 				if( primaryWeapon ) {
 					// drop our primary weapon
-					// Jaybird - hack to make sure soldier's do not drop
+					// ozbuild220 - hack to make sure soldier's do not drop
 					// their heavy weapon in favor over the smg when level 4+
 					if (other->client->sess.playerType == PC_SOLDIER &&
 						other->client->sess.skill[SK_HEAVY_WEAPONS] >= 4) {
@@ -642,7 +642,7 @@ int Pickup_Health (gentity_t *ent, gentity_t *other) {
 	int			max;
 //	int			quantity = 0;
 
-	// Jaybird - poison syringes
+	// ozbuild220 - poison syringes
 	// do NOT let them pick up health that is either theirs or does not have an owner
 	// (i.e. dropped packs on death) when poisoned
 	if( G_IsPoisoned( other ) && ( !ent->parent || ent->parent == other ))
@@ -655,7 +655,7 @@ int Pickup_Health (gentity_t *ent, gentity_t *other) {
 				AddScore(ent->parent, WOLF_HEALTH_UP);
 				G_LogPrintf("Health_Pack: %d %d\n", ent->parent - g_entities, other - g_entities);	// OSP
 			}
-			// Jaybird - shrubbot text shortcuts
+			// ozbuild220 - shrubbot text shortcuts
 			Q_strncpyz(other->client->pers.lasthealth, ent->parent->client->pers.netname, sizeof(other->client->pers.lasthealth));
 
 			G_AddSkillPoints( ent->parent, SK_FIRST_AID, 1.f );
@@ -664,7 +664,7 @@ int Pickup_Health (gentity_t *ent, gentity_t *other) {
 		}
 	}	
 	
-	// Jaybird - clear poison
+	// ozbuild220 - clear poison
 	//G_ResetPoisonEvents( other );
 	if( G_IsPoisoned( other ) && (!ent->parent || ent->parent != other ))
 		G_ResetOnePoisonEvent( other );
@@ -743,7 +743,7 @@ void Touch_Item_Auto( gentity_t *ent, gentity_t *other, trace_t *trace )
 
 	if( !ent->active && ent->item->giType == IT_WEAPON ) {
 		if( ent->item->giTag != WP_AMMO ) {
-			// Jaybird - allow auto pickup of binocs
+			// ozbuild220 - allow auto pickup of binocs
 			if( !COM_BitCheck( other->client->ps.weapons, ent->item->giTag ) && ent->item->giTag != WP_BINOCULARS) {
 				return;	// force activate only
 			}
@@ -820,7 +820,7 @@ void Touch_Item( gentity_t *ent, gentity_t *other, trace_t *trace ) {
     int respawn;
 	switch( ent->item->giType ) {
 	case IT_WEAPON:
-		// Jaybird - Check if item is binocs
+		// ozbuild220 - Check if item is binocs
 		if (ent->item->giTag == WP_BINOCULARS)
 			respawn = Pickup_Binocs( ent, other );
 		else
@@ -939,7 +939,7 @@ gentity_t *LaunchItem( gitem_t *item, vec3_t origin, vec3_t velocity, int ownerN
 	dropped->s.pos.trTime = level.time;
 	VectorCopy( velocity, dropped->s.pos.trDelta );
 
-    // Jaybird - save network traffic
+    // ozbuild220 - save network traffic
     SnapVector(dropped->s.pos.trDelta);
 
 	// ydnar: set yaw to parent angles 

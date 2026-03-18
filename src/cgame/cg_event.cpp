@@ -158,7 +158,7 @@ static void CG_Obituary( entityState_t *ent ) {
 		ca = &cgs.clientinfo[attacker];
 	}
 
-	// Jaybird - Obituary Filter
+	// ozbuild220 - Obituary Filter
 	if( cg_obituaryFilter.integer == 2)
 		return;
 	else if( cg_obituaryFilter.integer == 1 && (!ca || ca->clientNum != cg.clientNum) && ci->clientNum != cg.clientNum )
@@ -257,7 +257,7 @@ static void CG_Obituary( entityState_t *ent ) {
 			// bani - more amusing
 			message = "danced on his airstrike marker";
 			break;
-		case MOD_REFLECTED_FF: // Jaybird
+		case MOD_REFLECTED_FF: // ozbuild220
 			message = "got a taste of his own friendly fire.";
 			break;
 		// no obituary message if changing teams
@@ -278,7 +278,7 @@ static void CG_Obituary( entityState_t *ent ) {
 	if (message) {
 		flags = 1;
 		message = CG_TranslateString( message );
-		// Jaybird - Obituary Location
+		// ozbuild220 - Obituary Location
 		switch(cg_obituaryLocation.integer) {
 			case OBIT_CHAT:
 				CG_AddToTeamChat(va("%s ^7%s.",ci->name, message), -1, 5);
@@ -507,7 +507,7 @@ static void CG_Obituary( entityState_t *ent ) {
 			message2 = "'s airstrike marker";
 			break;
 
-		case MOD_GOOMBA: // Jaybird
+		case MOD_GOOMBA: // ozbuild220
 			message = "got stomped on by";
 			message2 = "";
 			break;
@@ -551,7 +551,7 @@ static void CG_Obituary( entityState_t *ent ) {
 			message = CG_TranslateString( message );
 			if ( message2 ) {
 				message2 = CG_TranslateString( message2 );
-				// Jaybird - Obituary Location
+				// ozbuild220 - Obituary Location
 				switch(cg_obituaryLocation.integer) {
 					case OBIT_CHAT:
 						CG_AddToTeamChat(va("%s%s ^7%s %s^7%s", teamkill, targetName, message, attackerName, message2 ), -1, 5);
@@ -569,7 +569,7 @@ static void CG_Obituary( entityState_t *ent ) {
 	}
 
 	// we don't know what it was
-	// Jaybird - Obituary Location
+	// ozbuild220 - Obituary Location
 	switch(cg_obituaryLocation.integer) {
 		case OBIT_CHAT:
 			CG_AddToTeamChat(va("%s ^7died.", targetName), -1, 5);
@@ -2209,7 +2209,7 @@ void CG_EntityEvent( centity_t *cent, vec3_t position ) {
 
 	case EV_M97_PUMP:
 		DEBUGNAME("EV_M97_PUMP");
-		// Jaybird - I used the spindown slot for pump sound
+		// ozbuild220 - I used the spindown slot for pump sound
 		trap_S_StartSound (NULL, es->number, CHAN_WEAPON, cg_weapons[es->weapon].reloadFastSound );
 		break;
 

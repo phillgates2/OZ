@@ -540,7 +540,7 @@ void heal_touch( gentity_t *self, gentity_t *other, trace_t *trace ) {
 	}
 }
 
-// Jaybird
+// ozbuild220
 #define HEALTH_REGENTIME g_healthRechargeTime.integer
 void trigger_heal_think(gentity_t* self) {
 	self->nextthink = level.time + HEALTH_REGENTIME;
@@ -684,7 +684,7 @@ void ammo_touch( gentity_t *self, gentity_t *other, trace_t *trace ) {
 
 	memset(touchClients, 0, sizeof(touchClients));
 
-	// Jaybird - trying to keep ammo in g_knifeonly
+	// ozbuild220 - trying to keep ammo in g_knifeonly
 	if( g_knifeonly.integer)
 		return;
 
@@ -736,7 +736,7 @@ void ammo_touch( gentity_t *self, gentity_t *other, trace_t *trace ) {
 	}
 }
 
-// Jaybird
+// ozbuild220
 #define AMMO_REGENTIME g_ammoRechargeTime.integer
 void trigger_ammo_think(gentity_t* self) {
 	self->nextthink = level.time + AMMO_REGENTIME;

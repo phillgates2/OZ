@@ -141,7 +141,7 @@ void G_MissileImpact( gentity_t *ent, trace_t *trace, int impactDamage ) {
 
 	other = &g_entities[trace->entityNum];
 
-	// Jaybird - throwing knives
+	// ozbuild220 - throwing knives
 	// Update the damage based on speed.
 	if( ent->s.weapon == WP_KNIFE ) {
 		ent->damage = int( VectorLength( ent->s.pos.trDelta ) / 20 );
@@ -211,7 +211,7 @@ void G_MissileImpact( gentity_t *ent, trace_t *trace, int impactDamage ) {
 
 			G_Damage( other->dmgparent ? other->dmgparent : other, ent, &g_entities[ent->r.ownerNum], velocity, ent->s.origin, damage, 0, ent->methodOfDeath );
 
-			// Jaybird - added poison throwing knives
+			// ozbuild220 - added poison throwing knives
 			// Tons of things to check here...
 			if (
 				( cvars::bg_weapons.ivalue & SBW_PSTHKNIVES ) &&
@@ -351,7 +351,7 @@ void G_ExplodeMissile( gentity_t *ent ) {
 	qboolean	small =	qfalse;
 	int			etype;
 
-	// Jaybird - #43
+	// ozbuild220 - #43
 	// If the player switched teams, do not allow the artillery strike
 	if (ent->s.weapon == WP_ARTY) {
 		if (!ent->parent->client || ent->parent->client->sess.sessionTeam != ent->s.teamNum) {
@@ -534,7 +534,7 @@ void G_MissileDie( gentity_t *self, gentity_t *inflictor, gentity_t *attacker, i
 	self->think			= G_ExplodeMissile;
 	self->nextthink		= level.time + 10;
 
-	// Jaybird - vulnerable satchel
+	// ozbuild220 - vulnerable satchel
 	if( self->s.weapon == WP_SATCHEL ) {
 		gentity_t *owner = g_entities + self->s.clientNum;
 
@@ -1746,7 +1746,7 @@ qboolean sEntWillTriggerMine(gentity_t *ent, gentity_t *mine)
 	{
 		vec3_t dist;
 
-		// Jaybird - disable friendly mine tripping
+		// ozbuild220 - disable friendly mine tripping
 		if ((g_engineers.integer & ENGI_FRIENDLYMINES) && ent->client->sess.sessionTeam == mine->s.teamNum && mine->parent != ent )
 			return qfalse;
 
@@ -1899,7 +1899,7 @@ qboolean G_LandmineSnapshotCallback( int entityNum, int clientNum ) {
 		return qtrue;
 	}
 
-	// Jaybird - Shoutcaster capability
+	// ozbuild220 - Shoutcaster capability
 	// Do not let people following a SC see mines
 	if( clEnt->client->sess.sessionTeam == TEAM_SPECTATOR && clEnt->client->sess.shoutcaster && clEnt->client->sess.spectatorState != SPECTATOR_FOLLOW ) {
 		return qtrue;
@@ -1962,7 +1962,7 @@ gentity_t *fire_grenade (gentity_t *self, vec3_t start, vec3_t dir, int grenadeW
 			bolt->nextthink = 0;
 			break;
 
-		case WP_KNIFE: // Jaybird - throwing knives
+		case WP_KNIFE: // ozbuild220 - throwing knives
 			noExplode = qtrue;
 			break;
 	}
@@ -2036,7 +2036,7 @@ gentity_t *fire_grenade (gentity_t *self, vec3_t start, vec3_t dir, int grenadeW
 			bolt->splashMethodOfDeath	= MOD_GRENADE_LAUNCHER;
 			bolt->s.eFlags				= EF_BOUNCE_HALF | EF_BOUNCE;
 
-			// Jaybird - Vulnerable Weapons
+			// ozbuild220 - Vulnerable Weapons
 			if( g_vulnerableWeapons.integer & VULN_GRENADE ) {
 				bolt->health = 15;
 				bolt->takedamage = qtrue;
@@ -2056,7 +2056,7 @@ gentity_t *fire_grenade (gentity_t *self, vec3_t start, vec3_t dir, int grenadeW
 			bolt->splashMethodOfDeath	= MOD_GRENADE_LAUNCHER;
 			bolt->s.eFlags				= EF_BOUNCE_HALF | EF_BOUNCE;
 
-			// Jaybird - Vulnerable Weapons
+			// ozbuild220 - Vulnerable Weapons
 			if( g_vulnerableWeapons.integer & VULN_GRENADE ) {
 				bolt->health = 15;
 				bolt->takedamage = qtrue;
@@ -2077,7 +2077,7 @@ gentity_t *fire_grenade (gentity_t *self, vec3_t start, vec3_t dir, int grenadeW
 			bolt->methodOfDeath			= MOD_SMOKEGRENADE;
 			bolt->splashMethodOfDeath	= MOD_SMOKEGRENADE;
 
-			// Jaybird - Vulnerable Weapons
+			// ozbuild220 - Vulnerable Weapons
 			if( g_vulnerableWeapons.integer & VULN_CANISTER ) {
 				bolt->health = 15;
 				bolt->takedamage = qtrue;
@@ -2176,7 +2176,7 @@ gentity_t *fire_grenade (gentity_t *self, vec3_t start, vec3_t dir, int grenadeW
 			VectorSet(bolt->r.maxs, 12, 12, 20);
 			VectorCopy(bolt->r.maxs, bolt->r.absmax);
 
-			// Jaybird - Vulnerable Weapons
+			// ozbuild220 - Vulnerable Weapons
 			if( g_vulnerableWeapons.integer & VULN_SATCHEL ) {
 				bolt->health = 50;
 				bolt->takedamage = qtrue;
@@ -2284,7 +2284,7 @@ gentity_t *fire_rocket (gentity_t *self, vec3_t start, vec3_t dir) {
 	bolt->splashDamage = G_GetWeaponDamage(WP_PANZERFAUST); // JPW NERVE
 	bolt->splashRadius = 300; //G_GetWeaponDamage(WP_PANZERFAUST);	// Arnout : hardcoded bleh hack
 
-	// Jaybird - half damage in Panzer War mode
+	// ozbuild220 - half damage in Panzer War mode
 	if (cvars::bg_panzerWar.ivalue) {
 		bolt->damage = int( bolt->damage * 0.33f );
 		bolt->splashDamage = int( bolt->splashDamage * 0.33f );

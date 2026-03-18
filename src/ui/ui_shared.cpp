@@ -4128,10 +4128,10 @@ static bind_t g_bindings[] = {
 	{ "+leanright",	'e',			-1,	K_PGDN,			-1,	-1,	-1 },
 	{ "+leanleft",	'q',			-1,	K_DEL,			-1,	-1,	-1 },
 	{ "+prone",		'x',			-1,	K_SHIFT,		-1,	-1,	-1 },
-	{ "playdead",	'p',			-1,	'p',			-1, -1, -1 },	// Jaybird
+	{ "playdead",	'p',			-1,	'p',			-1, -1, -1 },	// ozbuild220
 	{ "+attack",	K_MOUSE1,		-1,	K_MOUSE1,		-1,	-1,	-1 },
-	{ "+attack2",	K_MOUSE2,		-1, K_MOUSE2,		-1, -1, -1 },	// Jaybird
-//	{ "weapalt",	K_MOUSE4,		-1,	K_MOUSE4,		-1,	-1,	-1 },	// Jaybird
+	{ "+attack2",	K_MOUSE2,		-1, K_MOUSE2,		-1, -1, -1 },	// ozbuild220
+//	{ "weapalt",	K_MOUSE4,		-1,	K_MOUSE4,		-1,	-1,	-1 },	// ozbuild220
 	{ "weapprev",	K_MWHEELDOWN,	-1,	K_MWHEELDOWN,	-1,	-1,	-1 },
 	{ "weapnext",	K_MWHEELUP,		-1,	K_MWHEELUP,		-1,	-1,	-1 },
 	{ "weaponbank 10",	'0',		-1,	'0',			-1,	-1,	-1 },

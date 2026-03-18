@@ -179,7 +179,7 @@ void TossClientItems( gentity_t *self ) {
 		ent->r.mins[2] -= 8;
 	}
 	
-	// Jaybird - Drop ammo or health on death for respective class
+	// ozbuild220 - Drop ammo or health on death for respective class
 	if (self->client->sess.playerType == PC_MEDIC) {
 		for (i = 0; i < g_dropHealth.integer; i++) {
 			item = BG_FindItemForClassName("item_health");
@@ -380,7 +380,7 @@ void player_die( gentity_t *self, gentity_t *inflictor, gentity_t *attacker, int
 	//float		timeLived;
 	weapon_t	weap;
 
-	// Jaybird - override/set weapon
+	// ozbuild220 - override/set weapon
     	if( meansOfDeath == MOD_FEAR ) {
 		weap = BG_WeaponForMOD( self->client->lasthurt_mod );
     	} else if (meansOfDeath == MOD_FALLING && self->client->pmext.wasShoved) {
@@ -479,7 +479,7 @@ void player_die( gentity_t *self, gentity_t *inflictor, gentity_t *attacker, int
 	// Player isn't playing dead now, he really is dead!
 	self->client->ps.eFlags &= ~EF_PLAYDEAD;
 
-	// Jaybird - clear poison effects
+	// ozbuild220 - clear poison effects
 	self->client->ps.eFlags &= ~EF_POISON;
 	G_ResetPoisonEvents(self);
 
@@ -536,12 +536,12 @@ void player_die( gentity_t *self, gentity_t *inflictor, gentity_t *attacker, int
 	ent->s.otherEntityNum2 = killer;
 	ent->r.svFlags = SVF_BROADCAST;	// send to everyone
 
-	// Jaybird - They're dead.  Adjust their spree info.
+	// ozbuild220 - They're dead.  Adjust their spree info.
 	// G_endKillSpree(self, attacker, meansOfDeath);
 	G_AddLoseSpree( self );
 
 	self->enemy = attacker;
-	// Jaybird - shrubbot shortcuts
+	// ozbuild220 - shrubbot shortcuts
 	Q_strncpyz(self->client->pers.lastkilled, killerName, sizeof(self->client->pers.lastkilled));
     if (attacker && attacker->client) {
 		Q_strncpyz(attacker->client->pers.lastkill, self->client->pers.netname, sizeof(attacker->client->pers.lastkill));
@@ -589,7 +589,7 @@ void player_die( gentity_t *self, gentity_t *inflictor, gentity_t *attacker, int
 		if ( attacker == self || OnSameTeam (self, attacker ) ) {
 
 			// DHM - Nerve :: Complaint lodging
-			// Jaybird - shrubbot immunity
+			// ozbuild220 - shrubbot immunity
 			if( attacker != self && !level.warmupEndTime && cvars::gameState.ivalue == GS_PLAYING && !cmd::entityHasPermission( attacker, priv::base::voteImmunity )) {
 				if( attacker->client->pers.localClient )
 				{
@@ -626,7 +626,7 @@ void player_die( gentity_t *self, gentity_t *inflictor, gentity_t *attacker, int
 			// JPW NERVE -- mostly added as conveneience so we can tweak from the #defines all in one place
 			AddScore(attacker, WOLF_FRAG_BONUS);
 
-			// Jaybird - Only run these if the player:
+			// ozbuild220 - Only run these if the player:
 			// a) exists
 			// b) isn't the one who died
 			G_EndLoseSpree(attacker);
@@ -728,7 +728,7 @@ void player_die( gentity_t *self, gentity_t *inflictor, gentity_t *attacker, int
 
 //	trap_UnlinkEntity( self );
 	// ydnar: so bodoes don't clip into world
-	// Jaybird: ClientHiboxMaxZ will take care of effective hitbox
+	// ozbuild220: ClientHiboxMaxZ will take care of effective hitbox
 	self->r.maxs[2] = self->client->ps.crouchMaxZ;
 	self->client->ps.maxs[2] = self->client->ps.crouchMaxZ;
 	trap_LinkEntity( self );
@@ -1101,7 +1101,7 @@ void G_Damage( gentity_t *targ, gentity_t *inflictor, gentity_t *attacker, const
 	save = 0;
 
 	if ( attacker->client && targ->client && targ != attacker && targ->health > 0 ) {
-		// Jaybird - Hitsounds
+		// ozbuild220 - Hitsounds
 		// vsay "hold your fire" on the first hit of a teammate
 		// only applies if the player has been hurt before
 		// and the match is not in warmup.
@@ -1129,7 +1129,7 @@ void G_Damage( gentity_t *targ, gentity_t *inflictor, gentity_t *attacker, const
 	}
 
 	// save some from flak jacket
-	// Jaybird - engineer class carryover
+	// ozbuild220 - engineer class carryover
 	if( targ->client && targ->client->sess.skill[SK_EXPLOSIVES_AND_CONSTRUCTION] >= 4 && ( targ->client->sess.playerType == PC_ENGINEER || ( cvars::bg_skills.ivalue & SBS_ENGI ))) {
 		if( mod == MOD_GRENADE ||
 			mod == MOD_GRENADE_LAUNCHER ||
@@ -1237,7 +1237,7 @@ void G_Damage( gentity_t *targ, gentity_t *inflictor, gentity_t *attacker, const
 		}
 
 		if( g_damagexp.integer && client && G_GetTeamFromEntity( inflictor ) != G_GetTeamFromEntity( targ )) {
-			// Jaybird - give them some per hit
+			// ozbuild220 - give them some per hit
 			// They get 1 XP per 50 damage, so multiple .02 * take
 			int skill = G_SkillForMOD( mod );
 			if( skill >= 0 )
@@ -1348,7 +1348,7 @@ void G_Damage( gentity_t *targ, gentity_t *inflictor, gentity_t *attacker, const
 		}
 
 		// Ridah, this needs to be done last, incase the health is altered in one of the event calls
-		// Jaybird - playdead check
+		// ozbuild220 - playdead check
 		if ( targ->client ) {
 			targ->client->ps.stats[STAT_HEALTH] = targ->health;
 		}

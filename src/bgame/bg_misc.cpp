@@ -62,7 +62,7 @@ const char* medalNames[SK_NUM_SKILLS] = {
 	"Silver Snake"
 };
 
-// Jaybird - Custom skill levels
+// ozbuild220 - Custom skill levels
 int skillLevels[SK_NUM_SKILLS][NUM_SKILL_LEVELS] = {
 	{ 0, 20, 50, 90, 140, 200 },
 	{ 0, 20, 50, 90, 140, 200 },
@@ -94,7 +94,7 @@ int weapBanksMultiPlayer[MAX_WEAP_BANKS_MP][MAX_WEAPS_IN_BANK_MP] = {
 	{0,						0,						0,					0,							0,						0,							0,			0,			0,			0,		0,				0,			0,			0,			0			},	// empty bank '0'
 	{WP_KNIFE,				0,						0,					0,							0,						0,							0,			0,			0,			0,		0,				0,			0,			0,			0			},
 	{WP_LUGER,				WP_COLT,				WP_AKIMBO_COLT,		WP_AKIMBO_LUGER,			WP_AKIMBO_SILENCEDCOLT,	WP_AKIMBO_SILENCEDLUGER,	0,			0,			0,			0,		0,				0,			0,			0,			0			},
-	{WP_PANZERFAUST,		WP_FLAMETHROWER,		WP_MOBILE_MG42,		WP_MORTAR,					WP_GARAND,				WP_CARBINE,					WP_STEN,	WP_FG42,	WP_K43,		WP_KAR98,	WP_M97,		WP_MP40,	WP_THOMPSON,0,			0			},	// Jaybird - rearranged so SMG can be modified on-the-fly
+	{WP_PANZERFAUST,		WP_FLAMETHROWER,		WP_MOBILE_MG42,		WP_MORTAR,					WP_GARAND,				WP_CARBINE,					WP_STEN,	WP_FG42,	WP_K43,		WP_KAR98,	WP_M97,		WP_MP40,	WP_THOMPSON,0,			0			},	// ozbuild220 - rearranged so SMG can be modified on-the-fly
 	{WP_GRENADE_LAUNCHER,	WP_GRENADE_PINEAPPLE,	WP_MOLOTOV,         WP_POISON_SYRINGE,	        0,						0,							0,			0,			0,			0,		0,				0,			0,			0,			0			},
 	{WP_MEDIC_SYRINGE,		WP_PLIERS,				WP_SMOKE_MARKER,	WP_SMOKE_BOMB,				WP_POISON_GAS,			0,							0,			0,			0,			0,		0,				0,			0,			0,			0			},
 	{WP_DYNAMITE,			WP_MEDKIT,				WP_AMMO,			WP_SATCHEL,					WP_SATCHEL_DET,			0,							0,			0,			0,			0,		0,				0,			0,			0,			0			},
@@ -3090,7 +3090,7 @@ BG_AddMagicAmmo:
 WARNING: when numOfClips is 0, DO NOT CHANGE ANYTHING under ps.
 =================================
 */
-// Jaybird - Sniper War
+// ozbuild220 - Sniper War
 // This is here so that people cannot pick up grenades
 // during a sniper war.  Stupid n00bs.
 int BG_GrenadesForClass( int cls, int* skills ) {
@@ -3183,7 +3183,7 @@ qboolean BG_AddMagicAmmo( playerState_t *ps, int *skill, int teamNum, int numOfC
 		}
 	}
 
-	// Jaybird - add adrenaline so others can restock
+	// ozbuild220 - add adrenaline so others can restock
 	if( COM_BitCheck( ps->weapons, WP_MEDIC_SYRINGE ) ||
 		COM_BitCheck( ps->weapons, WP_MEDIC_ADRENALINE) ||
 		COM_BitCheck( ps->weapons, WP_ADRENALINE_SHARE)) {
@@ -3206,7 +3206,7 @@ qboolean BG_AddMagicAmmo( playerState_t *ps, int *skill, int teamNum, int numOfC
 		}
 	}
 
-	// Jaybird - Poison needles
+	// ozbuild220 - Poison needles
 	if( COM_BitCheck( ps->weapons, WP_POISON_SYRINGE )) {
 		int i = GetAmmoTableData(WP_POISON_SYRINGE)->maxammo;
 		if (skill[SK_FIRST_AID] >= 2)
@@ -3291,7 +3291,7 @@ qboolean BG_AddMagicAmmo( playerState_t *ps, int *skill, int teamNum, int numOfC
         }
     }
 
-	// Jaybird - pick up a helmet if set to do so
+	// ozbuild220 - pick up a helmet if set to do so
 	if (ps->eFlags & EF_HEADSHOT && (cvars::bg_weapons.ivalue & SBW_HELMET)) {
 		if (!numOfClips)
 			return qtrue;
@@ -4223,7 +4223,7 @@ void BG_PlayerStateToEntityState( playerState_t *ps, entityState_t *s, int time,
 	else
 		s->angles2[YAW] = ps->movementDir;
 
-	// Jaybird - lock the animation here so that the player does not flail
+	// ozbuild220 - lock the animation here so that the player does not flail
 	if(!(ps->eFlags & EF_PLAYDEAD)) {
 		s->legsAnim		= ps->legsAnim;
 		s->torsoAnim	= ps->torsoAnim;
@@ -4349,7 +4349,7 @@ void BG_PlayerStateToEntityStateExtraPolate( playerState_t *ps, entityState_t *s
 
 	s->angles2[YAW] = ps->movementDir;
 
-	// Jaybird - lock the animation here so that the player does not flail
+	// ozbuild220 - lock the animation here so that the player does not flail
 	if(!(ps->eFlags & EF_PLAYDEAD)) {
 		s->legsAnim		= ps->legsAnim;
 		s->torsoAnim	= ps->torsoAnim;

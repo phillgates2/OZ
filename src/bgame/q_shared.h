@@ -420,7 +420,7 @@ extern	vec3_t	bytedirs[NUMVERTEXNORMALS];
 // Horizontal offset for wide screen monitors
 #define SCREEN_X_OFFSET		((SCREEN_WIDTH - 640) / 2)
 
-// Jaybird - see if these look better
+// ozbuild220 - see if these look better
 #define TINYCHAR_WIDTH		6
 #define TINYCHAR_HEIGHT		12
 
@@ -659,7 +659,7 @@ void AxisToAngles( /*const*/ vec3_t axis[3], vec3_t angles );
 float VectorDistance(vec3_t v1, vec3_t v2);
 float VectorDistanceSquared(vec3_t v1, vec3_t v2);
 
-// Jaybird - add rint to repetoir (sp?)
+// ozbuild220 - add rint to repetoir (sp?)
 #ifdef _MSC_VER
 int rint (double x);
 #endif
@@ -909,9 +909,9 @@ default values.
 
 #define CVAR_UNSAFE			4096	// ydnar: unsafe system cvars (renderer, sound settings, anything that might cause a crash)
 #define	CVAR_SERVERINFO_NOUPDATE		8192	// gordon: WONT automatically send this to clients, but server browsers will see it
-#define	CVAR_JAYMODINFO		16384	// marks variable as scanned for changes and CS_JAYMODINFO broadcast
+#define	CVAR_OZBUILD220INFO		16384	// marks variable as scanned for changes and CS_OZBUILD220INFO broadcast
 #define	CVAR_DELAYED		32768	// marks variable in cgame as delayed change
-#define	CVAR_JAYMODCB_INIT	65536	// causes callback to be invoked during game init
+#define	CVAR_OZBUILD220CB_INIT	65536	// causes callback to be invoked during game init
 
 // nothing outside the Cvar_*() functions should modify these fields!
 typedef struct cvar_s {

@@ -440,7 +440,7 @@ void CopyToBodyQue( gentity_t *ent ) {
 
 	body->die = body_die;
 
-	// Jaybird - if their uniform was stolen,
+	// ozbuild220 - if their uniform was stolen,
 	// make sure that it is still lost.
 	if( G_HasJayFlag( ent, 1, JF_LOSTPANTS )) {
 		BODY_TEAM(body) += 4;
@@ -562,7 +562,7 @@ void limbo( gentity_t *ent, qboolean makeCorpse )
 			level.blueNumWaiting++;
 		}
 
-		// Jaybird - g_spectator
+		// ozbuild220 - g_spectator
 		if (g_spectator.integer & SPEC_PERSIST)
 			return;
 			
@@ -1074,7 +1074,7 @@ qboolean _SetSoldierSpawnWeapons(gclient_t *client)
         w = (client->sess.sessionTeam == TEAM_AXIS) ? WP_MP40 : WP_THOMPSON;
     }
 
-	// Jaybird - override weapon select in panzerwar
+	// ozbuild220 - override weapon select in panzerwar
 	if( cvars::bg_panzerWar.ivalue ) {
 		w = WP_PANZERFAUST;
 	}
@@ -1416,7 +1416,7 @@ void SetWolfSpawnWeapons( gclient_t *client )
 	client->ps.weapons[0] = 0;
 	client->ps.weapons[1] = 0;
 
-	// Jaybird - throwing knives
+	// ozbuild220 - throwing knives
 	AddWeaponToPlayer( client, WP_KNIFE, GetAmmoTableData(WP_KNIFE)->defaultStartingAmmo, GetAmmoTableData(WP_KNIFE)->defaultStartingClip, qtrue );
 
 	client->ps.weaponstate = WEAPON_READY;
@@ -1653,7 +1653,7 @@ void ClientUserinfoChanged( int clientNum ) {
         client->sess.referee = RL_REFEREE;
     }
 
-    // Jaybird - check for MAC
+    // ozbuild220 - check for MAC
     mac = Info_ValueForKey(userinfo, "cl_mac");
     str::toLower( mac );
 
@@ -1770,7 +1770,7 @@ void ClientUserinfoChanged( int clientNum ) {
     s = Info_ValueForKey (userinfo, "name");
     ClientCleanName( s, client->pers.netname, sizeof(client->pers.netname) );
 
-    // Jaybird - also updated UserDB
+    // ozbuild220 - also updated UserDB
     {
         user.namex = client->pers.netname;
         user.name = user.namex;
@@ -2027,7 +2027,7 @@ ClientConnect( string& outmsg, int clientNum, qboolean firstTime, qboolean isBot
             }
         }
 
-		// Jaybird - see if the server is admins only
+		// ozbuild220 - see if the server is admins only
 		if( cvars::bg_misc.ivalue & MISC_ADMINSONLY ) {
 			if (cmd::levelForEntity( ent ) == 0) {
 				outmsg = "Only administrators can connect to this server at the moment.\n";
@@ -2066,13 +2066,13 @@ ClientConnect( string& outmsg, int clientNum, qboolean firstTime, qboolean isBot
 		}
 	}
 
-	// Jaybird - Prevent duplicate GUID players
+	// ozbuild220 - Prevent duplicate GUID players
 	if ( !isBot && !( ent->r.svFlags & SVF_BOT )) {
 		if( !user.fakeguid && firstTime && !trap_Cvar_VariableIntegerValue( "sv_wwwDlDisconnected" )) {
 			for( i = 0; i < level.numConnectedClients; i++ ) {
 				clientNum2 = level.sortedClients[i];
 
-				// Jaybird - don't check ourselves
+				// ozbuild220 - don't check ourselves
 				if( clientNum == clientNum2 )
 					continue;
 
@@ -2132,7 +2132,7 @@ ClientConnect( string& outmsg, int clientNum, qboolean firstTime, qboolean isBot
 		G_ReadSessionData( client );
 	}
 
-	// Jaybird - by this point they should have already hit
+	// ozbuild220 - by this point they should have already hit
 	// the minimums (if they have them), unless it was changed in their absence.
 	G_ApplyCustomRanks(client);
 
@@ -2172,7 +2172,7 @@ ClientConnect( string& outmsg, int clientNum, qboolean firstTime, qboolean isBot
 		trap_SendServerCommand( -1, va("cpm \"%s" S_COLOR_WHITE " connected\n\"", client->pers.netname) );
 	}
 
-	// Jaybird
+	// ozbuild220
 	// Reset binocCount
 	ent->client->pers.binocCount = 0;
 	// Reset slashKillTime
@@ -2183,7 +2183,7 @@ ClientConnect( string& outmsg, int clientNum, qboolean firstTime, qboolean isBot
 	// count current clients and rank for scoreboard
 	CalculateRanks();
 
-	// Jaybird - announce admin level entry.
+	// ozbuild220 - announce admin level entry.
 	clientObject.notifyConnecting( firstTime );
 
 	return false;
@@ -2265,7 +2265,7 @@ void ClientBegin( int clientNum )
 	client->sess.botSuicide = qfalse;
 	client->sess.botPush = (ent->r.svFlags & SVF_BOT) ? qtrue : qfalse;
 
-	// Jaybird - shrubbot shortcuts
+	// ozbuild220 - shrubbot shortcuts
     Q_strncpyz(client->pers.lastammo, "nobody", sizeof(client->pers.lastammo));
 	Q_strncpyz(client->pers.lastkilled, "nobody", sizeof(client->pers.lastkilled));
 	Q_strncpyz(client->pers.lasthealth, "nobody", sizeof(client->pers.lasthealth));
@@ -2457,7 +2457,7 @@ void ClientSpawn( gentity_t *ent, qboolean revived )
 
 	G_UpdateSpawnCounts();
 
-	// Jaybird - reset kill spree counter
+	// ozbuild220 - reset kill spree counter
 	ent->client->pers.killspreekills = 0;
 
 	client->pers.lastSpawnTime = level.time;
@@ -2609,7 +2609,7 @@ void ClientSpawn( gentity_t *ent, qboolean revived )
         if (G_IsClassDisabled( ent, ent->client->sess.latchPlayerType, true))
             client->sess.latchPlayerType = PC_SOLDIER;
 
-		// Jaybird - set player class for the wars
+		// ozbuild220 - set player class for the wars
 		if( cvars::bg_sniperWar.ivalue ) {
 			if( cvars::bg_panzerWar.ivalue )
 				trap_Cvar_Set("g_panzerWar","0");
@@ -2655,7 +2655,7 @@ void ClientSpawn( gentity_t *ent, qboolean revived )
 		// Xian - Moved the invul. stuff out of SetWolfSpawnWeapons and put it here for clarity
 		if ( g_fastres.integer == 1 && revived )
 			client->ps.powerups[PW_INVULNERABLE] = level.time + 1000; 
-		// Jaybird - g_spawnInvul
+		// ozbuild220 - g_spawnInvul
 		else if(revived) 
  			client->ps.powerups[PW_INVULNERABLE] = level.time + 3000; 
 		else
@@ -2767,23 +2767,23 @@ void ClientSpawn( gentity_t *ent, qboolean revived )
 		G_Script_ScriptEvent( ent, "playerstart", "" );
 	}
 
-	// Jaybird - reset shakeTime
+	// ozbuild220 - reset shakeTime
 	client->pers.shakeTime = level.time;
 
-	// Jaybird - clear abused effect1Time >;]
+	// ozbuild220 - clear abused effect1Time >;]
 	ent->s.effect1Time = 0;
 	ent->s.effect2Time = 0;
 	ent->s.effect3Time = 0;
 
-	// Jaybird - clear PERS_JAYFLAGS
+	// ozbuild220 - clear PERS_JAYFLAGS
 	ent->client->ps.persistant[PERS_JAYFLAGS1] = 0;
 	ent->client->ps.persistant[PERS_JAYFLAGS2] = 0;
 
-	// Jaybird - clear stealTime
+	// ozbuild220 - clear stealTime
 	ent->stealTime = 0;
 	ent->stealProgress = 0;
 
-	// Jaybird - Reset (init) poison events
+	// ozbuild220 - Reset (init) poison events
 	G_ResetPoisonEvents(ent);
 }
 
@@ -2926,7 +2926,7 @@ void ClientDisconnect( int clientNum ) {
 
 	G_LogPrintf( "ClientDisconnect: %i\n", clientNum );
 
-    // Jaybird - moved this here as the rest of this
+    // ozbuild220 - moved this here as the rest of this
     // function relies on client structure being sane.
     g_clientObjects[clientNum].reset();
 

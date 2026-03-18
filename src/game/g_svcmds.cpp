@@ -1147,7 +1147,7 @@ qboolean	ConsoleCommand( void ) {
 		}
 
 		if( !Q_stricmp( cmd, "ksmsg" )) {
-			// Jaybird - Format:
+			// ozbuild220 - Format:
 			// ksmsg "player_name" "kills" "custom spree message"
 			// kills > 0, killing spree
 			// kills < 0, losing spree

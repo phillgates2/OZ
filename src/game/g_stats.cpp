@@ -94,7 +94,7 @@ void G_SetPlayerSkill( gclient_t *client, skillType_t skill ) {
 	int i;
 
 	for( i = NUM_SKILL_LEVELS - 1; i >= 0; i-- ) {
-		// Jaybird - Custom levels
+		// ozbuild220 - Custom levels
 		if( skillLevels[skill][i] != -1 && client->sess.skillpoints[skill] >= skillLevels[skill][i] ) {
 			client->sess.skill[skill] = i;
 			break;
@@ -144,7 +144,7 @@ static void G_UpgradeSkill( gentity_t *ent, skillType_t skill ) {
 	ClientUserinfoChanged( ent-g_entities );
 
 	// Give em rightaway
-	// Jaybird - Upgrade some skills IMMEDIATELY
+	// ozbuild220 - Upgrade some skills IMMEDIATELY
 	// Added akimbo upgrades immediately, and level 4 soldier thompson
 	if( skill == SK_BATTLE_SENSE && ent->client->sess.skill[skill] == 1 ) {
 		if( AddWeaponToPlayer( ent->client, WP_BINOCULARS, 1, 0, qfalse ) ) {
@@ -225,7 +225,7 @@ void G_LoseSkillPoints( gentity_t *ent, skillType_t skill, float points ) {
 	// see if player increased in skill
 	oldskill = ent->client->sess.skill[skill];
 	G_SetPlayerSkill( ent->client, skill );
-	// Jaybird - Custom levels
+	// ozbuild220 - Custom levels
 	if( skillLevels[skill][oldskill] != -1 && oldskill != ent->client->sess.skill[skill] ) {
 		ent->client->sess.skill[skill] = oldskill;
 		ent->client->sess.skillpoints[skill] = skillLevels[skill][oldskill];
@@ -264,7 +264,7 @@ void G_AddSkillPoints( gentity_t *ent, skillType_t skill, float points ) {
 		return; // Gordon: no xp in LMS
 	}
 
-	// Jaybird - capped XP
+	// ozbuild220 - capped XP
 	if( g_xpMax.integer > 0 ) {
 		for( i = 0; i < SK_NUM_SKILLS; i++ ) {
 			totalXP += ent->client->sess.skillpoints[i];
@@ -739,7 +739,7 @@ void G_DebugAddSkillPoints( gentity_t *ent, skillType_t skill, float points, con
 	}																			\
 	Q_strcat( buffer, 1024, va( ";%s; %i ", best ? best->pers.netname : "", best ? best->sess.sessionTeam : -1 ) )
 
-// Jaybird - save as above w/o restrictions
+// ozbuild220 - save as above w/o restrictions
 #define CHECKSTATTIME2( XX, YY )												\
 	best = NULL;																\
 	for( i = 0; i < level.numConnectedClients; i++ ) {							\

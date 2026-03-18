@@ -4316,7 +4316,7 @@ qboolean etpro_ScriptAction_SetValues( gentity_t *ent, char *params ) {
 ===================     
 etpro_ScriptAction_CreateValues
 
-Jaybird - imitate etpro behavior
+ozbuild220 - imitate etpro behavior
 Creates a new entity from a script
 
 syntax (example):

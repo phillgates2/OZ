@@ -1548,7 +1548,7 @@ helpText_t helpTexts[] =
 										{"Toggles double jumping",
 										"Value 0: Disable double jump.",
 										"Value 1: Enable DJ. (Quickly tapping spacebar twice is needed in order to DJ)",
-										"Value 2: Enable Jaymod DJ. (Interval between spacebar tabs is irrelevant)",
+										"Value 2: Enable ozbuild220 DJ. (Interval between spacebar tabs is irrelevant)",
 										"NOTE: Value 2 can be abused by players as it's possible to survive falls from any height.",
 										"","","","","","","","","","","","","","",""}},
 

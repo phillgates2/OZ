@@ -358,7 +358,7 @@ void G_Script_ScriptLoad( void ) {
 		trap_Cvar_Register( &mapname, "mapname", "", CVAR_SERVERINFO | CVAR_ROM );
 	}
 
-	// Jaybird - etpro mapscripts
+	// ozbuild220 - etpro mapscripts
 	// Check for custom mapscript first
 	if(g_mapScriptDirectory.string[0]) {
 		Q_strncpyz(filename,
@@ -1339,7 +1339,7 @@ void SP_script_multiplayer(gentity_t *ent) {
 =================
 SP_func_fakebrush
 -----------------
-Jaybird
+ozbuild220
 Added for fake brush compatibility with ETPro
 =================
 */

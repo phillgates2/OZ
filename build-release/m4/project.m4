@@ -1,26 +1,26 @@
-define(<<__name>>, <<Jaymod>>)dnl
-define(<<__namef>>, <<jaymod>>)dnl
-define(<<__website>>, <<http://jaymod.clanfu.org>>)dnl
-define(<<__irc>>, <<irc.freenode.net #jaymod>>)dnl
-define(<<__author>>, <<Jaybird>>)dnl
-define(<<__copyright>>, <<Copyright (c) 2005-2011 Jaybird. All Rights Reserved.>>)dnl
+define(<<__name>>, <<ozbuild220>>)dnl
+define(<<__namef>>, <<ozbuild220>>)dnl
+define(<<__website>>, <<www.overzealousgamers.com>>)dnl
+define(<<__irc>>, <<irc.somewhere.net #unknown>>)dnl
+define(<<__author>>, <<Unknown Author>>)dnl
+define(<<__copyright>>, <<>>)dnl
 define(<<__versionMajor>>, <<2>>)dnl
 define(<<__versionMinor>>, <<2>>)dnl
 define(<<__versionPoint>>, <<0>>)dnl
-define(<<__buildDate>>, <<Tue Mar 17 23:49:04 UTC 2026>>)dnl
+define(<<__buildDate>>, <<Wed Mar 18 01:37:19 UTC 2026>>)dnl
 define(<<__buildStability>>, <<stable>>)dnl
 define(<<__buildTarget>>, <<linux-release>>)dnl
 define(<<__repoURL>>, <<>>)dnl
 define(<<__repoUUID>>, <<>>)dnl
-define(<<__repoRev>>, <<f2db3712ec41>>)dnl
-define(<<__repoLCRev>>, <<f2db3712ec41>>)dnl
-define(<<__repoLCDate>>, <<2026-03-17T23:43:42Z>>)dnl
+define(<<__repoRev>>, <<30bdf9d6b2d3>>)dnl
+define(<<__repoLCRev>>, <<30bdf9d6b2d3>>)dnl
+define(<<__repoLCDate>>, <<2026-03-18T01:14:51Z>>)dnl
 define(<<__platformName>>, <<Linux>>)dnl
 define(<<__platformNamef>>, <<linux>>)dnl
-define(<<__title>>, <<Jaymod 2.2.0>>)dnl
-define(<<__titlex>>, <<^xJay^4mod ^f2.2.0>>)dnl
+define(<<__title>>, <<ozbuild220 2.2.0>>)dnl
+define(<<__titlex>>, <<^xozbuild220 ^f2.2.0>>)dnl
 define(<<__version>>, <<2.2.0>>)dnl
 define(<<__versionx>>, <<^f2.2.0>>)dnl
-define(<<__packageBase>>, <<jaymod-2.2.0>>)dnl
-define(<<__packageBasev>>, <<jaymod-2.2.0-linux-release>>)dnl
-define(<<__pk3>>, <<jaymod-2.2.0.pk3>>)dnl
+define(<<__packageBase>>, <<ozbuild220-2.2.0>>)dnl
+define(<<__packageBasev>>, <<ozbuild220-2.2.0-linux-release>>)dnl
+define(<<__pk3>>, <<ozbuild220-2.2.0.pk3>>)dnl

@@ -264,7 +264,7 @@ typedef struct {
 
 //=================================================
 #define MAX_SCITEMS 256
-// Jaybird - Shoutcaster
+// ozbuild220 - Shoutcaster
 typedef struct scItem_s {
 	char	*text;
 	float	dist;
@@ -373,7 +373,7 @@ typedef struct centity_s {
 	int				tagParent;
 	char			tagName[MAX_QPATH];
 
-	// Jaybird - Shoutcaster
+	// ozbuild220 - Shoutcaster
 	int				lastSeenTime;
 
     int             nextMolotovScreamTime;
@@ -896,7 +896,7 @@ typedef struct {
 	int			centerPrintLines;
 	int			centerPrintPriority;			// NERVE - SMF
 
-	// Jaybird - bprinting
+	// ozbuild220 - bprinting
 	int			bPrintTime;
 	int			bPrintCharWidth;
 	int			bPrintY;
@@ -904,7 +904,7 @@ typedef struct {
 	int			bPrintLines;
 	int			bPrintPriority;
 
-	// Jaybird - killing sprees
+	// ozbuild220 - killing sprees
 	int			ksPrintTime;
 	int			ksType;
 	char		ksPlayer[MAX_NAME_LENGTH];
@@ -1220,17 +1220,17 @@ typedef struct {
 
 	int				waterundertime;
 
-	// Jaybird - grabbed from server, 30000 by default
+	// ozbuild220 - grabbed from server, 30000 by default
 	int				dynamiteTime;
 
-	// Jaybird - Shoutcaster items
+	// ozbuild220 - Shoutcaster items
 	scItem_t		scItems[MAX_SCITEMS]; // [MAX_SCITEMS]
 	int				numSCItems;
 
-	// Jaybird
+	// ozbuild220
 	qboolean		authenticated;
 
-    // Jaybird - optimized prediction averages
+    // ozbuild220 - optimized prediction averages
     int numPredicted;
     int numPlayedBack;
     int numSinglePredicted;
@@ -1303,7 +1303,7 @@ typedef struct {
 	qhandle_t	polygonCubeFO;  // 1x1x1 unit cube w/ face-center as origin
 	qhandle_t	polygonCubeOO;  // 1x1x1 unit cube w/ object-center as origin
 
-	// Jaybird - Gibs
+	// ozbuild220 - Gibs
 	qhandle_t	gibModels[10];
 
 	// debris
@@ -1333,7 +1333,7 @@ typedef struct {
 	qhandle_t	spawnInvincibleShader;
 	qhandle_t	scoreEliminatedShader;
 
-	// Jaybird new disconnect icon
+	// ozbuild220 new disconnect icon
 	qhandle_t	poisonShader;
 	qhandle_t	disconnectShader;
 	qhandle_t	medicReviveShader;
@@ -1566,7 +1566,7 @@ typedef struct {
 	qhandle_t	dirtParticle2Shader;
 	qhandle_t	dirtParticle3Shader;
 
-	// Jaybird
+	// ozbuild220
 	qhandle_t	colorConstructionShader;
 	qhandle_t	genericConstructionShader;
 	//qhandle_t	genericConstructionShaderBrush;
@@ -1682,7 +1682,7 @@ typedef struct {
 
 	sfxHandle_t sndMedicCall[2];
 
-	// Jaybird - killing spree and multikill
+	// ozbuild220 - killing spree and multikill
 	sfxHandle_t	multikill[7];
 	sfxHandle_t killingSpree[6];
 	sfxHandle_t	losingSpree[6];
@@ -1691,7 +1691,7 @@ typedef struct {
 	sfxHandle_t	pmsound;
 	sfxHandle_t	counterTickSound;
 
-	// Jaybird - Hitsounds
+	// ozbuild220 - Hitsounds
 	sfxHandle_t hitsound_general;
 
 	sfxHandle_t hitsound_head;
@@ -1707,7 +1707,7 @@ typedef struct {
 	sfxHandle_t throwKnife_sound;
 	sfxHandle_t throwMolotov_sound;
 
-	// Jaybird - heartbeat
+	// ozbuild220 - heartbeat
 	sfxHandle_t	heartbeat;
 	sfxHandle_t poisonGasCough;
 	sfxHandle_t	landmineClick;
@@ -1716,7 +1716,7 @@ typedef struct {
     sfxHandle_t molotovBonk;
     sfxHandle_t molotovScream[5];
 
-	// Jaybird - Watermark
+	// ozbuild220 - Watermark
 	qhandle_t	watermark;
 	int			watermarkFadeAfter;
 	int			watermarkFadeTime;
@@ -1803,8 +1803,8 @@ typedef struct {
 	qhandle_t		limboClassButton2Back_off;
 	qhandle_t		limboClassButton2Wedge_on;
 	qhandle_t		limboClassButton2Wedge_off;
-	qhandle_t		limboClassButton2Wedge_on_5;	// Jaybird
-	qhandle_t		limboClassButton2Wedge_off_5;	// Jaybird
+	qhandle_t		limboClassButton2Wedge_on_5;	// ozbuild220
+	qhandle_t		limboClassButton2Wedge_off_5;	// ozbuild220
 	qhandle_t		limboClassButtons2[NUM_PLAYER_CLASSES];
 
 //	skill_back_on
@@ -2378,7 +2378,7 @@ extern	vmCvar_t		cl_wavefilename;
 extern	vmCvar_t		cl_waveoffset;
 extern	vmCvar_t		cg_recording_statusline;
 
-// Jaybird
+// ozbuild220
 extern	vmCvar_t		cg_hitsounds;
 extern	vmCvar_t		cg_killspreesounds;
 extern	vmCvar_t		cg_pmsounds;
@@ -2622,7 +2622,7 @@ void CG_Trace_World( trace_t *result, const vec3_t start, const vec3_t mins, con
 // cg_events.c
 //
 
-//Jaybird - cg_obituaryLocation defines
+//ozbuild220 - cg_obituaryLocation defines
 #define		OBIT_CHAT		1
 #define		OBIT_CPM		0
 
@@ -2963,7 +2963,7 @@ void CG_toggleSwing_f(void);
 //
 void CG_AddToTeamChat( const char *str, int clientnum, int teamnum );
 void CG_ExecuteNewServerCommands( int latestSequence );
-void CG_ParseJaymodinfo( void );
+void CG_Parseozbuild220info( void );
 void CG_ParseServerinfo( void );
 void CG_ParseWolfinfo( void );			// NERVE - SMF
 void CG_ParseSpawns( void );
@@ -3564,7 +3564,7 @@ qboolean CG_CommandCentreSpawnPointClick( void );
 #define CC_2D_W 352
 #define CC_2D_H 352
 
-// Jaybird - some defines for the compass
+// ozbuild220 - some defines for the compass
 #define CM_DEFAULT_X    (SCREEN_WIDTH - 120)
 #define CM_DEFAULT_Y    20
 #define CM_DEFAULT_W    100

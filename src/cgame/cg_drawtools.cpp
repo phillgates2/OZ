@@ -1413,7 +1413,7 @@ char* CG_TranslateString( const char *string ) {
 /*
 ==================
 CG_ColorForPercent
-Jaybird - Derived from CG_ColorForHealth
+ozbuild220 - Derived from CG_ColorForHealth
 ==================
 */
 void CG_ColorForPercent( float percent, vec4_t hcolor ) {

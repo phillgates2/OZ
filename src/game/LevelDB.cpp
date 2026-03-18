@@ -186,7 +186,7 @@ LevelDB::save()
     // Output header
     _stream << "###############################################################################"
         << '\n' << "##"
-        << '\n' << "## " << JAYMOD_title << " -- " << _filename
+        << '\n' << "## " << OZBUILD220_title << " -- " << _filename
         << '\n' << "## updated: " << fnow
         << '\n' << "## levels:  " << _mapLEVEL.size()
         << '\n' << "##"

@@ -110,7 +110,7 @@ void Weapon_Knife( gentity_t *ent ) {
 
 	mod = MOD_KNIFE;
 
-	// Jaybird - because the knife now has ammo, add it back.
+	// ozbuild220 - because the knife now has ammo, add it back.
 	ent->client->ps.ammoclip[BG_FindClipForWeapon(WP_KNIFE)] += 1;
 
 	AngleVectors (ent->client->ps.viewangles, __forward, __right, __up);
@@ -221,7 +221,7 @@ void Weapon_Medic( gentity_t *ent ) {
 	VectorCopy( ent->client->ps.viewangles, angles );
 
 	// clamp pitch
-	// Jaybird - g_misc allowance
+	// ozbuild220 - g_misc allowance
 	if (!(cvars::bg_misc.ivalue & MISC_PACKZ)) {
 		if ( angles[PITCH] < -30 ) {
 			angles[PITCH] = -30;
@@ -233,7 +233,7 @@ void Weapon_Medic( gentity_t *ent ) {
 	AngleVectors( angles, velocity, NULL, NULL );
 	VectorScale( velocity, 64, offset);
 	offset[2] += ent->client->ps.viewheight/2;
-	// Jaybird - packdistance
+	// ozbuild220 - packdistance
 	VectorScale( velocity, 75 * g_packDistance.integer, velocity );
 	velocity[2] += 50 + crandom() * 25;
 
@@ -389,7 +389,7 @@ void Weapon_MagicAmmo( gentity_t *ent )  {
 	VectorCopy( ent->client->ps.viewangles, angles );
 
 	// clamp pitch
-	// Jaybird - g_misc allowance
+	// ozbuild220 - g_misc allowance
 	if (!(cvars::bg_misc.ivalue & MISC_PACKZ)) {
 		if ( angles[PITCH] < -30 )
 			angles[PITCH] = -30;
@@ -400,7 +400,7 @@ void Weapon_MagicAmmo( gentity_t *ent )  {
 	AngleVectors( angles, velocity, NULL, NULL );
 	VectorScale( velocity, 64, offset);
 	offset[2] += ent->client->ps.viewheight/2;
-	// Jaybird - pack distance
+	// ozbuild220 - pack distance
 	VectorScale( velocity, 75 * g_packDistance.integer, velocity );
 	velocity[2] += 50 + crandom() * 25;
 
@@ -470,7 +470,7 @@ qboolean ReviveEntity(gentity_t *ent, gentity_t *traceEnt)
 	VectorCopy(traceEnt->client->ps.origin, org);
 	headshot = traceEnt->client->ps.eFlags & EF_HEADSHOT;
 
-	// Jaybird - battle sense revive (bsrevive)
+	// ozbuild220 - battle sense revive (bsrevive)
 	if( ent->client->sess.skill[SK_FIRST_AID] >= 3 || (traceEnt->client->sess.skill[SK_BATTLE_SENSE] >= 4 && (cvars::bg_misc.ivalue & MISC_BSREVIVE)))
 		healamt = traceEnt->client->ps.stats[STAT_MAX_HEALTH];
 	else
@@ -562,7 +562,7 @@ void Weapon_Syringe(gentity_t *ent) {
 
 	AngleVectors (ent->client->ps.viewangles, __forward, __right, __up);
 	CalcMuzzlePointForActivate( ent, __forward, __right, __up, __muzzleTrace );
-	// Jaybird - use the define
+	// ozbuild220 - use the define
 	VectorMA (__muzzleTrace, CH_REVIVE_DIST, __forward, end);			// CH_ACTIVATE_DIST
 	//VectorMA (muzzleTrace, -16, forward, muzzleTrace);	// DHM - Back up the start point in case medic is
 														// right on top of intended revivee.
@@ -582,7 +582,7 @@ void Weapon_Syringe(gentity_t *ent) {
 				usedSyringe = ReviveEntity( ent, traceEnt );
 
 				if (usedSyringe) {
-					// Jaybird - log the revive for shrubbot shortcuts
+					// ozbuild220 - log the revive for shrubbot shortcuts
 					Q_strncpyz(traceEnt->client->pers.lastrevive, ent->client->pers.netname, sizeof(traceEnt->client->pers.lastrevive));
 
 					// Stats
@@ -642,7 +642,7 @@ void Weapon_AdrenalineShare(gentity_t *ent) {
 
 	AngleVectors (ent->client->ps.viewangles, __forward, __right, __up);
 	CalcMuzzlePointForActivate( ent, __forward, __right, __up, __muzzleTrace );
-	// Jaybird - use the define
+	// ozbuild220 - use the define
 	VectorMA (__muzzleTrace, CH_REVIVE_DIST, __forward, end);			// CH_ACTIVATE_DIST
 	//VectorMA (muzzleTrace, -16, forward, muzzleTrace);	// DHM - Back up the start point in case medic is
 														// right on top of intended revivee.
@@ -657,7 +657,7 @@ void Weapon_AdrenalineShare(gentity_t *ent) {
 		traceEnt = &g_entities[ tr.entityNum ];
 		if (traceEnt->client != NULL) {
 
-			// Jaybird - playdead check
+			// ozbuild220 - playdead check
 			if ( ISONTEAM(traceEnt) && OnSameTeam(ent, traceEnt) && traceEnt->client->ps.stats[STAT_HEALTH] > 0 && !traceEnt->client->ps.powerups[PW_ADRENALINE]) {
 				ent->client->ps.classWeaponTime = level.time;
 				Weapon_AdrenalineSyringe(traceEnt);
@@ -1784,14 +1784,14 @@ void Weapon_Engineer( gentity_t *ent ) {
 					// forty - mine id
 					traceEnt->s.otherEntityNum = ent->s.number;
 
-                    // Jaybird - #14 - change owner of the mine
+                    // ozbuild220 - #14 - change owner of the mine
                     traceEnt->parent = ent;
 
 					// Don't allow disarming for sec (so guy that WAS arming doesn't start disarming it!
 					traceEnt->timestamp = level.time + 1000;
 					traceEnt->health = 0;
 
-					// Jaybird - for fading effect
+					// ozbuild220 - for fading effect
 					traceEnt->s.effect1Time = level.time;
 
 					traceEnt->s.teamNum = ent->client->sess.sessionTeam;
@@ -2050,7 +2050,7 @@ evilbanigoto:
 				traceEnt->s.effect1Time = level.time;
 
 				// ARM IT!
-				// Jaybird - Allow custom arm time.
+				// ozbuild220 - Allow custom arm time.
 				if (cvars::bg_dynamiteTime.ivalue > 0)
 					dynamiteTime = cvars::bg_dynamiteTime.ivalue * 1000;
 				traceEnt->nextthink = level.time + dynamiteTime;
@@ -2203,7 +2203,7 @@ evilbanigoto:
 					return;
 				dynamiteDropTeam = traceEnt->s.teamNum; // set this here since we wack traceent later but want teamnum for scoring
 				
-				// Jaybird - disallow disarming of dynamite by enemy objectives
+				// ozbuild220 - disallow disarming of dynamite by enemy objectives
 				// g_engineers flag 2
 				if ((g_engineers.integer & ENGI_FRIENDLYDYNO) && dynamiteDropTeam == ent->client->sess.sessionTeam && traceEnt->parent != ent) {
 					qboolean enemyObj = qfalse;
@@ -2219,7 +2219,7 @@ evilbanigoto:
 					numListedEntities = EntsThatRadiusCanDamage( org, traceEnt->splashRadius, entityList );
 					G_ResetTempTraceIgnoreEnts();
 
-					// Jaybird - first check for constructibles
+					// ozbuild220 - first check for constructibles
 					for( e = 0; e < numListedEntities; e++ ) {
 						hit = &g_entities[entityList[ e ]];
 
@@ -2274,7 +2274,7 @@ evilbanigoto:
 						}
 					}
 
-					// Jaybird - if we found one, bail outl.
+					// ozbuild220 - if we found one, bail outl.
 					if( enemyObj ) {
 						trap_SendServerCommand( ent-g_entities, "cp \"You cannot disarm a friendly dynamite near an objective!\" 1");
 						return;
@@ -2481,7 +2481,7 @@ void G_AirStrikeExplode( gentity_t *self ) {
 
 qboolean G_AvailableAirstrikes( gentity_t* ent ) {
 	
-	// Jaybird - Check for disabled Airstrikes
+	// ozbuild220 - Check for disabled Airstrikes
 	if (G_TeamMaxArtillery() == 0)
 		return qfalse;
 
@@ -2825,7 +2825,7 @@ void artilleryThink_real( gentity_t *ent ) {
 	}
 }
 void artilleryThink( gentity_t *ent ) {
-	// Jaybird - #43
+	// ozbuild220 - #43
 	// If the player switched teams, do not allow the artillery strike
 	if (!ent->parent->client || ent->parent->client->sess.sessionTeam != ent->s.teamNum) {
 		ent->freeAfterEvent = qtrue;
@@ -2853,7 +2853,7 @@ void artillerySpotterThink( gentity_t *ent ) {
 	ent->nextthink = level.time + 1;
 	SnapVector( ent->s.pos.trBase );
 
-	// Jaybird - #43
+	// ozbuild220 - #43
 	// If the player switched teams, do not allow the artillery strike
 	if (ent->parent->client && ent->parent->client->sess.sessionTeam != ent->s.teamNum) {
 		ent->freeAfterEvent = qtrue;
@@ -3397,7 +3397,7 @@ float G_GetWeaponSpread( int weapon ) {
 #define	THOMPSON_DAMAGE	G_GetWeaponDamage(WP_THOMPSON) // JPW
 #define STEN_SPREAD		G_GetWeaponSpread(WP_STEN)
 #define	STEN_DAMAGE		G_GetWeaponDamage(WP_STEN) // JPW
-#define	M97_DAMAGE		G_GetWeaponDamage(WP_M97)	// Jaybird
+#define	M97_DAMAGE		G_GetWeaponDamage(WP_M97)	// ozbuild220
 
 #define GARAND_SPREAD	G_GetWeaponSpread(WP_GARAND)
 #define	GARAND_DAMAGE	G_GetWeaponDamage(WP_GARAND) // JPW
@@ -3717,7 +3717,7 @@ void Bullet_Fire (gentity_t *ent, float spread, int damage, qboolean distance_fa
 ==============
 Weapon_M97
 --------------
-Jaybird
+ozbuild220
 Note: need to optimize to not create
 so many events for one shot.  This may
 be ok, however, since the shotgun will
@@ -4213,7 +4213,7 @@ set muzzle location relative to pivoting eye
 */
 void CalcMuzzlePoint ( gentity_t *ent, int weapon, vec3_t forward, vec3_t right, vec3_t up, vec3_t muzzlePoint ) {
 	VectorCopy( ent->r.currentOrigin, muzzlePoint );
-	// Jaybird - adjust for lower bbox
+	// ozbuild220 - adjust for lower bbox
 	if (ent->client->ps.viewangles[PITCH] > 30 && (ent->client->ps.eFlags & EF_CROUCHING))
 		muzzlePoint[2] += 30;
 	else
@@ -4267,7 +4267,7 @@ void CalcMuzzlePoint ( gentity_t *ent, int weapon, vec3_t forward, vec3_t right,
 void CalcMuzzlePointForActivate ( gentity_t *ent, vec3_t forward, vec3_t right, vec3_t up, vec3_t muzzlePoint ) {
 	
 	VectorCopy( ent->s.pos.trBase, muzzlePoint );
-	// Jaybird - adjust for lower bbox
+	// ozbuild220 - adjust for lower bbox
 	if (ent->client->ps.viewangles[PITCH] > 30 && (ent->client->ps.eFlags & EF_CROUCHING))
 		muzzlePoint[2] += 30;
 	else
@@ -4419,7 +4419,7 @@ void FireWeapon( gentity_t *ent ) {
 		switch (ent->s.weapon) {
 			case WP_ADRENALINE_SHARE:
 			case WP_BINOCULARS: // CHRUKER: b054 - Binoculars are also a stealthy tool
-			case WP_MEDIC_ADRENALINE: // Jaybird - should be able to adrenaline as well.
+			case WP_MEDIC_ADRENALINE: // ozbuild220 - should be able to adrenaline as well.
 			case WP_MOLOTOV: // mike - funny to not lose disguise with this
 			case WP_SATCHEL:
 			case WP_SATCHEL_DET:

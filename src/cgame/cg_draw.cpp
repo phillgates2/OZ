@@ -927,7 +927,7 @@ static void CG_DrawTeamInfo( void ) {
 			hcolor[3] = alphapercent;
 			trap_R_SetColor( hcolor );
 
-            // Jaybird - team flags/icons
+            // ozbuild220 - team flags/icons
             if (cgs.teamChatMsgIcons[i % chatHeight] >= 0) {
                 CG_DrawPic( CHATLOC_X, CHATLOC_Y + 1 - (cgs.teamChatPos - i)*lineHeight, 10, 8, cgs.teamChatMsgIcons[i % chatHeight]);
             }
@@ -1148,11 +1148,11 @@ static void CG_DrawDisconnect( void ) {
 
 /*
 ========================
-CG_DrawJaymodWaterMark
-Jaybird
+CG_Drawozbuild220WaterMark
+ozbuild220
 ========================
 */
-static void CG_DrawJaymodWatermark(void) {
+static void CG_Drawozbuild220Watermark(void) {
 	int x, y;
 	static int startTime = 0;
 	int fadeafter = cgs.media.watermarkFadeAfter;
@@ -1281,7 +1281,7 @@ static void CG_DrawLagometer( void ) {
 		i = ( lagometer.snapshotCount - 1 - a ) & (LAG_SAMPLES - 1);
 		v = lagometer.snapshotSamples[i];
 		if ( v > 0 ) {
-            // Jaybird - antiwarp indicator
+            // ozbuild220 - antiwarp indicator
             if (lagometer.snapshotAntiwarp[i] > 0) {
 
                 if (color != 6) {
@@ -1447,7 +1447,7 @@ void CG_KillSpreeMessages( const char *client, int kills, const char *message ) 
 /*
 ==============
 CG_BPrint
-Jaybird
+ozbuild220
 The following 3 functions are derived from their CP counterparts
 ==============
 */
@@ -3004,7 +3004,7 @@ static void CG_DrawVote(void) {
 
 		sec = ( VOTE_TIME - ( cg.time - cgs.voteTime ) ) / 1000;
 		if( sec <= 0 ) {
-			return;     // Jaybird - #26 - stuck vote on connect
+			return;     // ozbuild220 - #26 - stuck vote on connect
 		}
 
 		if( !Q_stricmpn( cgs.voteString, "kick", 4 ) ) {
@@ -4163,7 +4163,7 @@ static void CG_DrawNewCompass( void ) {
 	basew = CM_DEFAULT_W + offset * 2;
 	baseh = CM_DEFAULT_H + offset * 2;
 
-	// Jaybird - Alternate Hud
+	// ozbuild220 - Alternate Hud
     if (cg_althud.integer) {
         offset = int(offset * CM_ALT_SCALE);
 		basex = CM_ALT_X - offset;
@@ -4176,7 +4176,7 @@ static void CG_DrawNewCompass( void ) {
 
 	if( cgs.autoMapExpanded ) {
 		if( cg.time - cgs.autoMapExpandTime < 100.f ) {
-			// Jaybird - Alternate Hud
+			// ozbuild220 - Alternate Hud
 			if (!cg_althud.integer)
 				basey -= ( ( cg.time - cgs.autoMapExpandTime ) / 100.f ) * 128.f;
 			else
@@ -4190,7 +4190,7 @@ static void CG_DrawNewCompass( void ) {
 			//basey -= 128.f;
 			return;
 		} else if( ( cg.time - cgs.autoMapExpandTime > 150.f ) && ( cg.time - cgs.autoMapExpandTime < 250.f ) ) {
-			// Jaybird - Alternate Hud
+			// ozbuild220 - Alternate Hud
 			if (!cg_althud.integer)
 				basey = ( basey - 128.f ) + ( ( cg.time - cgs.autoMapExpandTime - 150.f ) / 100.f ) * 128.f;
 			else
@@ -4388,7 +4388,7 @@ static void CG_DrawPlayerStatusHead( void ) {
 
 	qhandle_t painshader = 0;
 
-	// Jaybird - Alternate Hud
+	// ozbuild220 - Alternate Hud
 	if (cg_althud.integer)
 		return;
 
@@ -4569,7 +4569,7 @@ static void CG_DrawWeapRecharge( rectDef_t *rect ) {
 	trap_R_SetColor( NULL );
 	CG_DrawPic( rect->x, rect->y, rect->w, rect->h, cgs.media.hudSprintBar );
 
-	// Jaybird - Colored Field Ops recharge.
+	// ozbuild220 - Colored Field Ops recharge.
 	if (cgs.clientinfo[cg.clientNum].cls == PC_FIELDOPS ) {
 		int teamNum = cgs.clientinfo[cg.snap->ps.clientNum].team;
 		if( atoi( Info_ValueForKey( CG_ConfigString( CS_AVAILABLESTRIKES ), teamNum == TEAM_AXIS ? "axis" : "allies" )) == 0 ) {
@@ -4587,7 +4587,7 @@ static void CG_DrawWeapRecharge( rectDef_t *rect ) {
 =================
 CG_DrawPlayerRank
 =================
-Jaybird
+ozbuild220
 */
 static void CG_DrawPlayerRank ( void ) {
 	int w, h;
@@ -4752,7 +4752,7 @@ static void CG_DrawPlayerStats( void ) {
 	vec_t*				clr;
 
 	str = va( "%i", cg.snap->ps.stats[STAT_HEALTH] );
-	// Jaybird - Alternate Hud
+	// ozbuild220 - Alternate Hud
 	if (cg_althud.integer == 0) {
 		w = CG_Text_Width_Ext( str, 0.25f, 0, &cgs.media.limboFont1 );
 		h = CG_Text_Height_Ext( str, 0.25f, 0, &cgs.media.limboFont1 );
@@ -4775,7 +4775,7 @@ static void CG_DrawPlayerStats( void ) {
 
 	for( i = 0; i < 3; i++ ) {
 		skill = CG_ClassSkillForPosition( ci, i );
-		// Jaybird - Alternate Hud
+		// ozbuild220 - Alternate Hud
 		if (cg_althud.integer == 0) {
 			CG_DrawSkillBar( i * SKILL_BAR_X_SCALE + SKILL_BAR_X, SCREEN_HEIGHT - (5 * SKILL_BAR_Y_SCALE) + SKILL_BAR_Y, SKILL_BAR_WIDTH, 4 * SKILL_ICON_SIZE, ci->skill[skill] );
 			CG_DrawPic( i * SKILL_ICON_X_SCALE + SKILL_ICON_X, SCREEN_HEIGHT + SKILL_ICON_Y, SKILL_ICON_SIZE, SKILL_ICON_SIZE, cgs.media.skillPics[skill] );
@@ -4801,7 +4801,7 @@ static void CG_DrawPlayerStats( void ) {
 	else
 		str = va( "%d", cg.snap->ps.stats[STAT_XP] );
 
-	// Jaybird - Alternate Hud
+	// ozbuild220 - Alternate Hud
 	if (cg_althud.integer == 0) {
         w = CG_Text_Width_Ext( str, 0.25f, 0, &cgs.media.limboFont1 );
 		CG_Text_Paint_Ext( SKILLS_X + 28 - w, SCREEN_HEIGHT - 4, 0.25f, 0.25f, clr, str, 0, 0, ITEM_TEXTSTYLE_SHADOWED, &cgs.media.limboFont1 );
@@ -4970,7 +4970,7 @@ static void CG_Draw2D( void ) {
 		if( cg.demoPlayback ) {
 			return;
 		}
-		// Jaybird - do not draw crosshair if on spectator
+		// ozbuild220 - do not draw crosshair if on spectator
 		if( cg.snap->ps.persistant[PERS_TEAM] != TEAM_SPECTATOR )
 			CG_DrawCrosshair();
 		CG_DrawFlashFade();
@@ -5043,7 +5043,7 @@ static void CG_Draw2D( void ) {
 			CG_DrawUpperRight();
 		}
 
-		CG_DrawJaymodWatermark();
+		CG_Drawozbuild220Watermark();
 		CG_DrawLagometer();
 
 		CG_DrawCenterString();
@@ -5268,7 +5268,7 @@ void CG_DrawActive( stereoFrame_t stereoView ) {
 //		}
 //	}
 
-	// Jaybird - just a note, this is the movie rendering part of the limbo panel.  It needs to be drawn on a 640x480 grid (at least for now)
+	// ozbuild220 - just a note, this is the movie rendering part of the limbo panel.  It needs to be drawn on a 640x480 grid (at least for now)
 	if ( cg.showGameView ) {
  		float x, y, w, h;
  		x = LIMBO_3D_X;
@@ -5348,7 +5348,7 @@ void CG_ShoutcasterItems() {
 	int			i;
 	centity_t	*cent;
 
-	// Jaybird - Shoutcaster Items
+	// ozbuild220 - Shoutcaster Items
 	memset( cg.scItems, 0, MAX_SCITEMS * sizeof( cg.scItems[0] ));
 	cg.numSCItems = 0;
 

@@ -389,7 +389,7 @@ qboolean CG_RegisterCharacter( const char *characterFile, bg_character_t *charac
 			CG_Printf( S_COLOR_YELLOW "WARNING: failed to register undressed corpse skin '%s' referenced from '%s'\n", filename, characterFile );
 	}
 
-	// Jaybird - Register Undressed Live-Player Media
+	// ozbuild220 - Register Undressed Live-Player Media
 	if( *characterDef.undressedModel ) {
 		// Register Undressed Live-Player Model
 		if( !(character->undressedModel = trap_R_RegisterModel( characterDef.undressedModel )) )

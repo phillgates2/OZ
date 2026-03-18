@@ -217,7 +217,7 @@ static void PM_StartWeaponAnim( int anim ) {
 	if ( pm->ps->pm_type >= PM_DEAD )
 		return;
 
-    // Jaybird - not while playing dead
+    // ozbuild220 - not while playing dead
     if (pm->ps->eFlags & EF_PLAYDEAD)
         return;
 	
@@ -598,7 +598,7 @@ static float PM_CmdScale( usercmd_t *cmd ) {
 // back than in carry position) but more fun to play.  If it doesn't play well this way we'll bog down the
 // player if the own the weapon at all.
 //
-	// Jaybird - Added Panzer War check
+	// ozbuild220 - Added Panzer War check
 	if ((pm->ps->weapon == WP_PANZERFAUST && !cvars::bg_panzerWar.ivalue ) ||
 		(pm->ps->weapon == WP_MOBILE_MG42) ||
 		(pm->ps->weapon == WP_MOBILE_MG42_SET) ||
@@ -878,7 +878,7 @@ static qboolean PM_CheckPlayDead (void)
 {
 	trace_t trace;
 
-	// Jaybird - we want this to run if they are in playdead state
+	// ozbuild220 - we want this to run if they are in playdead state
 	if( pm->ps->pm_type != PM_PLAYDEAD && !( pm->ps->eFlags & EF_PLAYDEAD ))
 		return qfalse;
 
@@ -2490,7 +2490,7 @@ static void PM_BeginWeaponReload( int weapon ) {
 	if(pm->ps->weaponstate != WEAPON_READY && pm->ps->weaponstate != WEAPON_FIRING )
 		return;
 
-// Jaybird - Fair rifle reloading
+// ozbuild220 - Fair rifle reloading
 	if( cvars::bg_weapons.ivalue & SBW_FAIRRIFLES ) {
 		if ((weapon == WP_MOBILE_MG42 || weapon == WP_MOBILE_MG42_SET) && pm->ps->ammoclip[WP_MOBILE_MG42] != 0) {
 			return;
@@ -2509,7 +2509,7 @@ static void PM_BeginWeaponReload( int weapon ) {
 		return;
 	}
 
-    // Jaybird - check that they actually need a reload
+    // ozbuild220 - check that they actually need a reload
     // Note that akimbos must check two different places!
     if (BG_IsAkimboWeapon(weapon)) {
         if (pm->ps->ammoclip[BG_FindClipForWeapon((weapon_t)weapon)] >= GetAmmoTableData(weapon)->maxclip &&
@@ -3328,7 +3328,7 @@ void PM_AdjustAimSpreadScale( void ) {
 	case WP_K43_SCOPE:
 	case WP_GARAND_SCOPE:
 	case WP_FG42SCOPE:
-		// Jaybird - Sniper War handling
+		// ozbuild220 - Sniper War handling
 		if( pm->skill[SK_MILITARY_INTELLIGENCE_AND_SCOPED_WEAPONS] >= 3 || cvars::bg_sniperWar.ivalue ) {
 			wpnScale = 5.f;
 		} else {
@@ -4221,7 +4221,7 @@ static void PM_Weapon( void ) {
 	// can't change if weapon is firing, but can change
 	// again if lowering or raising
 
-	// Jaybird - added playdead check
+	// ozbuild220 - added playdead check
 	if( (pm->ps->weaponTime <= 0 || ( !weaponstateFiring && pm->ps->weaponDelay <= 0 )) && !delayedFire && !(pm->ps->eFlags & EF_PLAYDEAD) ) {
 		if ( pm->ps->weapon != pm->cmd.weapon ) {
 			PM_BeginWeaponChange( pm->ps->weapon, pm->cmd.weapon, qfalse );	//----(SA)	modified
@@ -4278,7 +4278,7 @@ static void PM_Weapon( void ) {
 			if( pm->ps->eFlags & EF_PRONE )
 				return;
 
-			// Jaybird - Panzer War handling
+			// ozbuild220 - Panzer War handling
 			if (!cvars::bg_panzerWar.ivalue) {
 				if( pm->skill[SK_HEAVY_WEAPONS] >= 1 ) {
 					if (pm->cmd.serverTime - pm->ps->classWeaponTime < pm->soldierChargeTime * 0.66f)
@@ -4549,12 +4549,12 @@ static void PM_Weapon( void ) {
 		case WP_AKIMBO_SILENCEDLUGER:
 			if(!weaponstateFiring) {
 				// JPW NERVE -- pfaust has spinup time in MP
-				// Jaybird - remove spin up time for panzer
+				// ozbuild220 - remove spin up time for panzer
 				if (pm->ps->weapon == WP_PANZERFAUST && !cvars::bg_panzerWar.ivalue)
 					PM_AddEvent( EV_SPINUP );
 				// jpw
 
-				// Jaybird - no delay time for panzer in Panzer War
+				// ozbuild220 - no delay time for panzer in Panzer War
 				if (!(pm->ps->weapon == WP_PANZERFAUST && cvars::bg_panzerWar.ivalue))
 					pm->ps->weaponDelay = GetAmmoTableData(pm->ps->weapon)->fireDelayTime;
 			} else {
@@ -4774,7 +4774,7 @@ static void PM_Weapon( void ) {
 	if(PM_WeaponAmmoAvailable(pm->ps->weapon) != -1 ) {
 		// Rafael - check for being mounted on mg42
 		if (!(pm->ps->persistant[PERS_HWEAPON_USE]) && !(pm->ps->eFlags & EF_MOUNTEDTANK)) {
-			// Jaybird - Panzer War panzers don't use ammo.
+			// ozbuild220 - Panzer War panzers don't use ammo.
 			if (!(pm->ps->weapon == WP_PANZERFAUST && cvars::bg_panzerWar.ivalue))
 				PM_WeaponUseAmmo(pm->ps->weapon, ammoNeeded);
 		}
@@ -5059,7 +5059,7 @@ static void PM_Weapon( void ) {
 		pm->pmext->weapRecoilDuration = 300;
 		pm->pmext->weapRecoilYaw = crandom() * .5f;
 
-		// Jaybird - In sniper we get all level 4 beni'es ;]
+		// ozbuild220 - In sniper we get all level 4 beni'es ;]
 		if( pm->skill[SK_MILITARY_INTELLIGENCE_AND_SCOPED_WEAPONS] >= 3 || cvars::bg_sniperWar.ivalue ) {
 			pm->pmext->weapRecoilPitch = .25f;
 		} else {
@@ -5135,7 +5135,7 @@ static void PM_Weapon( void ) {
 	if (pm->ps->aimSpreadScaleFloat > 255)
 		pm->ps->aimSpreadScaleFloat = 255;
 
-	// Jaybird - Give Sniper War benifit
+	// ozbuild220 - Give Sniper War benifit
 	if(( pm->skill[SK_MILITARY_INTELLIGENCE_AND_SCOPED_WEAPONS] >= 3 || cvars::bg_sniperWar.ivalue) && pm->ps->stats[STAT_PLAYER_CLASS] == PC_COVERTOPS ) {
 		pm->ps->aimSpreadScaleFloat *= .5f;
 	}
@@ -5325,7 +5325,7 @@ void PM_UpdateViewAngles( playerState_t *ps, pmoveExt_t *pmext, usercmd_t *cmd, 
 		return;		// no view changes at all
 	}
 
-	// Jaybird - added playdead check
+	// ozbuild220 - added playdead check
 	// The GAMEDLL case prevents a player who is playing dead from
 	// looking like they're turning to other clients
 	if ( ps->pm_type != PM_SPECTATOR && (ps->stats[STAT_HEALTH] <= 0
@@ -5982,7 +5982,7 @@ void PmoveSingle (pmove_t *pmove) {
 				// rain - #215 - don't allow binocs w/ mounted mob. MG42 or mortar either.
 				pm->ps->weapon != WP_MOBILE_MG42_SET &&	
 				pm->ps->weapon != WP_MORTAR_SET &&
-                // Jaybird - #12 - don't allow binocs while using throwing knife
+                // ozbuild220 - #12 - don't allow binocs while using throwing knife
                 pm->pmext->a2_throwingKnife.state == A2_THROWINGKNIFE_IDLE)
 
 					pm->ps->eFlags |= EF_ZOOMING;
@@ -6104,7 +6104,7 @@ void PmoveSingle (pmove_t *pmove) {
 	}
 
 	if ( pm->ps->pm_type >= PM_DEAD ||
-        (pm->ps->eFlags & EF_PLAYDEAD) ||                       // Jaybird - playdead cannot move
+        (pm->ps->eFlags & EF_PLAYDEAD) ||                       // ozbuild220 - playdead cannot move
          pm->ps->pm_flags & (PMF_LIMBO|PMF_TIME_LOCKPLAYER) ) { // DHM - Nerve
 		pm->cmd.forwardmove = 0;
 		pm->cmd.rightmove = 0;

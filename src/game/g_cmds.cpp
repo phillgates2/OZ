@@ -538,11 +538,11 @@ void Cmd_Kill_f( gentity_t *ent )
 {
 	gentity_t *attacker;
 
-	// Jaybird - slashkill
+	// ozbuild220 - slashkill
 	if (g_slashKill.integer == KILL_DISABLE)
 		return;
 
-	// Jaybird - do not let poisoned people /kill
+	// ozbuild220 - do not let poisoned people /kill
 	if (G_IsPoisoned(ent))
 		return;
 
@@ -562,12 +562,12 @@ void Cmd_Kill_f( gentity_t *ent )
 	ent->flags &= ~FL_GODMODE;
 	ent->client->ps.stats[STAT_HEALTH] = ent->health = 0;
 	ent->client->ps.persistant[PERS_HWEAPON_USE] = 0; // TTimo - if using /kill while at MG42
-	// Jaybird - slashKill
+	// ozbuild220 - slashKill
 	ent->client->pers.slashKillTime = ent->client->ps.classWeaponTime;
 
 	attacker = g_entities + ent->client->lasthurt_client;
 
-	// Jaybird - FEAR!
+	// ozbuild220 - FEAR!
 	// Test everything under the sun...
 	if(	attacker && attacker->client &&
 		g_fear.integer && ( level.time - ent->client->lasthurt_time ) < g_fear.integer &&
@@ -578,7 +578,7 @@ void Cmd_Kill_f( gentity_t *ent )
 		player_die(ent, ent, ent, (cvars::gameState.ivalue == GS_PLAYING) ? 100000 : 135, MOD_SUICIDE);
 	}
 
-	// Jaybird - #42 - /kill counts as a death
+	// ozbuild220 - #42 - /kill counts as a death
 	ent->client->sess.deaths++;
 }
 
@@ -624,7 +624,7 @@ qboolean SetTeam( gentity_t* ent, const char* teamName, qboolean force, weapon_t
 	int					specClient;
 	int					respawnsLeft;
 
-	// Jaybird
+	// ozbuild220
 	// if the team changing player is a shrubbot admin with the
 	// '5' flag, they can switch teams regardless of balance
 	if (cmd::entityHasPermission( ent, priv::base::balanceImmunity ))
@@ -806,7 +806,7 @@ qboolean SetTeam( gentity_t* ent, const char* teamName, qboolean force, weapon_t
 
 	// Reset stats when changing teams
 	if(team != oldTeam) {
-		// Jaybird - don't delete stats.  This isn't too fair...
+		// ozbuild220 - don't delete stats.  This isn't too fair...
         //G_deleteStats(clientNum);
 	}
 
@@ -875,7 +875,7 @@ void StopFollowing( gentity_t *ent ) {
 		VectorCopy(client->ps.origin, pos); 
 		VectorCopy(client->ps.viewangles, angle);
 
-		// Jaybird - Get rid of spectator jumping out of a disoriented player bug
+		// ozbuild220 - Get rid of spectator jumping out of a disoriented player bug
 		angle[ROLL] = 0;
 
 		// Need this as it gets spec mode reset properly
@@ -1099,7 +1099,7 @@ bool G_IsClassDisabled( gentity_t* ent, int playerType, bool quiet )
 /*
 ==================
 G_IsWeaponDisabled
-Modified by Jaybird
+Modified by ozbuild220
 ==================
 */
 qboolean G_IsWeaponDisabled( gentity_t* ent, weapon_t weapon, qboolean quiet ) {
@@ -1536,7 +1536,7 @@ void Cmd_FollowCycle_f( gentity_t *ent, int dir ) {
 		return;
 	} while ( clientnum != original );
 
-	// Jaybird - check if we're spec'ing the other team (very bad!)
+	// ozbuild220 - check if we're spec'ing the other team (very bad!)
 	// This should fix the spec bug where you spec the other team, but since I can't
 	// reproduce this, nor can anyone tell me how to, it is hard to test.  In the end,
 	// it doesn't hurt to have this extra check.
@@ -1599,7 +1599,7 @@ void G_SayTo( gentity_t *ent, gentity_t *other, int mode, int color, const strin
 		return;
 	}
 
-	// Jaybird - admin permission
+	// ozbuild220 - admin permission
 	if( other->client->sess.sessionTeam == TEAM_SPECTATOR && cmd::entityHasPermission( other, priv::base::specChat )) {
 		trap_SendServerCommand( other-g_entities, va("chat \"%s%c%c%s\" %i %i %i", name.c_str(), Q_COLOR_ESCAPE, color, message.c_str(), ent-g_entities, localize, ent->client->sess.sessionTeam ));
 		return;
@@ -1722,7 +1722,7 @@ Cmd_Say_f
 void Cmd_Say_f( gentity_t *ent, int mode, qboolean arg0 )
 {
 	if(trap_Argc() < 2 && !arg0) return;
-	// Jaybird - private messaging
+	// ozbuild220 - private messaging
 	if(g_privateMessages.integer && strstr(Q_SayConcatArgs(0), "say /m ")) {
 		G_PrivateMessage(ent);
     } else {
@@ -1805,7 +1805,7 @@ void G_Voice( gentity_t *ent, gentity_t *target, int mode, const char *id, qbool
 	if ( ent->voiceChatSquelch < 0 )
 		ent->voiceChatSquelch = 0;
 
-	// Jaybird - No censor check
+	// ozbuild220 - No censor check
 	if ( ent->voiceChatSquelch >= 30000 && !cmd::entityHasPermission( ent, priv::base::censorImmunity )) {
 		// CHRUKER: b066 - Was using the cpm command, but this needs to be displayed immediately
 		trap_SendServerCommand( ent-g_entities, "cp \"^1Spam Protection^7: VoiceChat ignored\"" );
@@ -2971,7 +2971,7 @@ void Cmd_Activate2_f( gentity_t *ent ) {
 
 	trap_Trace (&tr, offset, NULL, NULL, end, ent->s.number, (CONTENTS_SOLID|CONTENTS_BODY|CONTENTS_CORPSE));
 
-	// Jaybird
+	// ozbuild220
 	// look for a corpse to drag
 	trap_Trace(&tr, offset, NULL, NULL, end, ent->s.number, CONTENTS_CORPSE);
 	if (tr.entityNum >= 0) {
@@ -3621,7 +3621,7 @@ void ClientCommand( int clientNum ) {
 	if(G_commandCheck(ent, cmd, qtrue)) return;
 	// OSP
 
-	// Jaybird - silent commands
+	// ozbuild220 - silent commands
     if( cmd[0] == '!') {
         if (cmd::entityHasPermission( ent, priv::base::commandSilent )) {
     		cmd::process( &g_clientObjects[clientNum], true );
@@ -3631,7 +3631,7 @@ void ClientCommand( int clientNum ) {
         return;
 	}
 
-	// Jaybird - private messaging
+	// ozbuild220 - private messaging
 	if (!Q_stricmp(cmd, "m")) {
 		G_PrivateMessage(ent);
 		return;

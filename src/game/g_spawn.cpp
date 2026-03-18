@@ -97,7 +97,7 @@ field_t fields[] = {
 	{"model2",		FOFS(model2),		F_LSTRING},
 	{"spawnflags",	FOFS(spawnflags),	F_INT},
 
-	// Jaybird - etpro additions
+	// ozbuild220 - etpro additions
 	{"classname_nospawn",FOFS(classname),F_LSTRING},
 	{"contents",	FOFS(r.contents),	F_INT},
 	{"eflags",		FOFS(s.eFlags),		F_INT},
@@ -479,7 +479,7 @@ spawn_t	spawns[] = {
 	{"func_pendulum", SP_func_pendulum},
 	{"func_train", SP_func_train},
 	{"func_group", SP_info_null},
-	// Jaybird - EF_FAKEBMODEL
+	// ozbuild220 - EF_FAKEBMODEL
 	{"func_fakebrush", SP_func_fakebrush},
 	// JOSEPH 1-26-00
 	{"func_train_rotating", SP_func_train_rotating},
@@ -1055,7 +1055,7 @@ G_SpawnGEntityFromSpawnVarsLink
 
 Spawn an entity and fill in all of the level fields from
 level.spawnVars[], then call the class specfic spawn function
-Jaybird - link it as well
+ozbuild220 - link it as well
 ===================
 */
 void G_SpawnGEntityFromSpawnVarsLink( void ) {

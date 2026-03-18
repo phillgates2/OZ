@@ -23,11 +23,11 @@ void G_WriteClientSessionData( gclient_t *client, qboolean restart )
 	const char	*s;
 
 	// OSP -- stats reset check
-	// Jaybird - check for cvar...
+	// ozbuild220 - check for cvar...
 	if ((g_gametype.integer == GT_WOLF_CAMPAIGN && !g_saveCampaignStats.integer) || level.fResetStats)
 		G_deleteStats(client - level.clients);
 
-	// Jaybird
+	// ozbuild220
 	// - Added auto mute
 	// - Added revives
 	// - Added headshots
@@ -56,14 +56,14 @@ void G_WriteClientSessionData( gclient_t *client, qboolean restart )
 		(mvc & 0xFFFF),
 		((mvc >> 16) & 0xFFFF), 
 		(int)connectedUsers[client - level.clients]->muted,
-		(int)connectedUsers[client - level.clients]->muteExpiry,		// Jaybird
+		(int)connectedUsers[client - level.clients]->muteExpiry,		// ozbuild220
 		client->sess.shoutcaster,
 		client->sess.ignoreClients[0],
 		client->sess.ignoreClients[1],
 		client->pers.enterTime,
 		restart ? client->sess.spawnObjectiveIndex : 0,
-		client->sess.revives,				// Jaybird
-		client->sess.headshots				// Jaybird
+		client->sess.revives,				// ozbuild220
+		client->sess.headshots				// ozbuild220
 		);
 
 	trap_Cvar_Set( va( "session%i", client - level.clients ), s );
@@ -99,7 +99,7 @@ void G_WriteClientSessionData( gclient_t *client, qboolean restart )
 		trap_Cvar_Set(va("wstats%i", client - level.clients), G_createStats(&g_entities[client - level.clients], false));
 	// OSP
 
-	// Jaybird - update User record
+	// ozbuild220 - update User record
 	connectedUsers[ client-g_clients ]->timestamp = time( NULL );
 }
 
@@ -178,7 +178,7 @@ void G_ReadSessionData( gclient_t *client )
 
 	trap_Cvar_VariableStringBuffer( va( "session%i", client - level.clients ), s, sizeof(s) );
 
-	// Jaybird
+	// ozbuild220
 	// - Added automute
 	// - Added revives
 	// - Added headshots
@@ -215,8 +215,8 @@ void G_ReadSessionData( gclient_t *client )
 		&client->sess.ignoreClients[1],
 		&client->pers.enterTime,
 		&client->sess.spawnObjectiveIndex,
-		&client->sess.revives,				// Jaybird
-		&client->sess.headshots				// Jaybird
+		&client->sess.revives,				// ozbuild220
+		&client->sess.headshots				// ozbuild220
 		);
 
 	// OSP -- reinstate MV clients
@@ -241,7 +241,7 @@ void G_ReadSessionData( gclient_t *client )
 		!(g_gametype.integer == GT_WOLF_CAMPAIGN && ( g_campaigns[level.currentCampaign].current == 0  || level.newCampaign ) ) &&
 		!(g_gametype.integer == GT_WOLF_LMS && g_currentRound.integer == 0 ) ) {
 	*/
-	// Jaybird - let's try something that makes sense instead :)
+	// ozbuild220 - let's try something that makes sense instead :)
 	bool load = false;
 
 

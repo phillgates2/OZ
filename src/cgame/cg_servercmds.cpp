@@ -232,12 +232,12 @@ void CG_ParseOIDInfos( void ) {
 
 /*
 ==================
-CG_ParseJaymodinfo
-Jaybird
+CG_Parseozbuild220info
+ozbuild220
 ==================
 */
-void CG_ParseJaymodinfo( void) {
-    const char* const info = CG_ConfigString( CS_JAYMODINFO );
+void CG_Parseozbuild220info( void) {
+    const char* const info = CG_ConfigString( CS_OZBUILD220INFO );
 
     cvars::bg_bulletmode.set ( Info_ValueForKey( info, "0" ));
     cvars::bg_hitmode.set    ( Info_ValueForKey( info, "1" ));
@@ -297,7 +297,7 @@ void CG_ParseJaymodinfo( void) {
 /*
 ==================
 CG_ParseSkillLevels
-Jaybird
+ozbuild220
 ==================
 */
 void CG_ParseSkillLevels( void ) {
@@ -681,8 +681,8 @@ void CG_ConfigStringModified( void )
             CG_ParseServerVersionInfo( csval ); // OSP - set versioning info for older demo playback
             return;
 
-        case CS_JAYMODINFO:
-            CG_ParseJaymodinfo();
+        case CS_OZBUILD220INFO:
+            CG_Parseozbuild220info();
             return;
 
         case CS_SKILLLEVELS:
@@ -837,7 +837,7 @@ void CG_ConfigStringModified( void )
     }
 }
 
-// Jaybird - icons support
+// ozbuild220 - icons support
 static qhandle_t CG_ChatIcon(int index) {
     switch (index) {
     case TEAM_AXIS:
@@ -859,7 +859,7 @@ static qhandle_t CG_ChatIcon(int index) {
 /*
 =======================
 CG_AddToTeamChat
-Jaybird - made it public
+ozbuild220 - made it public
 =======================
 */
 void CG_AddToTeamChat( const char *str, int clientnum, int teamnum ) {
@@ -1056,7 +1056,7 @@ static void CG_MapRestart( void ) {
 
 	cg.numbufferedSoundScripts = 0;
 
-	// Jaybird - bp
+	// ozbuild220 - bp
 	cg.bPrintTime = 0;
 	cg.centerPrintTime = 0;	// reset centerprint counter so previous messages don't re-appear
 	cg.itemPickupTime = 0;	// reset item pickup counter so previous messages don't re-appear
@@ -1559,7 +1559,7 @@ void CG_VoiceChatLocal( int mode, qboolean voiceOnly, int clientNum, int teamNum
 			VectorCopy( origin, vchat.origin );		// NERVE - SMF
 			Q_strncpyz(vchat.cmd, cmd, sizeof(vchat.cmd));
 
-			// Jaybird - custom vsay's
+			// ozbuild220 - custom vsay's
 			if( msg && msg[0] )
 				chat = (char *)msg;
 
@@ -1885,7 +1885,7 @@ void CG_parseWeaponStatsGS_cmd(void)
 			}
 
 			if(ci->skill[i] < NUM_SKILL_LEVELS - 1) {
-				// Jaybird - Custom skill levels
+				// ozbuild220 - Custom skill levels
 				j = 1;
 				while (skillLevels[i][ci->skill[i]+j] == -1) {
 					if (ci->skill[i]+j == NUM_SKILL_LEVELS - 1)
@@ -2029,7 +2029,7 @@ void CG_parseWeaponStats_cmd(void (txt_dump)(char *))
 			}
 
 			if(ci->skill[i] < NUM_SKILL_LEVELS - 1) {
-				// Jaybird - Custom skill levels
+				// ozbuild220 - Custom skill levels
 				j = 1;
 				while (skillLevels[i][ci->skill[i]+j] == -1) {
 					if (ci->skill[i]+j == NUM_SKILL_LEVELS - 1)
@@ -2477,7 +2477,7 @@ static void CG_ServerCommand( void ) {
 		if ( cg_teamChatsOnly.integer )
 			return;
 
-        // Jaybird - also track team
+        // ozbuild220 - also track team
         team = atoi(CG_Argv(4));
 
 		if ( atoi( CG_Argv( 3 ) ) ) {
@@ -2498,7 +2498,7 @@ static void CG_ServerCommand( void ) {
 		const char *s;
         int team;
 
-        // Jaybird - also track team
+        // ozbuild220 - also track team
         team = atoi(CG_Argv(4));
 
 		if ( atoi( CG_Argv( 3 ) ) ) {

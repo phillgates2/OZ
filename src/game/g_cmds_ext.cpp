@@ -25,7 +25,7 @@ static const cmd_reference_t aCommandInfo[] = {
 	{ "+stats",			qtrue,	qtrue,	NULL, ":^7 HUD overlay showing current weapon stats info" },
 	{ "+topshots",		qtrue,	qtrue,	NULL, ":^7 HUD overlay showing current top accuracies of all players" },
 	{ "?"		,		qtrue,	qtrue,	G_commands_cmd, ":^7 Gives a list of OSP-specific commands" },
-	// Jaybird
+	// ozbuild220
 	{ "auth",			qtrue,	qtrue,	Cmd_AuthCheck_f, "" },
 	{ "autorecord",		qtrue,	qtrue,	NULL, ":^7 Creates a demo with a consistent naming scheme" },
 	{ "autoscreenshot",	qtrue,	qtrue,	NULL, ":^7 Creates a screenshot with a consistent naming scheme" },
@@ -579,7 +579,7 @@ void G_teamready_cmd(gentity_t *ent, unsigned int dwCommand, qboolean state)
 
 
 // These map to WS_* weapon indexes
-// Jaybird - be sure to add here when adding a new ws type!!!
+// ozbuild220 - be sure to add here when adding a new ws type!!!
 const unsigned int cQualifyingShots[WS_MAX] = {
 	10,		// 0
 	15,		// 1

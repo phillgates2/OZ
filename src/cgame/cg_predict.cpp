@@ -138,7 +138,7 @@ static void CG_ClipMoveToEntities ( const vec3_t start, const vec3_t mins, const
 			BG_EvaluateTrajectory( &cent->currentState.apos, cg.physicsTime, angles, qtrue, cent->currentState.effect2Time );
 			BG_EvaluateTrajectory( &cent->currentState.pos, cg.physicsTime, origin, qfalse, cent->currentState.effect2Time );
 		} else {
-			// Jaybird - EF_FAKEBMODEL
+			// ozbuild220 - EF_FAKEBMODEL
 			// rain - #397 - fetch the real bbox for a fake bmodel
 			if (ent->eType != ET_PLAYER && ent->eFlags & EF_FAKEBMODEL) {
 				VectorCopy(ent->angles, bmins);
@@ -208,7 +208,7 @@ static void CG_ClipMoveToEntities_FT ( const vec3_t start, const vec3_t mins, co
 			BG_EvaluateTrajectory( &cent->currentState.apos, cg.physicsTime, angles, qtrue, cent->currentState.effect2Time );
 			BG_EvaluateTrajectory( &cent->currentState.pos, cg.physicsTime, origin, qfalse, cent->currentState.effect2Time );
 		} else {
-			// Jaybird - EF_FAKEBMODEL
+			// ozbuild220 - EF_FAKEBMODEL
 			// rain - #397 - fetch the real bbox for a fake bmodel
 			if (ent->eType != ET_PLAYER && ent->eFlags & EF_FAKEBMODEL) {
 				VectorCopy(ent->angles, bmins);
@@ -1335,7 +1335,7 @@ void CG_PredictPlayerState( void ) {
 	}
 
 //unlagged - optimized prediction
-    // Jaybird - add to totals
+    // ozbuild220 - add to totals
     cg.numPlayedBack += numPlayedBack;
     cg.numPredicted += numPredicted;
     if (numPredicted == 1) {
@@ -1356,7 +1356,7 @@ void CG_PredictPlayerState( void ) {
 	    // you should see other values for numPredicted after IsUnacceptableError
 	    // returns nonzero, and that's it
 
-        // Jaybird note - 98% is probably a bit wishful thinking with ET.  There
+        // ozbuild220 note - 98% is probably a bit wishful thinking with ET.  There
         // are many new things in ET and thus more conditions for failure in
         // the deltas between commands.  When playing locally, I had an average
         // of between 90% and 95%.

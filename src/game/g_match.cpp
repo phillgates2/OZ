@@ -236,7 +236,7 @@ void G_addStats(gentity_t *targ, gentity_t *attacker, int dmg_ref, int mod)
 	  targ->client->sess.sessionTeam == attacker->client->sess.sessionTeam) {
 		attacker->client->sess.team_damage += dmg;
 
-		// Jaybird - track friendly hits
+		// ozbuild220 - track friendly hits
 		ref = G_weapStatIndex_MOD(mod);
 		if( dmg > 0 && ref < WS_MAX ) {
 			attacker->client->sess.aWeaponStats[ref].friendlyHits++;

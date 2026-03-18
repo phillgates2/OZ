@@ -970,7 +970,7 @@ void G_UpdateTeamMapData( void ) {
 				}
 			}
 		}
-		// Jaybird - g_weapons mine spotting
+		// ozbuild220 - g_weapons mine spotting
 		if( ent->client->sess.playerType == PC_COVERTOPS || ((cvars::bg_skills.ivalue & SBS_COPS) && ent->client->sess.skill[SK_BATTLE_SENSE] >= 4)) {
 			if( ent->health > 0 ) {
 				f1 = ent->client->sess.sessionTeam == TEAM_ALLIES ? qtrue : qfalse;
@@ -1079,7 +1079,7 @@ void G_UpdateTeamMapData( void ) {
 
 													// for marker
 													// CHRUKER: b036 - Landmine flags shouldn't block our view
-													// Jaybird - Make sure this doesn't fuck with mine names...
+													// ozbuild220 - Make sure this doesn't fuck with mine names...
 													ent->client->landmineSpotted->s.frame = rand() % 20;
 													ent->client->landmineSpotted->r.contents = CONTENTS_TRANSLUCENT; //CONTENTS_CORPSE;
 													trap_LinkEntity( ent->client->landmineSpotted );
@@ -1128,7 +1128,7 @@ void G_UpdateTeamMapData( void ) {
 
 													// for marker
 													// CHRUKER: b036 - Landmine flags shouldn't block our view
-													// Jaybird - make sure this doesn't fuck with mine names...
+													// ozbuild220 - make sure this doesn't fuck with mine names...
 													ent->client->landmineSpotted->s.frame = rand() % 20;
 													ent->client->landmineSpotted->r.contents = CONTENTS_TRANSLUCENT; //CONTENTS_CORPSE;
 													trap_LinkEntity( ent->client->landmineSpotted );

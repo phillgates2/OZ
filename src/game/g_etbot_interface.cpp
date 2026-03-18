@@ -612,7 +612,7 @@ static int _weaponBotToGame(int weapon)
 		return WP_MEDIC_SYRINGE;
 	case ET_WP_THOMPSON:
 		return WP_THOMPSON;
-#ifdef JAYMOD_name
+#ifdef OZBUILD220_name
 	case 75:
 		return WP_POISON_SYRINGE;
 	case 76:
@@ -755,7 +755,7 @@ int Bot_WeaponGameToBot(int weapon)
 		return ET_WP_SYRINGE;
 	case WP_THOMPSON:
 		return ET_WP_THOMPSON;
-#ifdef JAYMOD_name
+#ifdef OZBUILD220_name
 	case WP_POISON_SYRINGE:
 		return 75;
 	case WP_ADRENALINE_SHARE:
@@ -991,7 +991,7 @@ static int _choosePriWeap(gentity_t *bot, int playerClass, int team)
 					ET_WP_MOBILE_MG42,
 					ET_WP_FLAMETHROWER,
 					ET_WP_MORTAR,
-#ifdef JAYMOD_name
+#ifdef OZBUILD220_name
 					77 //WP_M97
 #endif
 				};
@@ -1008,7 +1008,7 @@ static int _choosePriWeap(gentity_t *bot, int playerClass, int team)
 					{
 						// add shit as needed
 						ET_WP_THOMPSON,
-#ifdef JAYMOD_name
+#ifdef OZBUILD220_name
 						77 //WP_M97
 #endif
 					};
@@ -1022,7 +1022,7 @@ static int _choosePriWeap(gentity_t *bot, int playerClass, int team)
 					{
 						// add shit as needed
 						ET_WP_MP40,
-#ifdef JAYMOD_name
+#ifdef OZBUILD220_name
 						77 //WP_M97
 #endif
 					};
@@ -1040,7 +1040,7 @@ static int _choosePriWeap(gentity_t *bot, int playerClass, int team)
 						// add shit as needed
 						ET_WP_THOMPSON,
 						ET_WP_CARBINE,
-#ifdef JAYMOD_name
+#ifdef OZBUILD220_name
 						77 //WP_M97
 #endif
 #ifdef NOQUARTER
@@ -1058,7 +1058,7 @@ static int _choosePriWeap(gentity_t *bot, int playerClass, int team)
 						// add shit as needed
 						ET_WP_MP40,
 						ET_WP_KAR98,
-#ifdef JAYMOD_name
+#ifdef OZBUILD220_name
 						77 //WP_M97
 #endif
 #ifdef NOQUARTER
@@ -1078,7 +1078,7 @@ static int _choosePriWeap(gentity_t *bot, int playerClass, int team)
 					{
 						// add shit as needed
 						ET_WP_THOMPSON,
-#ifdef JAYMOD_name
+#ifdef OZBUILD220_name
 						77 //WP_M97
 #endif
 #ifdef NOQUARTER
@@ -1095,7 +1095,7 @@ static int _choosePriWeap(gentity_t *bot, int playerClass, int team)
 					{
 						// add shit as needed
 						ET_WP_MP40,
-#ifdef JAYMOD_name
+#ifdef OZBUILD220_name
 						77 //WP_M97
 #endif
 #ifdef NOQUARTER
@@ -2987,7 +2987,7 @@ public:
 					_category.SetFlag(ENT_CAT_PROJECTILE);
 					break;
 				case WP_LANDMINE:
-#ifdef JAYMOD_name
+#ifdef OZBUILD220_name
 				case 79: //WP_LANDMINE_BBETTY
 				case 80: //WP_LANDMINE_PGAS
 #endif
@@ -3227,7 +3227,7 @@ public:
 #elif defined ETPUB_VERSION
 				if(pEnt->client->pmext.poisoned)
 					_flags.SetFlag(ET_ENT_FLAG_POISONED);
-#elif defined JAYMOD_name
+#elif defined OZBUILD220_name
 				if(G_IsPoisoned(pEnt))
 					_flags.SetFlag(ET_ENT_FLAG_POISONED);
 #endif
