@@ -1,0 +1,2 @@
+# Ignore generated precompiled-header caches in tracked build output trees
+build*/**/*.gch/
