@@ -1,4 +1,6 @@
 CXX.O = 1
 
+ifeq ($(HOST.uname),Darwin)
 CXX.arch += ppc
 CXX.opt.std  += -faltivec -mcpu=G4
+endif
