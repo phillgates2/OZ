@@ -1,7 +1,8 @@
 #ifndef GAME_ANTICHEAT_H
 #define GAME_ANTICHEAT_H
 
-#include "q_shared.h"
+#include <bgame/q_shared.h>
+#include <bgame/bg_public.h>
 
 /*
 ==================

@@ -7,14 +7,14 @@ define(<<__copyright>>, <<>>)dnl
 define(<<__versionMajor>>, <<2>>)dnl
 define(<<__versionMinor>>, <<2>>)dnl
 define(<<__versionPoint>>, <<0>>)dnl
-define(<<__buildDate>>, <<Wed Mar 18 01:40:08 UTC 2026>>)dnl
+define(<<__buildDate>>, <<Sat Mar 21 02:57:24 UTC 2026>>)dnl
 define(<<__buildStability>>, <<stable>>)dnl
 define(<<__buildTarget>>, <<mingw-release>>)dnl
 define(<<__repoURL>>, <<>>)dnl
 define(<<__repoUUID>>, <<>>)dnl
-define(<<__repoRev>>, <<30bdf9d6b2d3>>)dnl
-define(<<__repoLCRev>>, <<30bdf9d6b2d3>>)dnl
-define(<<__repoLCDate>>, <<2026-03-18T01:14:51Z>>)dnl
+define(<<__repoRev>>, <<352f656bab11>>)dnl
+define(<<__repoLCRev>>, <<352f656bab11>>)dnl
+define(<<__repoLCDate>>, <<2026-03-21T02:44:56Z>>)dnl
 define(<<__platformName>>, <<Windows>>)dnl
 define(<<__platformNamef>>, <<mingw>>)dnl
 define(<<__title>>, <<ozbuild220 2.2.0>>)dnl

@@ -1,4 +1,8 @@
-MODULE.GAME.srcs.pch = $(sort \
+MODULE.GAME.srcs.pch = $(filter-out \
+    $(PROJECT/)src/game/g_anticheat.cpp \
+    $(PROJECT/)src/game/g_anticheat_integration.cpp \
+    $(PROJECT/)src/game/ANTICHEAT_INTEGRATION_EXAMPLES.cpp, \
+$(sort \
     $(wildcard $(PROJECT/)src/game/*.cpp) \
     $(wildcard $(PROJECT/)src/game/cmd/*.cpp) \
     $(wildcard $(PROJECT/)src/game/cvar/*.cpp) \
@@ -12,7 +16,7 @@ MODULE.GAME.srcs.pch = $(sort \
 	\
     $(wildcard $(PROJECT/)src/omnibot/common/*.cpp) \
     $(wildcard $(PROJECT/)src/omnibot/et/*.cpp) \
-    $(wildcard $(PROJECT/)src/omnibot/$(PROJECT.platspecific)/*.cpp))
+    $(wildcard $(PROJECT/)src/omnibot/$(PROJECT.platspecific)/*.cpp)))
 
 MODULE.GAME.objs.pch = $(MODULE.GAME.srcs.pch:$(PROJECT/)src/%.cpp=$(BUILD/)game/%.o)
 MODULE.GAME.pchs     = $(foreach i,$(CXX.pch.arch),$(BUILD/)game/bgame/impl.h.$(CXX.pch.ext)/$(i))
