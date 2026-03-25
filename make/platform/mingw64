@@ -1,0 +1,30 @@
+include make/platform/linux64
+
+###############################################################################
+
+IDMODULE.suffix = _mp_x86_64.dll
+
+###############################################################################
+
+DYNLOAD.l  =
+MATH.l     =
+IPHLPAPI.l = iphlpapi
+ADVAPI.l   = advapi32
+
+###############################################################################
+
+GCC/ = /usr/
+
+AR  = /usr/bin/x86_64-w64-mingw32-ar
+
+CXX = /usr/bin/x86_64-w64-mingw32-g++
+
+CXX.opt.PIC =
+CXX.opt.vis =
+
+CXX.ldopts.so = -shared
+
+###############################################################################
+
+SPECIALS.name =  mingw64
+SPECIALS.build = build.mingw64

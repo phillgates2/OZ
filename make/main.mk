@@ -22,10 +22,16 @@ PROJECT.platspecific = unknown
 ifeq ($(PROJECT.platformName),Linux)
     PROJECT.platspecific = linux
 endif
+ifeq ($(PROJECT.platformNamef),linux64)
+    PROJECT.platspecific = linux
+endif
 ifeq ($(PROJECT.platformName),OSX)
     PROJECT.platspecific = osx
 endif
 ifeq ($(PROJECT.platformName),Windows)
+    PROJECT.platspecific = win32
+endif
+ifeq ($(PROJECT.platformNamef),mingw64)
     PROJECT.platspecific = win32
 endif
 

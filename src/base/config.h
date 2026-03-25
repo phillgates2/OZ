@@ -5,7 +5,11 @@
 
 #if defined( OZBUILD220_LINUX )
 #    include <base/linux/public.h>
+#elif defined( OZBUILD220_LINUX64 )
+#    include <base/linux/public.h>
 #elif defined( OZBUILD220_MINGW )
+#    include <base/mingw/public.h>
+#elif defined( OZBUILD220_MINGW64 )
 #    include <base/mingw/public.h>
 #elif defined( OZBUILD220_OSX )
 #    include <base/osx/public.h>
