@@ -7,7 +7,7 @@ MODULE.BASE.build: $(MODULE.BASE.a)
 
 $(MODULE.BASE.prj): $(PROJECT/)project/info.py $(PROJECT/)project/info.db
 	$(call print.HEADER,GENERATING,$@)
-	@$< -h $(PROJECT/)project/info.db > $@
+	@$< -h -p $(PROJECT.platformNamef) $(PROJECT/)project/info.db > $@
 
 $(MODULE.BASE.pchs): $(BUILD/)base/public.h.$(CXX.pch.ext)/%: $(PROJECT/)src/base/public.h
 	$(call CXX.fnPrecompile,$<,$@,$*)

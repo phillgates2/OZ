@@ -8,12 +8,14 @@ ifeq ($(PLATFORM),)
     else
         BUILD/ = $(PROJECT/)build-$(VARIANT)/
     endif
+    PROJECT.platformNamef = 
 else
     ifeq ($(VARIANT),)
         BUILD/ = $(PROJECT/)build.$(PLATFORM)/
     else
         BUILD/ = $(PROJECT/)build.$(PLATFORM)-$(VARIANT)/
     endif
+    PROJECT.platformNamef = $(PLATFORM)
 endif
 
 ###############################################################################
@@ -44,4 +46,4 @@ endif
 $(BUILD/)make/project.mk: $(PROJECT/)project/info.py $(PROJECT/)project/info.db
 	$(call print.HEADER,GENERATING,$@)
 	@mkdir -p $(dir $@)
-	@$< -mk $(PROJECT/)project/info.db > $@
+	@$< -mk $(if $(PROJECT.platformNamef),-p $(PROJECT.platformNamef)) $(PROJECT/)project/info.db > $@
