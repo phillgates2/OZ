@@ -3,6 +3,9 @@
 
 import sys
 import re
+import datetime
+import subprocess
+from xml.sax.saxutils import escape
 
 def parse_info_db(filename):
     """Parse the info.db file into a dictionary"""
@@ -172,9 +175,59 @@ def generate_m4(info):
     
     return '\n'.join(lines) + '\n'
 
+def _git_value(args):
+    """Return git command output or empty string when unavailable."""
+    try:
+        out = subprocess.check_output(args, stderr=subprocess.DEVNULL, text=True).strip()
+        return out
+    except Exception:
+        return ""
+
+def generate_xml_entities(info):
+    """Generate DocBook XML entities expected by doc/book sources."""
+    name = info.get('name', 'ozbuild220')
+    website = info.get('website', '')
+    if website and not re.match(r'^[a-zA-Z][a-zA-Z0-9+.-]*://', website):
+        website = f'https://{website}'
+
+    major = info.get('versionMajor', '0')
+    minor = info.get('versionMinor', '0')
+    point = info.get('versionPoint', '0')
+    version = f'{major}.{minor}.{point}'
+    package_base = f'{name}-{version}'
+    pk3 = f'{package_base}.pk3'
+    title = f'{name} {version}'
+
+    # Legacy build stability for docs; release section overrides global default.
+    build_release = info.get('release.buildRelease', info.get('buildRelease', 'false')).lower() == 'true'
+    build_stability = 'release' if build_release else 'development'
+
+    repo_lc_rev = _git_value(['git', 'rev-parse', '--short', 'HEAD']) or 'unknown'
+    repo_uuid = _git_value(['git', 'rev-parse', 'HEAD']) or 'unknown'
+    build_date = datetime.date.today().isoformat()
+
+    entities = {
+        'project:name': name,
+        'project:website': website,
+        'project:version': version,
+        'project:packageBase': package_base,
+        'project:pk3': pk3,
+        'project:title': title,
+        'project:repoLCRev': repo_lc_rev,
+        'project:repoUUID': repo_uuid,
+        'project:buildDate': build_date,
+        'project:buildStability': build_stability,
+    }
+
+    lines = []
+    lines.append('<!-- Auto-generated from project/info.db -->')
+    for key in sorted(entities.keys()):
+        lines.append(f'<!ENTITY {key} "{escape(str(entities[key]))}">')
+    return '\n'.join(lines) + '\n'
+
 def main():
     if len(sys.argv) < 3:
-        print("Usage: info.py [-mk|-h|-m4] info.db", file=sys.stderr)
+        print("Usage: info.py [-mk|-h|-m4|-xml] info.db", file=sys.stderr)
         sys.exit(1)
     
     flag = sys.argv[1]
@@ -187,7 +240,7 @@ def main():
         if sys.argv[i] == '-p' and i + 1 < len(sys.argv) - 1:
             platform = sys.argv[i + 1]
             i += 2
-        elif sys.argv[i] in ['-mk', '-h', '-m4']:
+        elif sys.argv[i] in ['-mk', '-h', '-m4', '-xml']:
             flag = sys.argv[i]
             i += 1
         else:
@@ -203,6 +256,8 @@ def main():
         print(generate_header(info, platform), end='')
     elif flag == '-m4':
         print(generate_m4(info), end='')
+    elif flag == '-xml':
+        print(generate_xml_entities(info), end='')
     else:
         print(f"Unknown flag: {flag}", file=sys.stderr)
         sys.exit(1)

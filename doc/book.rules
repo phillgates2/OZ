@@ -161,7 +161,7 @@ $(MODULE.DOC.out.html.chunk): $(BUILD/)%/$(DOCBOOK.lang)/html/index.html: $(PROJ
 ###############################################################################
 
 $(MODULE.DOC.out.fo): $(BUILD/)%/$(DOCBOOK.lang)/book.fo: $(PROJECT/)%/book/book.xml
-	$(call DOCBOOK.fnXML_FO,$@,$(PROJECT/)doc/common/fo.xsl,$<)
+	$(call DOCBOOK.fnXML_FO,$@,$(PROJECT/)doc/lib/fo.xsl,$<)
 
 $(MODULE.DOC.out.pdf): $(MODULE.DOC.out.fo)
 	$(call DOCBOOK.fnFO_PDF,$@,$<)
