@@ -1,0 +1,5 @@
+=== CREATING: build.linux64-release/ozbuild220-2.2.0/ozbuild220-2.2.0.pk3
+(cd ./build.linux64-release/pak/ && zip -qr - *) > build.linux64-release/ozbuild220-2.2.0/ozbuild220-2.2.0.pk3
+=== CREATING: build.linux64-release/ozbuild220-2.2.0.tar.gz
+cp -p ./build.linux64-release/game/qagame.mp.x86_64.so ./build.linux64-release/ozbuild220-2.2.0/
+tar czf build.linux64-release/ozbuild220-2.2.0.tar.gz -C build.linux64-release/ ozbuild220-2.2.0

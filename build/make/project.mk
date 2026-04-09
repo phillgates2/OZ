@@ -1,0 +1,13 @@
+PROJECT.name = ozbuild220
+PROJECT.namef = ozbuild220
+PROJECT.namex = ^xozbuild220
+PROJECT.versionMajor = 2
+PROJECT.versionMinor = 2
+PROJECT.versionPoint = 0
+PROJECT.packageBase = ozbuild220-2.2.0
+PROJECT.pk3 = ozbuild220-2.2.0.pk3
+LINUX_PLATFORM_NAME = Linux
+MINGW_PLATFORM_NAME = Windows
+OSX_PLATFORM_NAME = OSX
+WINDOWS_PLATFORM_NAME = Windows
+RELEASE_BUILD_RELEASE = true

@@ -1,0 +1,3467 @@
+<chapter id="ref.complete">
+<title>Complete Cvar and Command Registry</title>
+<para>This chapter is generated from source code and docs so the PDF contains a whole-mod index of configuration variables and commands.</para>
+<para>For cvars: use <command>set</command> <replaceable>cvar</replaceable> <replaceable>value</replaceable>, or type the cvar name alone to inspect current value. For admin commands: run them in chat/console with a leading <literal>!</literal> (for example <literal>!status</literal>).</para>
+<section id="ref.complete.cvars">
+<title>All Game Cvars</title>
+<table frame="all">
+<?dbfo table-width="100%"?>
+<title>Cvar list from gameCvarTable</title>
+<tgroup cols="5" align="left" colsep="1" rowsep="1">
+<colspec colnum="1" colwidth="24*"/>
+<colspec colnum="2" colwidth="18*"/>
+<colspec colnum="3" colwidth="26*"/>
+<colspec colnum="4" colwidth="16*"/>
+<colspec colnum="5" colwidth="16*"/>
+<thead><row><entry>Cvar</entry><entry>Default</entry><entry>Flags</entry><entry>Variable</entry><entry>Detailed Doc</entry></row></thead>
+<tbody>
+<row>
+<entry><literal>bot_enable</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;bot_enable</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>cg_letterbox</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_TEMP</literal></entry>
+<entry><literal>&amp;g_letterbox</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>dedicated</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;g_dedicated</literal></entry>
+<entry><xref linkend="cvar.dedicated"/></entry>
+</row>
+<row>
+<entry><literal>developer</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_TEMP</literal></entry>
+<entry><literal>&amp;g_developer</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>fraglimit</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>/*CVAR_SERVERINFO |*/ CVAR_ARCHIVE | CVAR_NORESTART</literal></entry>
+<entry><literal>&amp;g_fraglimit</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>g_alliedmapxp</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_ROM</literal></entry>
+<entry><literal>&amp;g_alliedmapxp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>g_alliedmaxlives</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_LATCH|CVAR_SERVERINFO</literal></entry>
+<entry><literal>&amp;g_alliedmaxlives</literal></entry>
+<entry><xref linkend="cvar.g_alliedmaxlives"/></entry>
+</row>
+<row>
+<entry><literal>g_alliedwins</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_ROM</literal></entry>
+<entry><literal>&amp;g_alliedwins</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>g_altStopwatchMode</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_altStopwatchMode</literal></entry>
+<entry><xref linkend="cvar.g_altStopwatchMode"/></entry>
+</row>
+<row>
+<entry><literal>g_ammoRechargeTime</literal></entry>
+<entry><literal>&quot;60000&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_ammoRechargeTime</literal></entry>
+<entry><xref linkend="cvar.g_ammoRechargeTime"/></entry>
+</row>
+<row>
+<entry><literal>g_antilag</literal></entry>
+<entry><literal>&quot;1&quot;</literal></entry>
+<entry><literal>CVAR_ROM | CVAR_SERVERINFO</literal></entry>
+<entry><literal>&amp;g_antilag</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>g_antiwarp</literal></entry>
+<entry><literal>&quot;1&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;g_antiwarp</literal></entry>
+<entry><xref linkend="cvar.g_antiwarp"/></entry>
+</row>
+<row>
+<entry><literal>g_autoFireteams</literal></entry>
+<entry><literal>&quot;1&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_autoFireteams</literal></entry>
+<entry><xref linkend="cvar.g_autoFireteams"/></entry>
+</row>
+<row>
+<entry><literal>g_axismapxp</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_ROM</literal></entry>
+<entry><literal>&amp;g_axismapxp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>g_axismaxlives</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_LATCH|CVAR_SERVERINFO</literal></entry>
+<entry><literal>&amp;g_axismaxlives</literal></entry>
+<entry><xref linkend="cvar.g_axismaxlives"/></entry>
+</row>
+<row>
+<entry><literal>g_axiswins</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_ROM</literal></entry>
+<entry><literal>&amp;g_axiswins</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>g_balancedteams</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_SERVERINFO | CVAR_ROM</literal></entry>
+<entry><literal>&amp;g_balancedteams</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>g_banIPs</literal></entry>
+<entry><literal>&quot;&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_banIPs</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>g_bannerLocation</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_bannerLocation</literal></entry>
+<entry><xref linkend="cvar.g_bannerLocation"/></entry>
+</row>
+<row>
+<entry><literal>g_banners</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_banners</literal></entry>
+<entry><xref linkend="cvar.g_banners"/></entry>
+</row>
+<row>
+<entry><literal>g_bannerTime</literal></entry>
+<entry><literal>&quot;5&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_bannerTime</literal></entry>
+<entry><xref linkend="cvar.g_bannerTime"/></entry>
+</row>
+<row>
+<entry><literal>g_bluelimbotime</literal></entry>
+<entry><literal>&quot;30000&quot;</literal></entry>
+<entry><literal>CVAR_SERVERINFO | CVAR_LATCH</literal></entry>
+<entry><literal>&amp;g_bluelimbotime</literal></entry>
+<entry><xref linkend="cvar.g_bluelimbotime"/></entry>
+</row>
+<row>
+<entry><literal>g_campaignFile</literal></entry>
+<entry><literal>&quot;&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;g_campaignFile</literal></entry>
+<entry><xref linkend="cvar.g_campaignFile"/></entry>
+</row>
+<row>
+<entry><literal>g_censor</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;g_censor</literal></entry>
+<entry><xref linkend="cvar.g_censor"/></entry>
+</row>
+<row>
+<entry><literal>g_censorPenalty</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;g_censorPenalty</literal></entry>
+<entry><xref linkend="cvar.g_censorPenalty"/></entry>
+</row>
+<row>
+<entry><literal>g_classChange</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_classChange</literal></entry>
+<entry><xref linkend="cvar.g_classChange"/></entry>
+</row>
+<row>
+<entry><literal>g_complaintlimit</literal></entry>
+<entry><literal>&quot;6&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_complaintlimit</literal></entry>
+<entry><xref linkend="cvar.g_complaintlimit"/></entry>
+</row>
+<row>
+<entry><literal>g_covertopsChargeTime</literal></entry>
+<entry><literal>&quot;30000&quot;</literal></entry>
+<entry><literal>CVAR_LATCH</literal></entry>
+<entry><literal>&amp;g_covertopsChargeTime</literal></entry>
+<entry><xref linkend="cvar.g_covertopsChargeTime"/></entry>
+</row>
+<row>
+<entry><literal>g_currentCampaign</literal></entry>
+<entry><literal>&quot;&quot;</literal></entry>
+<entry><literal>CVAR_WOLFINFO | CVAR_ROM</literal></entry>
+<entry><literal>&amp;g_currentCampaign</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>g_currentCampaignMap</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_WOLFINFO | CVAR_ROM</literal></entry>
+<entry><literal>&amp;g_currentCampaignMap</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>g_currentRound</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_WOLFINFO</literal></entry>
+<entry><literal>&amp;g_currentRound</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>g_damagexp</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;g_damagexp</literal></entry>
+<entry><xref linkend="cvar.g_damagexp"/></entry>
+</row>
+<row>
+<entry><literal>g_debugAlloc</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;g_debugAlloc</literal></entry>
+<entry><xref linkend="cvar.g_debugAlloc"/></entry>
+</row>
+<row>
+<entry><literal>g_debugConstruct</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_CHEAT</literal></entry>
+<entry><literal>&amp;g_debugConstruct</literal></entry>
+<entry><xref linkend="cvar.g_debugConstruct"/></entry>
+</row>
+<row>
+<entry><literal>g_debugDamage</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_CHEAT</literal></entry>
+<entry><literal>&amp;g_debugDamage</literal></entry>
+<entry><xref linkend="cvar.g_debugDamage"/></entry>
+</row>
+<row>
+<entry><literal>g_debugMove</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;g_debugMove</literal></entry>
+<entry><xref linkend="cvar.g_debugMove"/></entry>
+</row>
+<row>
+<entry><literal>g_debugSkills</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;g_debugSkills</literal></entry>
+<entry><xref linkend="cvar.g_debugSkills"/></entry>
+</row>
+<row>
+<entry><literal>g_defaultSkills</literal></entry>
+<entry><literal>&quot;&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_defaultSkills</literal></entry>
+<entry><xref linkend="cvar.g_defaultSkills"/></entry>
+</row>
+<row>
+<entry><literal>g_disableComplaints</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_disableComplaints</literal></entry>
+<entry><xref linkend="cvar.g_disableComplaints"/></entry>
+</row>
+<row>
+<entry><literal>g_doWarmup</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_doWarmup</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>g_dragCorpse</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_dragCorpse</literal></entry>
+<entry><xref linkend="cvar.g_dragCorpse"/></entry>
+</row>
+<row>
+<entry><literal>g_dropAmmo</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_dropAmmo</literal></entry>
+<entry><xref linkend="cvar.g_dropAmmo"/></entry>
+</row>
+<row>
+<entry><literal>g_dropHealth</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_dropHealth</literal></entry>
+<entry><xref linkend="cvar.g_dropHealth"/></entry>
+</row>
+<row>
+<entry><literal>g_enforcemaxlives</literal></entry>
+<entry><literal>&quot;1&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_enforcemaxlives</literal></entry>
+<entry><xref linkend="cvar.g_enforcemaxlives"/></entry>
+</row>
+<row>
+<entry><literal>g_engineerChargeTime</literal></entry>
+<entry><literal>&quot;30000&quot;</literal></entry>
+<entry><literal>CVAR_LATCH</literal></entry>
+<entry><literal>&amp;g_engineerChargeTime</literal></entry>
+<entry><xref linkend="cvar.g_engineerChargeTime"/></entry>
+</row>
+<row>
+<entry><literal>g_engineers</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_engineers</literal></entry>
+<entry><xref linkend="cvar.g_engineers"/></entry>
+</row>
+<row>
+<entry><literal>g_fastres</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_fastres</literal></entry>
+<entry><xref linkend="cvar.g_fastres"/></entry>
+</row>
+<row>
+<entry><literal>g_fear</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_fear</literal></entry>
+<entry><xref linkend="cvar.g_fear"/></entry>
+</row>
+<row>
+<entry><literal>g_filterBan</literal></entry>
+<entry><literal>&quot;1&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_filterBan</literal></entry>
+<entry><xref linkend="cvar.g_filterBan"/></entry>
+</row>
+<row>
+<entry><literal>g_filtercams</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_filtercams</literal></entry>
+<entry><xref linkend="cvar.g_filtercams"/></entry>
+</row>
+<row>
+<entry><literal>g_forcerespawn</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;g_forcerespawn</literal></entry>
+<entry><xref linkend="cvar.g_forcerespawn"/></entry>
+</row>
+<row>
+<entry><literal>g_friendlyFire</literal></entry>
+<entry><literal>&quot;1&quot;</literal></entry>
+<entry><literal>CVAR_SERVERINFO | CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_friendlyFire</literal></entry>
+<entry><xref linkend="cvar.g_friendlyFire"/></entry>
+</row>
+<row>
+<entry><literal>g_gametype</literal></entry>
+<entry><literal>&quot;4&quot;</literal></entry>
+<entry><literal>CVAR_SERVERINFO | CVAR_LATCH</literal></entry>
+<entry><literal>&amp;g_gametype</literal></entry>
+<entry><xref linkend="cvar.g_gametype"/></entry>
+</row>
+<row>
+<entry><literal>g_goomba</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_goomba</literal></entry>
+<entry><xref linkend="cvar.g_goomba"/></entry>
+</row>
+<row>
+<entry><literal>g_gravity</literal></entry>
+<entry><literal>&quot;800&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;g_gravity</literal></entry>
+<entry><xref linkend="cvar.g_gravity"/></entry>
+</row>
+<row>
+<entry><literal>g_headshot</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_headshot</literal></entry>
+<entry><xref linkend="cvar.g_headshot"/></entry>
+</row>
+<row>
+<entry><literal>g_healthRechargeTime</literal></entry>
+<entry><literal>&quot;10000&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_healthRechargeTime</literal></entry>
+<entry><xref linkend="cvar.g_healthRechargeTime"/></entry>
+</row>
+<row>
+<entry><literal>g_heavyWeaponRestriction</literal></entry>
+<entry><literal>&quot;100&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE|CVAR_SERVERINFO</literal></entry>
+<entry><literal>&amp;g_heavyWeaponRestriction</literal></entry>
+<entry><xref linkend="cvar.g_heavyWeaponRestriction"/></entry>
+</row>
+<row>
+<entry><literal>g_inactivity</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;g_inactivity</literal></entry>
+<entry><xref linkend="cvar.g_inactivity"/></entry>
+</row>
+<row>
+<entry><literal>g_intermissionReadyPercent</literal></entry>
+<entry><literal>&quot;100&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;g_intermissionReadyPercent</literal></entry>
+<entry><xref linkend="cvar.g_intermissionReadyPercent"/></entry>
+</row>
+<row>
+<entry><literal>g_intermissionTime</literal></entry>
+<entry><literal>&quot;60&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;g_intermissionTime</literal></entry>
+<entry><xref linkend="cvar.g_intermissionTime"/></entry>
+</row>
+<row>
+<entry><literal>g_ipcomplaintlimit</literal></entry>
+<entry><literal>&quot;3&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_ipcomplaintlimit</literal></entry>
+<entry><xref linkend="cvar.g_ipcomplaintlimit"/></entry>
+</row>
+<row>
+<entry><literal>g_killingSpree</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_LATCH</literal></entry>
+<entry><literal>&amp;g_killingSpree</literal></entry>
+<entry><xref linkend="cvar.g_killingSpree"/></entry>
+</row>
+<row>
+<entry><literal>g_killSpreeLevels</literal></entry>
+<entry><literal>&quot;&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;g_killSpreeLevels</literal></entry>
+<entry><xref linkend="cvar.g_killSpreeLevels"/></entry>
+</row>
+<row>
+<entry><literal>g_knifeonly</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;g_knifeonly</literal></entry>
+<entry><xref linkend="cvar.g_knifeonly"/></entry>
+</row>
+<row>
+<entry><literal>g_knockback</literal></entry>
+<entry><literal>&quot;1000&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;g_knockback</literal></entry>
+<entry><xref linkend="cvar.g_knockback"/></entry>
+</row>
+<row>
+<entry><literal>g_landminetimeout</literal></entry>
+<entry><literal>&quot;1&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_landminetimeout</literal></entry>
+<entry><xref linkend="cvar.g_landminetimeout"/></entry>
+</row>
+<row>
+<entry><literal>g_levels_battlesense</literal></entry>
+<entry><literal>&quot;&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_levels_battlesense</literal></entry>
+<entry><xref linkend="cvar.g_levels_battlesense"/></entry>
+</row>
+<row>
+<entry><literal>g_levels_covertops</literal></entry>
+<entry><literal>&quot;&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_levels_covertops</literal></entry>
+<entry><xref linkend="cvar.g_levels_covertops"/></entry>
+</row>
+<row>
+<entry><literal>g_levels_engineer</literal></entry>
+<entry><literal>&quot;&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_levels_engineer</literal></entry>
+<entry><xref linkend="cvar.g_levels_engineer"/></entry>
+</row>
+<row>
+<entry><literal>g_levels_fieldops</literal></entry>
+<entry><literal>&quot;&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_levels_fieldops</literal></entry>
+<entry><xref linkend="cvar.g_levels_fieldops"/></entry>
+</row>
+<row>
+<entry><literal>g_levels_lightweapons</literal></entry>
+<entry><literal>&quot;&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_levels_lightweapons</literal></entry>
+<entry><xref linkend="cvar.g_levels_lightweapons"/></entry>
+</row>
+<row>
+<entry><literal>g_levels_medic</literal></entry>
+<entry><literal>&quot;&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_levels_medic</literal></entry>
+<entry><xref linkend="cvar.g_levels_medic"/></entry>
+</row>
+<row>
+<entry><literal>g_levels_soldier</literal></entry>
+<entry><literal>&quot;&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_levels_soldier</literal></entry>
+<entry><xref linkend="cvar.g_levels_soldier"/></entry>
+</row>
+<row>
+<entry><literal>g_lms_currentMatch</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_ROM</literal></entry>
+<entry><literal>&amp;g_lms_currentMatch</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>g_lms_followTeamOnly</literal></entry>
+<entry><literal>&quot;1&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_lms_followTeamOnly</literal></entry>
+<entry><xref linkend="cvar.g_lms_followTeamOnly"/></entry>
+</row>
+<row>
+<entry><literal>g_lms_lockTeams</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_lms_lockTeams</literal></entry>
+<entry><xref linkend="cvar.g_lms_lockTeams"/></entry>
+</row>
+<row>
+<entry><literal>g_lms_matchlimit</literal></entry>
+<entry><literal>&quot;2&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_lms_matchlimit</literal></entry>
+<entry><xref linkend="cvar.g_lms_matchlimit"/></entry>
+</row>
+<row>
+<entry><literal>g_lms_roundlimit</literal></entry>
+<entry><literal>&quot;3&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_lms_roundlimit</literal></entry>
+<entry><xref linkend="cvar.g_lms_roundlimit"/></entry>
+</row>
+<row>
+<entry><literal>g_lms_teamForceBalance</literal></entry>
+<entry><literal>&quot;1&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_lms_teamForceBalance</literal></entry>
+<entry><xref linkend="cvar.g_lms_teamForceBalance"/></entry>
+</row>
+<row>
+<entry><literal>g_log</literal></entry>
+<entry><literal>&quot;&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_log</literal></entry>
+<entry><xref linkend="cvar.g_log"/></entry>
+</row>
+<row>
+<entry><literal>g_logOptions</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;g_logOptions</literal></entry>
+<entry><xref linkend="cvar.g_logOptions"/></entry>
+</row>
+<row>
+<entry><literal>g_logSync</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_logSync</literal></entry>
+<entry><xref linkend="cvar.g_logSync"/></entry>
+</row>
+<row>
+<entry><literal>g_loseSpreeLevels</literal></entry>
+<entry><literal>&quot;&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;g_loseSpreeLevels</literal></entry>
+<entry><xref linkend="cvar.g_loseSpreeLevels"/></entry>
+</row>
+<row>
+<entry><literal>g_LTChargeTime</literal></entry>
+<entry><literal>&quot;40000&quot;</literal></entry>
+<entry><literal>CVAR_LATCH</literal></entry>
+<entry><literal>&amp;g_LTChargeTime</literal></entry>
+<entry><xref linkend="cvar.g_LTChargeTime"/></entry>
+</row>
+<row>
+<entry><literal>g_mapConfigs</literal></entry>
+<entry><literal>&quot;&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_mapConfigs</literal></entry>
+<entry><xref linkend="cvar.g_mapConfigs"/></entry>
+</row>
+<row>
+<entry><literal>g_mapScriptDirectory</literal></entry>
+<entry><literal>&quot;&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;g_mapScriptDirectory</literal></entry>
+<entry><xref linkend="cvar.g_mapScriptDirectory"/></entry>
+</row>
+<row>
+<entry><literal>g_maxGameClients</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_LATCH | CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_maxGameClients</literal></entry>
+<entry><xref linkend="cvar.g_maxGameClients"/></entry>
+</row>
+<row>
+<entry><literal>g_maxlives</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE|CVAR_LATCH|CVAR_SERVERINFO</literal></entry>
+<entry><literal>&amp;g_maxlives</literal></entry>
+<entry><xref linkend="cvar.g_maxlives"/></entry>
+</row>
+<row>
+<entry><literal>g_maxlivesRespawnPenalty</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE|CVAR_LATCH</literal></entry>
+<entry><literal>&amp;g_maxlivesRespawnPenalty</literal></entry>
+<entry><xref linkend="cvar.g_maxlivesRespawnPenalty"/></entry>
+</row>
+<row>
+<entry><literal>g_medicChargeTime</literal></entry>
+<entry><literal>&quot;45000&quot;</literal></entry>
+<entry><literal>CVAR_LATCH</literal></entry>
+<entry><literal>&amp;g_medicChargeTime</literal></entry>
+<entry><xref linkend="cvar.g_medicChargeTime"/></entry>
+</row>
+<row>
+<entry><literal>g_medics</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_medics</literal></entry>
+<entry><xref linkend="cvar.g_medics"/></entry>
+</row>
+<row>
+<entry><literal>g_medicSelfHealDelay</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_medicSelfHealDelay</literal></entry>
+<entry><xref linkend="cvar.g_medicSelfHealDelay"/></entry>
+</row>
+<row>
+<entry><literal>g_minGameClients</literal></entry>
+<entry><literal>&quot;8&quot;</literal></entry>
+<entry><literal>CVAR_SERVERINFO</literal></entry>
+<entry><literal>&amp;g_minGameClients</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>g_moverScale</literal></entry>
+<entry><literal>&quot;1.0&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_moverScale</literal></entry>
+<entry><xref linkend="cvar.g_moverScale"/></entry>
+</row>
+<row>
+<entry><literal>g_movespeed</literal></entry>
+<entry><literal>&quot;127&quot;</literal></entry>
+<entry><literal>CVAR_CHEAT</literal></entry>
+<entry><literal>&amp;g_movespeed</literal></entry>
+<entry><xref linkend="cvar.g_movespeed"/></entry>
+</row>
+<row>
+<entry><literal>g_muteTime</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;g_muteTime</literal></entry>
+<entry><xref linkend="cvar.g_muteTime"/></entry>
+</row>
+<row>
+<entry><literal>g_needpass</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_SERVERINFO | CVAR_ROM</literal></entry>
+<entry><literal>&amp;g_needpass</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>g_nextTimeLimit</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_WOLFINFO</literal></entry>
+<entry><literal>&amp;g_nextTimeLimit</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>g_noTeamSwitching</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_noTeamSwitching</literal></entry>
+<entry><xref linkend="cvar.g_noTeamSwitching"/></entry>
+</row>
+<row>
+<entry><literal>g_oldCampaign</literal></entry>
+<entry><literal>&quot;&quot;</literal></entry>
+<entry><literal>CVAR_ROM</literal></entry>
+<entry><literal>&amp;g_oldCampaign</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>g_ozbuild220_buildTarget</literal></entry>
+<entry><literal>OZBUILD220_buildTarget</literal></entry>
+<entry><literal>CVAR_ROM</literal></entry>
+<entry><literal>NULL</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>g_ozbuild220_repoLCDate</literal></entry>
+<entry><literal>OZBUILD220_repoLCDate</literal></entry>
+<entry><literal>CVAR_ROM</literal></entry>
+<entry><literal>NULL</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>g_ozbuild220_repoLCRev</literal></entry>
+<entry><literal>OZBUILD220_repoLCRev</literal></entry>
+<entry><literal>CVAR_ROM</literal></entry>
+<entry><literal>NULL</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>g_ozbuild220_repoUUID</literal></entry>
+<entry><literal>OZBUILD220_repoUUID</literal></entry>
+<entry><literal>CVAR_ROM</literal></entry>
+<entry><literal>NULL</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>g_ozbuild220_title</literal></entry>
+<entry><literal>OZBUILD220_title</literal></entry>
+<entry><literal>CVAR_ROM</literal></entry>
+<entry><literal>NULL</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>g_packDistance</literal></entry>
+<entry><literal>&quot;1&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_packDistance</literal></entry>
+<entry><xref linkend="cvar.g_packDistance"/></entry>
+</row>
+<row>
+<entry><literal>g_password</literal></entry>
+<entry><literal>&quot;none&quot;</literal></entry>
+<entry><literal>CVAR_USERINFO</literal></entry>
+<entry><literal>&amp;g_password</literal></entry>
+<entry><xref linkend="cvar.g_password"/></entry>
+</row>
+<row>
+<entry><literal>g_playDead</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_playDead</literal></entry>
+<entry><xref linkend="cvar.g_playDead"/></entry>
+</row>
+<row>
+<entry><literal>g_privateMessages</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_privateMessages</literal></entry>
+<entry><xref linkend="cvar.g_privateMessages"/></entry>
+</row>
+<row>
+<entry><literal>g_redlimbotime</literal></entry>
+<entry><literal>&quot;30000&quot;</literal></entry>
+<entry><literal>CVAR_SERVERINFO | CVAR_LATCH</literal></entry>
+<entry><literal>&amp;g_redlimbotime</literal></entry>
+<entry><xref linkend="cvar.g_redlimbotime"/></entry>
+</row>
+<row>
+<entry><literal>g_reflectFriendlyFire</literal></entry>
+<entry><literal>&quot;100&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_reflectFriendlyFire</literal></entry>
+<entry><xref linkend="cvar.g_reflectFriendlyFire"/></entry>
+</row>
+<row>
+<entry><literal>g_restarted</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_ROM</literal></entry>
+<entry><literal>&amp;g_restarted</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>g_saveCampaignStats</literal></entry>
+<entry><literal>&quot;1&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_saveCampaignStats</literal></entry>
+<entry><xref linkend="cvar.g_saveCampaignStats"/></entry>
+</row>
+<row>
+<entry><literal>g_scriptDebug</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_CHEAT</literal></entry>
+<entry><literal>&amp;g_scriptDebug</literal></entry>
+<entry><xref linkend="cvar.g_scriptDebug"/></entry>
+</row>
+<row>
+<entry><literal>g_scriptDebugLevel</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_CHEAT</literal></entry>
+<entry><literal>&amp;g_scriptDebugLevel</literal></entry>
+<entry><xref linkend="cvar.g_scriptDebugLevel"/></entry>
+</row>
+<row>
+<entry><literal>g_scriptName</literal></entry>
+<entry><literal>&quot;&quot;</literal></entry>
+<entry><literal>CVAR_CHEAT</literal></entry>
+<entry><literal>&amp;g_scriptName</literal></entry>
+<entry><xref linkend="cvar.g_scriptName"/></entry>
+</row>
+<row>
+<entry><literal>g_shortcuts</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_shortcuts</literal></entry>
+<entry><xref linkend="cvar.g_shortcuts"/></entry>
+</row>
+<row>
+<entry><literal>g_shoutcastpassword</literal></entry>
+<entry><literal>&quot;&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;g_shoutcastpassword</literal></entry>
+<entry><xref linkend="cvar.g_shoutcastpassword"/></entry>
+</row>
+<row>
+<entry><literal>g_shove</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_shove</literal></entry>
+<entry><xref linkend="cvar.g_shove"/></entry>
+</row>
+<row>
+<entry><literal>g_shoveNoZ</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_shoveNoZ</literal></entry>
+<entry><xref linkend="cvar.g_shoveNoZ"/></entry>
+</row>
+<row>
+<entry><literal>g_slashKill</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_slashKill</literal></entry>
+<entry><xref linkend="cvar.g_slashKill"/></entry>
+</row>
+<row>
+<entry><literal>g_smoothClients</literal></entry>
+<entry><literal>&quot;1&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;g_smoothClients</literal></entry>
+<entry><xref linkend="cvar.g_smoothClients"/></entry>
+</row>
+<row>
+<entry><literal>g_soldierChargeTime</literal></entry>
+<entry><literal>&quot;20000&quot;</literal></entry>
+<entry><literal>CVAR_LATCH</literal></entry>
+<entry><literal>&amp;g_soldierChargeTime</literal></entry>
+<entry><xref linkend="cvar.g_soldierChargeTime"/></entry>
+</row>
+<row>
+<entry><literal>g_soldiers</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_soldiers</literal></entry>
+<entry><xref linkend="cvar.g_soldiers"/></entry>
+</row>
+<row>
+<entry><literal>g_spawnInvul</literal></entry>
+<entry><literal>&quot;3&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_spawnInvul</literal></entry>
+<entry><xref linkend="cvar.g_spawnInvul"/></entry>
+</row>
+<row>
+<entry><literal>g_spectator</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_spectator</literal></entry>
+<entry><xref linkend="cvar.g_spectator"/></entry>
+</row>
+<row>
+<entry><literal>g_spectatorInactivity</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;g_spectatorInactivity</literal></entry>
+<entry><xref linkend="cvar.g_spectatorInactivity"/></entry>
+</row>
+<row>
+<entry><literal>g_speed</literal></entry>
+<entry><literal>&quot;320&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;g_speed</literal></entry>
+<entry><xref linkend="cvar.g_speed"/></entry>
+</row>
+<row>
+<entry><literal>g_swapteams</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_ROM</literal></entry>
+<entry><literal>&amp;g_swapteams</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>g_teamDamageMinHits</literal></entry>
+<entry><literal>&quot;6&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;g_teamDamageMinHits</literal></entry>
+<entry><xref linkend="cvar.g_teamDamageMinHits"/></entry>
+</row>
+<row>
+<entry><literal>g_teamDamageRestriction</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;g_teamDamageRestriction</literal></entry>
+<entry><xref linkend="cvar.g_teamDamageRestriction"/></entry>
+</row>
+<row>
+<entry><literal>g_teamForceBalance</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_teamForceBalance</literal></entry>
+<entry><xref linkend="cvar.g_teamForceBalance"/></entry>
+</row>
+<row>
+<entry><literal>g_truePing</literal></entry>
+<entry><literal>&quot;1&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;g_truePing</literal></entry>
+<entry><xref linkend="cvar.g_truePing"/></entry>
+</row>
+<row>
+<entry><literal>g_userAlliedRespawnTime</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;g_userAlliedRespawnTime</literal></entry>
+<entry><xref linkend="cvar.g_userAlliedRespawnTime"/></entry>
+</row>
+<row>
+<entry><literal>g_userAxisRespawnTime</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;g_userAxisRespawnTime</literal></entry>
+<entry><xref linkend="cvar.g_userAxisRespawnTime"/></entry>
+</row>
+<row>
+<entry><literal>g_userTimeLimit</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;g_userTimeLimit</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>g_voiceChatsAllowed</literal></entry>
+<entry><literal>&quot;4&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_voiceChatsAllowed</literal></entry>
+<entry><xref linkend="cvar.g_voiceChatsAllowed"/></entry>
+</row>
+<row>
+<entry><literal>g_vulnerableWeapons</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;g_vulnerableWeapons</literal></entry>
+<entry><xref linkend="cvar.g_vulnerableWeapons"/></entry>
+</row>
+<row>
+<entry><literal>g_warnBanLevel</literal></entry>
+<entry><literal>&quot;100&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;g_warnBanLevel</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>g_warnDecay</literal></entry>
+<entry><literal>&quot;1&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;g_warnDecay</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>g_warnMuteLevel</literal></entry>
+<entry><literal>&quot;50&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;g_warnMuteLevel</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>g_watermark</literal></entry>
+<entry><literal>&quot;ozbuild220&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_watermark</literal></entry>
+<entry><xref linkend="cvar.g_watermark"/></entry>
+</row>
+<row>
+<entry><literal>g_watermarkFadeAfter</literal></entry>
+<entry><literal>&quot;60&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_watermarkFadeAfter</literal></entry>
+<entry><xref linkend="cvar.g_watermarkFadeAfter"/></entry>
+</row>
+<row>
+<entry><literal>g_watermarkFadeTime</literal></entry>
+<entry><literal>&quot;60&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_watermarkFadeTime</literal></entry>
+<entry><xref linkend="cvar.g_watermarkFadeTime"/></entry>
+</row>
+<row>
+<entry><literal>g_xpCap</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_xpCap</literal></entry>
+<entry><xref linkend="cvar.g_xpCap"/></entry>
+</row>
+<row>
+<entry><literal>g_xpMax</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_xpMax</literal></entry>
+<entry><xref linkend="cvar.g_xpMax"/></entry>
+</row>
+<row>
+<entry><literal>g_xpSave</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE | CVAR_LATCH</literal></entry>
+<entry><literal>&amp;g_xpSave</literal></entry>
+<entry><xref linkend="cvar.g_xpSave"/></entry>
+</row>
+<row>
+<entry><literal>g_xpSaveTimeout</literal></entry>
+<entry><literal>&quot;1h&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_xpSaveTimeout</literal></entry>
+<entry><xref linkend="cvar.g_xpSaveTimeout"/></entry>
+</row>
+<row>
+<entry><literal>gamedate</literal></entry>
+<entry><literal>__DATE__</literal></entry>
+<entry><literal>CVAR_ROM</literal></entry>
+<entry><literal>NULL</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>gamename</literal></entry>
+<entry><literal>GAMEVERSION</literal></entry>
+<entry><literal>CVAR_SERVERINFO | CVAR_ROM</literal></entry>
+<entry><literal>NULL</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>match_latejoin</literal></entry>
+<entry><literal>&quot;1&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;match_latejoin</literal></entry>
+<entry><xref linkend="cvar.match_latejoin"/></entry>
+</row>
+<row>
+<entry><literal>match_minplayers</literal></entry>
+<entry><literal>MATCH_MINPLAYERS</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;match_minplayers</literal></entry>
+<entry><xref linkend="cvar.match_minplayers"/></entry>
+</row>
+<row>
+<entry><literal>match_mutespecs</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;match_mutespecs</literal></entry>
+<entry><xref linkend="cvar.match_mutespecs"/></entry>
+</row>
+<row>
+<entry><literal>match_readypercent</literal></entry>
+<entry><literal>&quot;100&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;match_readypercent</literal></entry>
+<entry><xref linkend="cvar.match_readypercent"/></entry>
+</row>
+<row>
+<entry><literal>match_timeoutcount</literal></entry>
+<entry><literal>&quot;3&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;match_timeoutcount</literal></entry>
+<entry><xref linkend="cvar.match_timeoutcount"/></entry>
+</row>
+<row>
+<entry><literal>match_timeoutlength</literal></entry>
+<entry><literal>&quot;180&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;match_timeoutlength</literal></entry>
+<entry><xref linkend="cvar.match_timeoutlength"/></entry>
+</row>
+<row>
+<entry><literal>match_warmupDamage</literal></entry>
+<entry><literal>&quot;1&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;match_warmupDamage</literal></entry>
+<entry><xref linkend="cvar.match_warmupDamage"/></entry>
+</row>
+<row>
+<entry><literal>mod_binary</literal></entry>
+<entry><literal>OZBUILD220_buildTarget</literal></entry>
+<entry><literal>CVAR_SERVERINFO | CVAR_ROM</literal></entry>
+<entry><literal>NULL</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>mod_url</literal></entry>
+<entry><literal>OZBUILD220_website</literal></entry>
+<entry><literal>CVAR_SERVERINFO | CVAR_ROM</literal></entry>
+<entry><literal>NULL</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>mod_version</literal></entry>
+<entry><literal>OZBUILD220_version</literal></entry>
+<entry><literal>CVAR_SERVERINFO | CVAR_ROM</literal></entry>
+<entry><literal>NULL</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>nextcampaign</literal></entry>
+<entry><literal>&quot;&quot;</literal></entry>
+<entry><literal>CVAR_TEMP</literal></entry>
+<entry><literal>&amp;g_nextcampaign</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>nextmap</literal></entry>
+<entry><literal>&quot;&quot;</literal></entry>
+<entry><literal>CVAR_TEMP</literal></entry>
+<entry><literal>&amp;g_nextmap</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>omnibot_enable</literal></entry>
+<entry><literal>&quot;1&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE | CVAR_SERVERINFO_NOUPDATE | CVAR_NORESTART</literal></entry>
+<entry><literal>&amp;g_OmniBotEnable</literal></entry>
+<entry><xref linkend="cvar.omnibot_enable"/></entry>
+</row>
+<row>
+<entry><literal>omnibot_flags</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE | CVAR_NORESTART</literal></entry>
+<entry><literal>&amp;g_OmniBotFlags</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>omnibot_path</literal></entry>
+<entry><literal>&quot;&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE | CVAR_NORESTART</literal></entry>
+<entry><literal>&amp;g_OmniBotPath</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>omnibot_playing</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_SERVERINFO_NOUPDATE | CVAR_ROM</literal></entry>
+<entry><literal>&amp;g_OmniBotPlaying</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>P</literal></entry>
+<entry><literal>&quot;&quot;</literal></entry>
+<entry><literal>CVAR_SERVERINFO_NOUPDATE</literal></entry>
+<entry><literal>NULL</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>pmove_fixed</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_SYSTEMINFO</literal></entry>
+<entry><literal>&amp;pmove_fixed</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>pmove_msec</literal></entry>
+<entry><literal>&quot;8&quot;</literal></entry>
+<entry><literal>CVAR_SYSTEMINFO</literal></entry>
+<entry><literal>&amp;pmove_msec</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>refereePassword</literal></entry>
+<entry><literal>&quot;none&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;refereePassword</literal></entry>
+<entry><xref linkend="cvar.refereePassword"/></entry>
+</row>
+<row>
+<entry><literal>server_autoconfig</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;server_autoconfig</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>server_motd0</literal></entry>
+<entry><literal>&quot; ^NEnemy Territory ^7MOTD &quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;server_motd0</literal></entry>
+<entry><xref linkend="cvar.server_motd0"/></entry>
+</row>
+<row>
+<entry><literal>server_motd1</literal></entry>
+<entry><literal>&quot;&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;server_motd1</literal></entry>
+<entry><xref linkend="cvar.server_motd1"/></entry>
+</row>
+<row>
+<entry><literal>server_motd2</literal></entry>
+<entry><literal>&quot;&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;server_motd2</literal></entry>
+<entry><xref linkend="cvar.server_motd2"/></entry>
+</row>
+<row>
+<entry><literal>server_motd3</literal></entry>
+<entry><literal>&quot;&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;server_motd3</literal></entry>
+<entry><xref linkend="cvar.server_motd3"/></entry>
+</row>
+<row>
+<entry><literal>server_motd4</literal></entry>
+<entry><literal>&quot;&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;server_motd4</literal></entry>
+<entry><xref linkend="cvar.server_motd4"/></entry>
+</row>
+<row>
+<entry><literal>server_motd5</literal></entry>
+<entry><literal>&quot;&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;server_motd5</literal></entry>
+<entry><xref linkend="cvar.server_motd5"/></entry>
+</row>
+<row>
+<entry><literal>sv_cheats</literal></entry>
+<entry><literal>&quot;&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;g_cheats</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>sv_fps</literal></entry>
+<entry><literal>&quot;20&quot;</literal></entry>
+<entry><literal>CVAR_SYSTEMINFO | CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;sv_fps</literal></entry>
+<entry><xref linkend="cvar.sv_fps"/></entry>
+</row>
+<row>
+<entry><literal>sv_mapname</literal></entry>
+<entry><literal>&quot;&quot;</literal></entry>
+<entry><literal>CVAR_SERVERINFO | CVAR_ROM</literal></entry>
+<entry><literal>NULL</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>sv_maxclients</literal></entry>
+<entry><literal>&quot;20&quot;</literal></entry>
+<entry><literal>CVAR_SERVERINFO | CVAR_LATCH | CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;g_maxclients</literal></entry>
+<entry><xref linkend="cvar.sv_maxclients"/></entry>
+</row>
+<row>
+<entry><literal>sv_maxRate</literal></entry>
+<entry><literal>&quot;25000&quot;</literal></entry>
+<entry><literal>CVAR_SYSTEMINFO | CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;sv_maxRate</literal></entry>
+<entry><xref linkend="cvar.sv_maxRate"/></entry>
+</row>
+<row>
+<entry><literal>sv_privatepassword</literal></entry>
+<entry><literal>&quot;&quot;</literal></entry>
+<entry><literal>CVAR_TEMP</literal></entry>
+<entry><literal>&amp;sv_privatepassword</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>sv_uptime</literal></entry>
+<entry><literal>&quot;&quot;</literal></entry>
+<entry><literal>CVAR_ROM | CVAR_SERVERINFO_NOUPDATE</literal></entry>
+<entry><literal>&amp;sv_uptime</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>sv_uptimeStamp</literal></entry>
+<entry><literal>&quot;-1&quot;</literal></entry>
+<entry><literal>CVAR_ROM</literal></entry>
+<entry><literal>&amp;sv_uptimeStamp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>team_maxArtillery</literal></entry>
+<entry><literal>&quot;6&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE | CVAR_OZBUILD220INFO</literal></entry>
+<entry><literal>&amp;team_maxArtillery</literal></entry>
+<entry><xref linkend="cvar.team_maxArtillery"/></entry>
+</row>
+<row>
+<entry><literal>team_maxplayers</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;team_maxplayers</literal></entry>
+<entry><xref linkend="cvar.team_maxplayers"/></entry>
+</row>
+<row>
+<entry><literal>team_nocontrols</literal></entry>
+<entry><literal>&quot;1&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;team_nocontrols</literal></entry>
+<entry><xref linkend="cvar.team_nocontrols"/></entry>
+</row>
+<row>
+<entry><literal>timelimit</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_SERVERINFO | CVAR_ARCHIVE | CVAR_NORESTART</literal></entry>
+<entry><literal>&amp;g_timelimit</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>URL</literal></entry>
+<entry><literal>&quot;&quot;</literal></entry>
+<entry><literal>CVAR_ARCHIVE</literal></entry>
+<entry><literal>&amp;url</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>vote_allow_balancedteams</literal></entry>
+<entry><literal>&quot;1&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;vote_allow_balancedteams</literal></entry>
+<entry><xref linkend="cvar.vote_allow_balancedteams"/></entry>
+</row>
+<row>
+<entry><literal>vote_allow_comp</literal></entry>
+<entry><literal>&quot;1&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;vote_allow_comp</literal></entry>
+<entry><xref linkend="cvar.vote_allow_comp"/></entry>
+</row>
+<row>
+<entry><literal>vote_allow_friendlyfire</literal></entry>
+<entry><literal>&quot;1&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;vote_allow_friendlyfire</literal></entry>
+<entry><xref linkend="cvar.vote_allow_friendlyfire"/></entry>
+</row>
+<row>
+<entry><literal>vote_allow_gametype</literal></entry>
+<entry><literal>&quot;1&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;vote_allow_gametype</literal></entry>
+<entry><xref linkend="cvar.vote_allow_gametype"/></entry>
+</row>
+<row>
+<entry><literal>vote_allow_generic</literal></entry>
+<entry><literal>&quot;1&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;vote_allow_generic</literal></entry>
+<entry><xref linkend="cvar.vote_allow_generic"/></entry>
+</row>
+<row>
+<entry><literal>vote_allow_kick</literal></entry>
+<entry><literal>&quot;1&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;vote_allow_kick</literal></entry>
+<entry><xref linkend="cvar.vote_allow_kick"/></entry>
+</row>
+<row>
+<entry><literal>vote_allow_map</literal></entry>
+<entry><literal>&quot;1&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;vote_allow_map</literal></entry>
+<entry><xref linkend="cvar.vote_allow_map"/></entry>
+</row>
+<row>
+<entry><literal>vote_allow_matchreset</literal></entry>
+<entry><literal>&quot;1&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;vote_allow_matchreset</literal></entry>
+<entry><xref linkend="cvar.vote_allow_matchreset"/></entry>
+</row>
+<row>
+<entry><literal>vote_allow_matchrestart</literal></entry>
+<entry><literal>&quot;1&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;vote_allow_matchrestart</literal></entry>
+<entry><xref linkend="cvar.vote_allow_matchrestart"/></entry>
+</row>
+<row>
+<entry><literal>vote_allow_mutespecs</literal></entry>
+<entry><literal>&quot;1&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;vote_allow_mutespecs</literal></entry>
+<entry><xref linkend="cvar.vote_allow_mutespecs"/></entry>
+</row>
+<row>
+<entry><literal>vote_allow_muting</literal></entry>
+<entry><literal>&quot;1&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;vote_allow_muting</literal></entry>
+<entry><xref linkend="cvar.vote_allow_muting"/></entry>
+</row>
+<row>
+<entry><literal>vote_allow_nextmap</literal></entry>
+<entry><literal>&quot;1&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;vote_allow_nextmap</literal></entry>
+<entry><xref linkend="cvar.vote_allow_nextmap"/></entry>
+</row>
+<row>
+<entry><literal>vote_allow_pub</literal></entry>
+<entry><literal>&quot;1&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;vote_allow_pub</literal></entry>
+<entry><xref linkend="cvar.vote_allow_pub"/></entry>
+</row>
+<row>
+<entry><literal>vote_allow_referee</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;vote_allow_referee</literal></entry>
+<entry><xref linkend="cvar.vote_allow_referee"/></entry>
+</row>
+<row>
+<entry><literal>vote_allow_shuffleteamsxp</literal></entry>
+<entry><literal>&quot;1&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;vote_allow_shuffleteamsxp</literal></entry>
+<entry><xref linkend="cvar.vote_allow_shuffleteamsxp"/></entry>
+</row>
+<row>
+<entry><literal>vote_allow_startmatch</literal></entry>
+<entry><literal>&quot;1&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;vote_allow_startmatch</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>vote_allow_swapteams</literal></entry>
+<entry><literal>&quot;1&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;vote_allow_swapteams</literal></entry>
+<entry><xref linkend="cvar.vote_allow_swapteams"/></entry>
+</row>
+<row>
+<entry><literal>vote_allow_timelimit</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;vote_allow_timelimit</literal></entry>
+<entry><xref linkend="cvar.vote_allow_timelimit"/></entry>
+</row>
+<row>
+<entry><literal>vote_allow_warmupdamage</literal></entry>
+<entry><literal>&quot;1&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;vote_allow_warmupdamage</literal></entry>
+<entry><xref linkend="cvar.vote_allow_warmupdamage"/></entry>
+</row>
+<row>
+<entry><literal>vote_limit</literal></entry>
+<entry><literal>&quot;5&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;vote_limit</literal></entry>
+<entry><xref linkend="cvar.vote_limit"/></entry>
+</row>
+<row>
+<entry><literal>vote_minPercent</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;vote_minPercent</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>vote_percent</literal></entry>
+<entry><literal>&quot;50&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;vote_percent</literal></entry>
+<entry><xref linkend="cvar.vote_percent"/></entry>
+</row>
+<row>
+<entry><literal>vote_voteBased</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;vote_voteBased</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>voteFlags</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>CVAR_TEMP|CVAR_ROM|CVAR_SERVERINFO</literal></entry>
+<entry><literal>&amp;voteFlags</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>z_serverflags</literal></entry>
+<entry><literal>&quot;0&quot;</literal></entry>
+<entry><literal>0</literal></entry>
+<entry><literal>&amp;z_serverflags</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+</tbody></tgroup></table>
+</section>
+<section id="ref.complete.commands">
+<title>All Commands</title>
+<para>Scope legend: admin-chat commands are entered as <literal>!command</literal>, server-console commands are run in dedicated server console, client-console commands are available from the in-game client console/binds.</para>
+<table frame="all">
+<?dbfo table-width="100%"?>
+<title>Command list from command handlers and registrations</title>
+<tgroup cols="5" align="left" colsep="1" rowsep="1">
+<colspec colnum="1" colwidth="20*"/>
+<colspec colnum="2" colwidth="18*"/>
+<colspec colnum="3" colwidth="34*"/>
+<colspec colnum="4" colwidth="18*"/>
+<colspec colnum="5" colwidth="10*"/>
+<thead><row><entry>Command</entry><entry>Scope</entry><entry>Usage</entry><entry>Source</entry><entry>Detailed Doc</entry></row></thead>
+<tbody>
+<row>
+<entry><literal>!about</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!about;</literal></entry>
+<entry><literal>src/game/cmd/About.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!admintest</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!admintest [-all];</literal></entry>
+<entry><literal>src/game/cmd/AdminTest.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!ban</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!ban</literal></entry>
+<entry><literal>src/game/cmd/Ban.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!baninfo</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!baninfo USERID;</literal></entry>
+<entry><literal>src/game/cmd/BanInfo.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!banlist</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!banlist</literal></entry>
+<entry><literal>src/game/cmd/BanList.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!banuser</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!banuser USER</literal></entry>
+<entry><literal>src/game/cmd/BanUser.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!cancelvote</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!cancelvote;</literal></entry>
+<entry><literal>src/game/cmd/CancelVote.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!chicken</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!chicken PLAYER;</literal></entry>
+<entry><literal>src/game/cmd/Chicken.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!crazygravity</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!crazygravity [ on | off ];</literal></entry>
+<entry><literal>src/game/cmd/CrazyGravity.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!crybaby</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!crybaby PLAYER;</literal></entry>
+<entry><literal>src/game/cmd/CryBaby.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!cvarget</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!cvarget PLAYER CVAR;</literal></entry>
+<entry><literal>src/game/cmd/Cvarget.cpp</literal></entry>
+<entry><xref linkend="cmd.cvarget"/></entry>
+</row>
+<row>
+<entry><literal>!cvarset</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!cvarset PLAYER CVAR VALUE;</literal></entry>
+<entry><literal>src/game/cmd/Cvarset.cpp</literal></entry>
+<entry><xref linkend="cmd.cvarset"/></entry>
+</row>
+<row>
+<entry><literal>!dbload</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!dbload;</literal></entry>
+<entry><literal>src/game/cmd/DbLoad.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!dbsave</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!dbsave;</literal></entry>
+<entry><literal>src/game/cmd/DbSave.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!disorient</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!disorient PLAYER;</literal></entry>
+<entry><literal>src/game/cmd/Disorient.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!finger</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!finger PLAYER;</literal></entry>
+<entry><literal>src/game/cmd/Finger.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!firegod</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!firegod PLAYER [on|off];</literal></entry>
+<entry><literal>src/game/cmd/Firegod.cpp</literal></entry>
+<entry><xref linkend="cmd.firegod"/></entry>
+</row>
+<row>
+<entry><literal>!fling</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!fling PLAYER [DISTANCE];</literal></entry>
+<entry><literal>src/game/cmd/Fling.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!flinga</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!flinga [DISTANCE];</literal></entry>
+<entry><literal>src/game/cmd/Flinga.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!ftime</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!ftime;</literal></entry>
+<entry><literal>src/game/cmd/FTime.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!give</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!give PLAYER ITEM [ARG];</literal></entry>
+<entry><literal>src/game/cmd/Give.cpp</literal></entry>
+<entry><xref linkend="cmd.give"/></entry>
+</row>
+<row>
+<entry><literal>!glow</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!glow</literal></entry>
+<entry><literal>src/game/cmd/Glow.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!help</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!help [COMMAND];</literal></entry>
+<entry><literal>src/game/cmd/Help.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!kick</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!kick PLAYER [REASON];</literal></entry>
+<entry><literal>src/game/cmd/Kick.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!launch</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!launch PLAYER [DISTANCE];</literal></entry>
+<entry><literal>src/game/cmd/Launch.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!launcha</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!launcha [DISTANCE];</literal></entry>
+<entry><literal>src/game/cmd/Launcha.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!levadd</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!levadd NUM;</literal></entry>
+<entry><literal>src/game/cmd/LevAdd.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!levdelete</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!levdelete LEVEL [MIGRATE_LEVEL];</literal></entry>
+<entry><literal>src/game/cmd/LevDelete.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!levedit</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!levedit LEVEL -acl</literal></entry>
+<entry><literal>src/game/cmd/LevEdit.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!levinfo</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!levinfo LEVEL;</literal></entry>
+<entry><literal>src/game/cmd/LevInfo.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!levlist</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!levlist [-name NAME];</literal></entry>
+<entry><literal>src/game/cmd/LevList.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!listplayers</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!listplayers;</literal></entry>
+<entry><literal>src/game/cmd/ListPlayers.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!lock</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!lock</literal></entry>
+<entry><literal>src/game/cmd/Lock.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!lol</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!lol</literal></entry>
+<entry><literal>src/game/cmd/Lol.cpp</literal></entry>
+<entry><xref linkend="cmd.lol"/></entry>
+</row>
+<row>
+<entry><literal>!lsplayers</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!lsplayers;</literal></entry>
+<entry><literal>src/game/cmd/LsPlayers.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!mute</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!mute PLAYER [REASON];</literal></entry>
+<entry><literal>src/game/cmd/Mute.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!news</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!news [MAPNAME];</literal></entry>
+<entry><literal>src/game/cmd/News.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!nextmap</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!nextmap;</literal></entry>
+<entry><literal>src/game/cmd/NextMap.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!orient</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!orient PLAYER;</literal></entry>
+<entry><literal>src/game/cmd/Orient.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!page</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!page [NUM];</literal></entry>
+<entry><literal>src/game/cmd/Page.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!pants</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!pants PLAYER;</literal></entry>
+<entry><literal>src/game/cmd/Pants.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!panzerwar</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!panzerwar [ on | off ];</literal></entry>
+<entry><literal>src/game/cmd/PanzerWar.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!pause</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!pause;</literal></entry>
+<entry><literal>src/game/cmd/Pause.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!pconexec</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!pconexec PLAYER COMMAND [ARG];</literal></entry>
+<entry><literal>src/game/cmd/Pconexec.cpp</literal></entry>
+<entry><xref linkend="cmd.pconexec"/></entry>
+</row>
+<row>
+<entry><literal>!pip</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!pip [PLAYER_FILTER];</literal></entry>
+<entry><literal>src/game/cmd/Pip.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!pop</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!pop [PLAYER_FILTER];</literal></entry>
+<entry><literal>src/game/cmd/Pop.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!putteam</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!putteam PLAYER</literal></entry>
+<entry><literal>src/game/cmd/PutTeam.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!rename</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!rename PLAYER NEW_NAME;</literal></entry>
+<entry><literal>src/game/cmd/Rename.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!reset</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!reset;</literal></entry>
+<entry><literal>src/game/cmd/Reset.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!resetmyxp</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!resetmyxp;</literal></entry>
+<entry><literal>src/game/cmd/ResetmyXp.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!resetxp</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!resetxp PLAYER;</literal></entry>
+<entry><literal>src/game/cmd/ResetXp.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!restart</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!restart;</literal></entry>
+<entry><literal>src/game/cmd/Restart.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!revive</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!revive [PLAYER];</literal></entry>
+<entry><literal>src/game/cmd/Revive.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!seen</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!seen NAME;</literal></entry>
+<entry><literal>src/game/cmd/Seen.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!setlevel</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!setlevel PLAYER LEVEL;</literal></entry>
+<entry><literal>src/game/cmd/SetLevel.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!shake</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!shake</literal></entry>
+<entry><literal>src/game/cmd/Shake.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!shuffle</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!shuffle;</literal></entry>
+<entry><literal>src/game/cmd/Shuffle.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!slap</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!slap</literal></entry>
+<entry><literal>src/game/cmd/Slap.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!smite</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!smite [PLAYER_FILTER];</literal></entry>
+<entry><literal>src/game/cmd/Smite.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!sniperwar</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!sniperwar [ on | off ];</literal></entry>
+<entry><literal>src/game/cmd/SniperWar.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!spec</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!spec PLAYER;</literal></entry>
+<entry><literal>src/game/cmd/Spec.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!spec999</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!spec999;</literal></entry>
+<entry><literal>src/game/cmd/Spec999.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!splat</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!splat PLAYER;</literal></entry>
+<entry><literal>src/game/cmd/Splat.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!splata</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!splata;</literal></entry>
+<entry><literal>src/game/cmd/Splata.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!status</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!status [-all];</literal></entry>
+<entry><literal>src/game/cmd/Status.cpp</literal></entry>
+<entry><xref linkend="cmd.status"/></entry>
+</row>
+<row>
+<entry><literal>!swap</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!swap;</literal></entry>
+<entry><literal>src/game/cmd/Swap.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!throw</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!throw PLAYER [DISTANCE];</literal></entry>
+<entry><literal>src/game/cmd/Throw.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!throwa</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!throwa [DISTANCE];</literal></entry>
+<entry><literal>src/game/cmd/Throwa.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!time</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!time;</literal></entry>
+<entry><literal>src/game/cmd/Time.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!unban</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!unban USERID;</literal></entry>
+<entry><literal>src/game/cmd/Unban.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!unlock</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!unlock</literal></entry>
+<entry><literal>src/game/cmd/Unlock.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!unmute</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!unmute PLAYER;</literal></entry>
+<entry><literal>src/game/cmd/Unmute.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!unpause</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!unpause;</literal></entry>
+<entry><literal>src/game/cmd/Unpause.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!uptime</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!uptime;</literal></entry>
+<entry><literal>src/game/cmd/Uptime.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!userdelete</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!userdelete USERID;</literal></entry>
+<entry><literal>src/game/cmd/UserDelete.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!useredit</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!useredit USERID -acl</literal></entry>
+<entry><literal>src/game/cmd/UserEdit.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!userinfo</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!userinfo USERID;</literal></entry>
+<entry><literal>src/game/cmd/UserInfo.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>!userlist</literal></entry>
+<entry>admin-chat</entry>
+<entry><literal>!userlist</literal></entry>
+<entry><literal>src/game/cmd/UserList.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>ac_approve</literal></entry>
+<entry>server-console</entry>
+<entry><literal>ac_approve [args]</literal></entry>
+<entry><literal>src/game/g_anticheat_integration.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>ac_ban</literal></entry>
+<entry>server-console</entry>
+<entry><literal>ac_ban [args]</literal></entry>
+<entry><literal>src/game/g_anticheat_integration.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>ac_list</literal></entry>
+<entry>server-console</entry>
+<entry><literal>ac_list [args]</literal></entry>
+<entry><literal>src/game/g_anticheat_integration.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>ac_report</literal></entry>
+<entry>server-console</entry>
+<entry><literal>ac_report [args]</literal></entry>
+<entry><literal>src/game/g_anticheat_integration.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>ac_reset</literal></entry>
+<entry>server-console</entry>
+<entry><literal>ac_reset [args]</literal></entry>
+<entry><literal>src/game/g_anticheat_integration.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>ac_status</literal></entry>
+<entry>server-console</entry>
+<entry><literal>ac_status [args]</literal></entry>
+<entry><literal>src/game/g_anticheat_integration.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>addbot</literal></entry>
+<entry>server-console</entry>
+<entry><literal>addbot [args]</literal></entry>
+<entry><literal>src/game/g_svcmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>addip</literal></entry>
+<entry>server-console</entry>
+<entry><literal>addip [args]</literal></entry>
+<entry><literal>src/game/g_svcmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>ban</literal></entry>
+<entry>server-console</entry>
+<entry><literal>ban [args]</literal></entry>
+<entry><literal>src/game/g_svcmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>bot</literal></entry>
+<entry>server-console</entry>
+<entry><literal>bot [args]</literal></entry>
+<entry><literal>src/game/g_svcmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>bp</literal></entry>
+<entry>server-console</entry>
+<entry><literal>bp [args]</literal></entry>
+<entry><literal>src/game/g_svcmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>campaign</literal></entry>
+<entry>server-console</entry>
+<entry><literal>campaign [args]</literal></entry>
+<entry><literal>src/game/g_svcmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>chat</literal></entry>
+<entry>server-console</entry>
+<entry><literal>chat [args]</literal></entry>
+<entry><literal>src/game/g_svcmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>chatclient</literal></entry>
+<entry>server-console</entry>
+<entry><literal>chatclient [args]</literal></entry>
+<entry><literal>src/game/g_svcmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>clearxp</literal></entry>
+<entry>server-console</entry>
+<entry><literal>clearxp [args]</literal></entry>
+<entry><literal>src/game/g_svcmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>clientkick</literal></entry>
+<entry>server-console</entry>
+<entry><literal>clientkick [args]</literal></entry>
+<entry><literal>src/game/g_svcmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>cp</literal></entry>
+<entry>server-console</entry>
+<entry><literal>cp [args]</literal></entry>
+<entry><literal>src/game/g_svcmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>cpm</literal></entry>
+<entry>server-console</entry>
+<entry><literal>cpm [args]</literal></entry>
+<entry><literal>src/game/g_svcmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>entitylist</literal></entry>
+<entry>server-console</entry>
+<entry><literal>entitylist [args]</literal></entry>
+<entry><literal>src/game/g_svcmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>forceteam</literal></entry>
+<entry>server-console</entry>
+<entry><literal>forceteam [args]</literal></entry>
+<entry><literal>src/game/g_svcmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>game_memory</literal></entry>
+<entry>server-console</entry>
+<entry><literal>game_memory [args]</literal></entry>
+<entry><literal>src/game/g_svcmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>kick</literal></entry>
+<entry>server-console</entry>
+<entry><literal>kick [args]</literal></entry>
+<entry><literal>src/game/g_svcmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>ksmsg</literal></entry>
+<entry>server-console</entry>
+<entry><literal>ksmsg [args]</literal></entry>
+<entry><literal>src/game/g_svcmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>listcampaigns</literal></entry>
+<entry>server-console</entry>
+<entry><literal>listcampaigns [args]</literal></entry>
+<entry><literal>src/game/g_svcmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>listip</literal></entry>
+<entry>server-console</entry>
+<entry><literal>listip [args]</literal></entry>
+<entry><literal>src/game/g_svcmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>listmaxlivesip</literal></entry>
+<entry>server-console</entry>
+<entry><literal>listmaxlivesip [args]</literal></entry>
+<entry><literal>src/game/g_svcmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>makeReferee</literal></entry>
+<entry>server-console</entry>
+<entry><literal>makeReferee [args]</literal></entry>
+<entry><literal>src/game/g_svcmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>makesc</literal></entry>
+<entry>server-console</entry>
+<entry><literal>makesc [args]</literal></entry>
+<entry><literal>src/game/g_svcmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>makeshoutcast</literal></entry>
+<entry>server-console</entry>
+<entry><literal>makeshoutcast [args]</literal></entry>
+<entry><literal>src/game/g_svcmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>makeshoutcaster</literal></entry>
+<entry>server-console</entry>
+<entry><literal>makeshoutcaster [args]</literal></entry>
+<entry><literal>src/game/g_svcmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>mute</literal></entry>
+<entry>server-console</entry>
+<entry><literal>mute [args]</literal></entry>
+<entry><literal>src/game/g_svcmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>playsound</literal></entry>
+<entry>server-console</entry>
+<entry><literal>playsound [args]</literal></entry>
+<entry><literal>src/game/g_svcmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>playsound_env</literal></entry>
+<entry>server-console</entry>
+<entry><literal>playsound_env [args]</literal></entry>
+<entry><literal>src/game/g_svcmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>qsay</literal></entry>
+<entry>server-console</entry>
+<entry><literal>qsay [args]</literal></entry>
+<entry><literal>src/game/g_svcmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>ref</literal></entry>
+<entry>server-console</entry>
+<entry><literal>ref [args]</literal></entry>
+<entry><literal>src/game/g_svcmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>removebot</literal></entry>
+<entry>server-console</entry>
+<entry><literal>removebot [args]</literal></entry>
+<entry><literal>src/game/g_svcmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>removeip</literal></entry>
+<entry>server-console</entry>
+<entry><literal>removeip [args]</literal></entry>
+<entry><literal>src/game/g_svcmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>removeReferee</literal></entry>
+<entry>server-console</entry>
+<entry><literal>removeReferee [args]</literal></entry>
+<entry><literal>src/game/g_svcmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>removesc</literal></entry>
+<entry>server-console</entry>
+<entry><literal>removesc [args]</literal></entry>
+<entry><literal>src/game/g_svcmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>removeshoutcast</literal></entry>
+<entry>server-console</entry>
+<entry><literal>removeshoutcast [args]</literal></entry>
+<entry><literal>src/game/g_svcmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>removeshoutcaster</literal></entry>
+<entry>server-console</entry>
+<entry><literal>removeshoutcaster [args]</literal></entry>
+<entry><literal>src/game/g_svcmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>reset_match</literal></entry>
+<entry>server-console</entry>
+<entry><literal>reset_match [args]</literal></entry>
+<entry><literal>src/game/g_svcmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>revive</literal></entry>
+<entry>server-console</entry>
+<entry><literal>revive [args]</literal></entry>
+<entry><literal>src/game/g_svcmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>say</literal></entry>
+<entry>server-console</entry>
+<entry><literal>say [args]</literal></entry>
+<entry><literal>src/game/g_svcmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>shuffle_teams</literal></entry>
+<entry>server-console</entry>
+<entry><literal>shuffle_teams [args]</literal></entry>
+<entry><literal>src/game/g_svcmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>start_match</literal></entry>
+<entry>server-console</entry>
+<entry><literal>start_match [args]</literal></entry>
+<entry><literal>src/game/g_svcmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>swap_teams</literal></entry>
+<entry>server-console</entry>
+<entry><literal>swap_teams [args]</literal></entry>
+<entry><literal>src/game/g_svcmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>unmute</literal></entry>
+<entry>server-console</entry>
+<entry><literal>unmute [args]</literal></entry>
+<entry><literal>src/game/g_svcmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>+mapexpand</literal></entry>
+<entry>client-console</entry>
+<entry><literal>+mapexpand [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>+scores</literal></entry>
+<entry>client-console</entry>
+<entry><literal>+scores [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>+stats</literal></entry>
+<entry>client-console</entry>
+<entry><literal>+stats [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>+topshots</literal></entry>
+<entry>client-console</entry>
+<entry><literal>+topshots [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>+vstr</literal></entry>
+<entry>client-console</entry>
+<entry><literal>+vstr [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>-mapexpand</literal></entry>
+<entry>client-console</entry>
+<entry><literal>-mapexpand [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>-scores</literal></entry>
+<entry>client-console</entry>
+<entry><literal>-scores [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>-stats</literal></entry>
+<entry>client-console</entry>
+<entry><literal>-stats [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>-topshots</literal></entry>
+<entry>client-console</entry>
+<entry><literal>-topshots [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>-vstr</literal></entry>
+<entry>client-console</entry>
+<entry><literal>-vstr [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>?</literal></entry>
+<entry>client-console</entry>
+<entry><literal>? [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>addbot</literal></entry>
+<entry>client-console</entry>
+<entry><literal>addbot [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>autoRecord</literal></entry>
+<entry>client-console</entry>
+<entry><literal>autoRecord [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>autoScreenshot</literal></entry>
+<entry>client-console</entry>
+<entry><literal>autoScreenshot [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>bottomshots</literal></entry>
+<entry>client-console</entry>
+<entry><literal>bottomshots [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>callvote</literal></entry>
+<entry>client-console</entry>
+<entry><literal>callvote [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>campaign</literal></entry>
+<entry>client-console</entry>
+<entry><literal>campaign [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>campaigninfo</literal></entry>
+<entry>client-console</entry>
+<entry><literal>campaigninfo [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>commands</literal></entry>
+<entry>client-console</entry>
+<entry><literal>commands [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>cpm</literal></entry>
+<entry>client-console</entry>
+<entry><literal>cpm [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>currentTime</literal></entry>
+<entry>client-console</entry>
+<entry><literal>currentTime [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>dumpSpeaker</literal></entry>
+<entry>client-console</entry>
+<entry><literal>dumpSpeaker [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>editSpeakers</literal></entry>
+<entry>client-console</entry>
+<entry><literal>editSpeakers [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>fade</literal></entry>
+<entry>client-console</entry>
+<entry><literal>fade [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>fireteam</literal></entry>
+<entry>client-console</entry>
+<entry><literal>fireteam [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>follow</literal></entry>
+<entry>client-console</entry>
+<entry><literal>follow [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>follownext</literal></entry>
+<entry>client-console</entry>
+<entry><literal>follownext [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>followprev</literal></entry>
+<entry>client-console</entry>
+<entry><literal>followprev [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>forcetapout</literal></entry>
+<entry>client-console</entry>
+<entry><literal>forcetapout [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>generateTracemap</literal></entry>
+<entry>client-console</entry>
+<entry><literal>generateTracemap [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>give</literal></entry>
+<entry>client-console</entry>
+<entry><literal>give [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>god</literal></entry>
+<entry>client-console</entry>
+<entry><literal>god [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>ignore</literal></entry>
+<entry>client-console</entry>
+<entry><literal>ignore [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>imready</literal></entry>
+<entry>client-console</entry>
+<entry><literal>imready [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>keyoff</literal></entry>
+<entry>client-console</entry>
+<entry><literal>keyoff [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>keyon</literal></entry>
+<entry>client-console</entry>
+<entry><literal>keyon [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>kill</literal></entry>
+<entry>client-console</entry>
+<entry><literal>kill [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>listbotgoals</literal></entry>
+<entry>client-console</entry>
+<entry><literal>listbotgoals [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>listcampaigns</literal></entry>
+<entry>client-console</entry>
+<entry><literal>listcampaigns [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>loadgame</literal></entry>
+<entry>client-console</entry>
+<entry><literal>loadgame [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>loadhud</literal></entry>
+<entry>client-console</entry>
+<entry><literal>loadhud [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>loadweapons</literal></entry>
+<entry>client-console</entry>
+<entry><literal>loadweapons [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>lock</literal></entry>
+<entry>client-console</entry>
+<entry><literal>lock [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>m</literal></entry>
+<entry>client-console</entry>
+<entry><literal>m [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>macinfo</literal></entry>
+<entry>client-console</entry>
+<entry><literal>macinfo [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>MapZoomIn</literal></entry>
+<entry>client-console</entry>
+<entry><literal>MapZoomIn [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>MapZoomOut</literal></entry>
+<entry>client-console</entry>
+<entry><literal>MapZoomOut [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>messageMode</literal></entry>
+<entry>client-console</entry>
+<entry><literal>messageMode [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>messageMode2</literal></entry>
+<entry>client-console</entry>
+<entry><literal>messageMode2 [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>messageMode3</literal></entry>
+<entry>client-console</entry>
+<entry><literal>messageMode3 [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>messageMode4</literal></entry>
+<entry>client-console</entry>
+<entry><literal>messageMode4 [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>messagemode4</literal></entry>
+<entry>client-console</entry>
+<entry><literal>messagemode4 [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>messageSend</literal></entry>
+<entry>client-console</entry>
+<entry><literal>messageSend [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>modifySpeaker</literal></entry>
+<entry>client-console</entry>
+<entry><literal>modifySpeaker [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>mp_fireteamadmin</literal></entry>
+<entry>client-console</entry>
+<entry><literal>mp_fireteamadmin [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>mp_fireteammsg</literal></entry>
+<entry>client-console</entry>
+<entry><literal>mp_fireteammsg [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>mp_QuickMessage</literal></entry>
+<entry>client-console</entry>
+<entry><literal>mp_QuickMessage [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>mvactivate</literal></entry>
+<entry>client-console</entry>
+<entry><literal>mvactivate [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>mvadd</literal></entry>
+<entry>client-console</entry>
+<entry><literal>mvadd [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>mvall</literal></entry>
+<entry>client-console</entry>
+<entry><literal>mvall [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>mvallies</literal></entry>
+<entry>client-console</entry>
+<entry><literal>mvallies [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>mvaxis</literal></entry>
+<entry>client-console</entry>
+<entry><literal>mvaxis [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>mvdel</literal></entry>
+<entry>client-console</entry>
+<entry><literal>mvdel [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>mvhide</literal></entry>
+<entry>client-console</entry>
+<entry><literal>mvhide [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>mvnew</literal></entry>
+<entry>client-console</entry>
+<entry><literal>mvnew [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>mvnone</literal></entry>
+<entry>client-console</entry>
+<entry><literal>mvnone [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>mvshow</literal></entry>
+<entry>client-console</entry>
+<entry><literal>mvshow [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>mvswap</literal></entry>
+<entry>client-console</entry>
+<entry><literal>mvswap [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>mvtoggle</literal></entry>
+<entry>client-console</entry>
+<entry><literal>mvtoggle [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>nextframe</literal></entry>
+<entry>client-console</entry>
+<entry><literal>nextframe [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>nextskin</literal></entry>
+<entry>client-console</entry>
+<entry><literal>nextskin [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>noclip</literal></entry>
+<entry>client-console</entry>
+<entry><literal>noclip [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>nofatigue</literal></entry>
+<entry>client-console</entry>
+<entry><literal>nofatigue [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>notarget</literal></entry>
+<entry>client-console</entry>
+<entry><literal>notarget [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>notready</literal></entry>
+<entry>client-console</entry>
+<entry><literal>notready [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>obj</literal></entry>
+<entry>client-console</entry>
+<entry><literal>obj [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>openlimbomenu</literal></entry>
+<entry>client-console</entry>
+<entry><literal>openlimbomenu [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>ozbuild220info</literal></entry>
+<entry>client-console</entry>
+<entry><literal>ozbuild220info [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>pause</literal></entry>
+<entry>client-console</entry>
+<entry><literal>pause [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>players</literal></entry>
+<entry>client-console</entry>
+<entry><literal>players [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>prevframe</literal></entry>
+<entry>client-console</entry>
+<entry><literal>prevframe [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>prevskin</literal></entry>
+<entry>client-console</entry>
+<entry><literal>prevskin [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>privateSend</literal></entry>
+<entry>client-console</entry>
+<entry><literal>privateSend [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>ready</literal></entry>
+<entry>client-console</entry>
+<entry><literal>ready [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>readyteam</literal></entry>
+<entry>client-console</entry>
+<entry><literal>readyteam [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>ref</literal></entry>
+<entry>client-console</entry>
+<entry><literal>ref [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>reset_match</literal></entry>
+<entry>client-console</entry>
+<entry><literal>reset_match [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>savegame</literal></entry>
+<entry>client-console</entry>
+<entry><literal>savegame [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>say</literal></entry>
+<entry>client-console</entry>
+<entry><literal>say [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>say_buddy</literal></entry>
+<entry>client-console</entry>
+<entry><literal>say_buddy [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>say_team</literal></entry>
+<entry>client-console</entry>
+<entry><literal>say_team [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>say_teamnl</literal></entry>
+<entry>client-console</entry>
+<entry><literal>say_teamnl [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>sclogin</literal></entry>
+<entry>client-console</entry>
+<entry><literal>sclogin [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>sclogout</literal></entry>
+<entry>client-console</entry>
+<entry><literal>sclogout [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>scores</literal></entry>
+<entry>client-console</entry>
+<entry><literal>scores [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>selectbuddy</literal></entry>
+<entry>client-console</entry>
+<entry><literal>selectbuddy [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>setspawnpt</literal></entry>
+<entry>client-console</entry>
+<entry><literal>setspawnpt [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>setviewpos</literal></entry>
+<entry>client-console</entry>
+<entry><literal>setviewpos [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>SetWeaponCrosshair</literal></entry>
+<entry>client-console</entry>
+<entry><literal>SetWeaponCrosshair [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>shoutcastlogin</literal></entry>
+<entry>client-console</entry>
+<entry><literal>shoutcastlogin [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>shoutcastlogout</literal></entry>
+<entry>client-console</entry>
+<entry><literal>shoutcastlogout [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>showstats</literal></entry>
+<entry>client-console</entry>
+<entry><literal>showstats [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>spechelp</literal></entry>
+<entry>client-console</entry>
+<entry><literal>spechelp [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>specinvite</literal></entry>
+<entry>client-console</entry>
+<entry><literal>specinvite [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>speclock</literal></entry>
+<entry>client-console</entry>
+<entry><literal>speclock [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>specunlock</literal></entry>
+<entry>client-console</entry>
+<entry><literal>specunlock [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>start_match</literal></entry>
+<entry>client-console</entry>
+<entry><literal>start_match [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>statsall</literal></entry>
+<entry>client-console</entry>
+<entry><literal>statsall [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>statsdump</literal></entry>
+<entry>client-console</entry>
+<entry><literal>statsdump [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>swap_teams</literal></entry>
+<entry>client-console</entry>
+<entry><literal>swap_teams [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>tcmd</literal></entry>
+<entry>client-console</entry>
+<entry><literal>tcmd [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>team</literal></entry>
+<entry>client-console</entry>
+<entry><literal>team [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>tell_attacker</literal></entry>
+<entry>client-console</entry>
+<entry><literal>tell_attacker [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>tell_target</literal></entry>
+<entry>client-console</entry>
+<entry><literal>tell_target [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>testgun</literal></entry>
+<entry>client-console</entry>
+<entry><literal>testgun [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>testmodel</literal></entry>
+<entry>client-console</entry>
+<entry><literal>testmodel [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>textshortcuts</literal></entry>
+<entry>client-console</entry>
+<entry><literal>textshortcuts [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>timein</literal></entry>
+<entry>client-console</entry>
+<entry><literal>timein [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>timeout</literal></entry>
+<entry>client-console</entry>
+<entry><literal>timeout [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>ToggleAutoMap</literal></entry>
+<entry>client-console</entry>
+<entry><literal>ToggleAutoMap [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>topshots</literal></entry>
+<entry>client-console</entry>
+<entry><literal>topshots [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>undoSpeaker</literal></entry>
+<entry>client-console</entry>
+<entry><literal>undoSpeaker [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>unignore</literal></entry>
+<entry>client-console</entry>
+<entry><literal>unignore [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>unlock</literal></entry>
+<entry>client-console</entry>
+<entry><literal>unlock [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>unpause</literal></entry>
+<entry>client-console</entry>
+<entry><literal>unpause [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>unready</literal></entry>
+<entry>client-console</entry>
+<entry><literal>unready [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>viewpos</literal></entry>
+<entry>client-console</entry>
+<entry><literal>viewpos [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>VoiceChat</literal></entry>
+<entry>client-console</entry>
+<entry><literal>VoiceChat [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>VoiceFireTeamChat</literal></entry>
+<entry>client-console</entry>
+<entry><literal>VoiceFireTeamChat [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>VoiceTeamChat</literal></entry>
+<entry>client-console</entry>
+<entry><literal>VoiceTeamChat [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>vote</literal></entry>
+<entry>client-console</entry>
+<entry><literal>vote [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>vsay</literal></entry>
+<entry>client-console</entry>
+<entry><literal>vsay [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>vsay_buddy</literal></entry>
+<entry>client-console</entry>
+<entry><literal>vsay_buddy [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>vsay_team</literal></entry>
+<entry>client-console</entry>
+<entry><literal>vsay_team [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>weapalt</literal></entry>
+<entry>client-console</entry>
+<entry><literal>weapalt [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>weaplastused</literal></entry>
+<entry>client-console</entry>
+<entry><literal>weaplastused [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>weapnext</literal></entry>
+<entry>client-console</entry>
+<entry><literal>weapnext [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>weapnextinbank</literal></entry>
+<entry>client-console</entry>
+<entry><literal>weapnextinbank [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>weapon</literal></entry>
+<entry>client-console</entry>
+<entry><literal>weapon [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>weaponbank</literal></entry>
+<entry>client-console</entry>
+<entry><literal>weaponbank [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>weaponstats</literal></entry>
+<entry>client-console</entry>
+<entry><literal>weaponstats [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>weapprev</literal></entry>
+<entry>client-console</entry>
+<entry><literal>weapprev [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>weapprevinbank</literal></entry>
+<entry>client-console</entry>
+<entry><literal>weapprevinbank [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>where</literal></entry>
+<entry>client-console</entry>
+<entry><literal>where [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>wm_ftsayPlayerClass</literal></entry>
+<entry>client-console</entry>
+<entry><literal>wm_ftsayPlayerClass [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>wm_sayPlayerClass</literal></entry>
+<entry>client-console</entry>
+<entry><literal>wm_sayPlayerClass [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>zoomin</literal></entry>
+<entry>client-console</entry>
+<entry><literal>zoomin [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+<row>
+<entry><literal>zoomout</literal></entry>
+<entry>client-console</entry>
+<entry><literal>zoomout [args]</literal></entry>
+<entry><literal>src/cgame/cg_consolecmds.cpp</literal></entry>
+<entry><emphasis>Not yet</emphasis></entry>
+</row>
+</tbody></tgroup></table>
+</section>
+<para>Generated on 2026-04-09 from: <literal>src/game/g_main.cpp</literal>, <literal>src/game/g_svcmds.cpp</literal>, <literal>src/game/g_anticheat_integration.cpp</literal>, <literal>src/game/cmd/*.cpp</literal>, <literal>src/cgame/cg_consolecmds.cpp</literal>, <literal>src/ui/ui_main.cpp</literal>.</para>
+</chapter>

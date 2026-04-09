@@ -1,0 +1,15 @@
+<!ENTITY cmd.cvarget SYSTEM "cmd.cvarget.xml">
+<!ENTITY cmd.cvarset SYSTEM "cmd.cvarset.xml">
+<!ENTITY cmd.firegod SYSTEM "cmd.firegod.xml">
+<!ENTITY cmd.give SYSTEM "cmd.give.xml">
+<!ENTITY cmd.lol SYSTEM "cmd.lol.xml">
+<!ENTITY cmd.pconexec SYSTEM "cmd.pconexec.xml">
+<!ENTITY cmd.status SYSTEM "cmd.status.xml">
+
+<!ENTITY cmd:cvarget "<link linkend='cmd.cvarget'>!cvarget</link>">
+<!ENTITY cmd:cvarset "<link linkend='cmd.cvarset'>!cvarset</link>">
+<!ENTITY cmd:firegod "<link linkend='cmd.firegod'>!firegod</link>">
+<!ENTITY cmd:give "<link linkend='cmd.give'>!give</link>">
+<!ENTITY cmd:lol "<link linkend='cmd.lol'>!lol</link>">
+<!ENTITY cmd:pconexec "<link linkend='cmd.pconexec'>!pconexec</link>">
+<!ENTITY cmd:status "<link linkend='cmd.status'>!status</link>">

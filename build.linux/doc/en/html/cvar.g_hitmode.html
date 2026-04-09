@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>g_hitmode</title><link rel="stylesheet" type="text/css" href="../styles/main.css" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="home" href="index.html" title="ozbuild220 2.2.0" /><link rel="up" href="ref.cvar.html" title="Chapter 13. CVAR Reference" /><link rel="prev" href="cvar.g_heavyWeaponRestriction.html" title="g_heavyWeaponRestriction" /><link rel="next" href="cvar.g_hitmodeAntilag.html" title="g_hitmodeAntilag" /></head><body><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">g_hitmode</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="cvar.g_heavyWeaponRestriction.html">Prev</a> </td><th width="60%" align="center">Chapter 13. CVAR Reference</th><td width="20%" align="right"> <a accesskey="n" href="cvar.g_hitmodeAntilag.html">Next</a></td></tr></table><hr /></div><div class="refentry"><a id="cvar.g_hitmode"></a><div class="titlepage"></div><div class="refnamediv"><h2>Name</h2><p>g_hitmode — set active hitmode</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p><code class="command">g_hitmode</code>  [<em class="replaceable"><code>mode</code></em>]</p></div><div class="table"><a id="cvar.g_hitmode.modes"></a><p class="title"><strong>Table 13.15. g_hitmode Modes</strong></p><div class="table-contents"><table class="table" summary="g_hitmode Modes" style="border-collapse: collapse;border-top: 1px solid ; border-bottom: 1px solid ; border-left: 1px solid ; border-right: 1px solid ; "><colgroup><col align="center" /><col align="center" /><col align="center" /><col align="left" /></colgroup><thead><tr><th style="border-right: 1px solid ; border-bottom: 1px solid ; " align="center">MODE</th><th style="border-right: 1px solid ; border-bottom: 1px solid ; " align="center">NAME</th><th style="border-right: 1px solid ; border-bottom: 1px solid ; " align="center">BOXES</th><th style="border-bottom: 1px solid ; " align="left">SUMMARY</th></tr></thead><tbody><tr><td style="border-right: 1px solid ; border-bottom: 1px solid ; " align="center">0</td><td style="border-right: 1px solid ; border-bottom: 1px solid ; " align="center">auto</td><td style="border-right: 1px solid ; border-bottom: 1px solid ; " align="center">n/a</td><td style="border-bottom: 1px solid ; " align="left">automatically selects recommended mode</td></tr><tr><td style="border-right: 1px solid ; border-bottom: 1px solid ; " align="center">1</td><td style="border-right: 1px solid ; border-bottom: 1px solid ; " align="center">entity</td><td style="border-right: 1px solid ; border-bottom: 1px solid ; " align="center">1</td><td style="border-bottom: 1px solid ; " align="left">body</td></tr><tr><td style="border-right: 1px solid ; border-bottom: 1px solid ; " align="center">2</td><td style="border-right: 1px solid ; border-bottom: 1px solid ; " align="center">etmain</td><td style="border-right: 1px solid ; border-bottom: 1px solid ; " align="center">3</td><td style="border-bottom: 1px solid ; " align="left">head, torso, feet</td></tr><tr><td style="border-right: 1px solid ; border-bottom: 1px solid ; " align="center">3</td><td style="border-right: 1px solid ; border-bottom: 1px solid ; " align="center">basic</td><td style="border-right: 1px solid ; border-bottom: 1px solid ; " align="center">3</td><td style="border-bottom: 1px solid ; " align="left">head, torso, feet</td></tr><tr><td style="border-right: 1px solid ; border-bottom: 1px solid ; " align="center">4</td><td style="border-right: 1px solid ; border-bottom: 1px solid ; " align="center">standard</td><td style="border-right: 1px solid ; border-bottom: 1px solid ; " align="center">3</td><td style="border-bottom: 1px solid ; " align="left">head, torso, feet</td></tr><tr><td style="border-right: 1px solid ; border-bottom: 1px solid ; " align="center">5</td><td style="border-right: 1px solid ; border-bottom: 1px solid ; " align="center">advanced</td><td style="border-right: 1px solid ; border-bottom: 1px solid ; " align="center">9</td><td style="border-bottom: 1px solid ; " align="left">head, larm, rarm, lhand, rhand, torso(2), lfoot and rfoot</td></tr><tr><td style="border-right: 1px solid ; " align="center">6</td><td style="border-right: 1px solid ; " align="center">oriented</td><td style="border-right: 1px solid ; " align="center">10</td><td style="" align="left">head, larm, rarm, lhand, rhand, torso, lleg, rleg, lfoot and rfoot</td></tr></tbody></table></div></div><br class="table-break" /></div><div class="refsection"><a id="id5189"></a><h2>Default</h2><div class="cmdsynopsis"><p><code class="command">g_hitmode</code>   <code class="literal">0</code> </p></div></div><div class="refsection"><a id="id5195"></a><h2>Description</h2><p>
+    <span class="command"><strong>g_hitmode</strong></span>
+    sets the active hitmode which controls how bullet-hits are calculated and scored against player models.
+</p><div class="variablelist"><dl class="variablelist"><dt><span class="term">entity</span></dt><dd><p>
+        Mimics player's word-collision with only a large body box.
+        This is only useful for reference purposes, or servers uninterested
+        in accuracy.
+    </p><p>
+        <img src="../figures/hitmode-1.png" width="270" />
+    </p></dd><dt><span class="term">etmain</span></dt><dd><p>
+        Baseline (stock) ET behavior composed of { head, torso, feet } boxes.
+        Priority-box scoring in order of { head, feet, torso }.
+        That is to say if a bullet can hit a player's <span class="emphasis"><em>head</em></span>,
+        regardless of whether it travels through another box on the same player such as
+        <span class="emphasis"><em>torso</em></span>, the headshot will be scored.
+        For example, shooting a player on a ladder from below, resulst in more headshots than
+        you might expect. This behavior is to maintain backwards-compatibility.
+    </p><p>
+        <img src="../figures/hitmode-2.png" width="270" />
+    </p></dd><dt><span class="term">basic</span></dt><dd><p>
+        Similar but improved over <span class="emphasis"><em>etmain</em></span> with { crouch, prone, playdead } adjustments
+        for added realism.
+        Uses priority-box scoring in order of { head, feet, torso }.
+        This mode is somewhat similar to that of older ETPub versions.
+    </p><p>
+        <img src="../figures/hitmode-3.png" width="270" />
+    </p></dd><dt><span class="term">standard</span></dt><dd><p>
+        Similar but improved over <span class="emphasis"><em>basic</em></span> with animation-accurate head-box.
+        Uses priority-box scoring in order of { head, feet, torso }.
+        This mode matches that of ozbuild220 prior to 2.1.0 version.
+    </p><p>
+        <img src="../figures/hitmode-4.png" width="270" />
+    </p></dd><dt><span class="term">advanced</span></dt><dd><p>
+        Advanced (realistic), tight behavior with head, left-arm, right-arm, left-hand, right-hand,
+        torso(2), left-foot and right-foot boxes all tracking animation.
+        Uses closest-box scoring, resulting in more difficult headshots when impeded by other boxes.
+    </p><p>
+        <img src="../figures/hitmode-5.png" width="270" />
+    </p></dd><dt><span class="term">oriented</span></dt><dd><p>
+        Oriented, tight behavior with head, left-arm, right-arm, left-hand, right-hand,
+        torso, left-leg, right-leg, left-foot and right-foot boxes all tracking animation.
+        Uses closest-box scoring, resulting in more difficult headshots when impeded by other boxes.
+        This is the tightest and most discriminating model to date.
+        It is unknown at this time how much CPU this mode will consume on busy servers.
+    </p><p>
+        <img src="../figures/hitmode-6.png" width="270" />
+    </p></dd></dl></div></div><div class="refsection"><a id="id5246"></a><h2>See Also</h2><p>
+    <a class="xref" href="cvar.g_hitmodeAntilag.html" title="g_hitmodeAntilag"><span class="refentrytitle">g_hitmodeAntilag</span>(cvar)</a>,
+    <a class="xref" href="cvar.g_hitmodeAntilagLerp.html" title="g_hitmodeAntilagLerp"><span class="refentrytitle">g_hitmodeAntilagLerp</span>(cvar)</a>,
+    <a class="xref" href="cvar.g_hitmodeDebug.html" title="g_hitmodeDebug"><span class="refentrytitle">g_hitmodeDebug</span>(cvar)</a>,
+    <a class="xref" href="cvar.g_hitmodeFat.html" title="g_hitmodeFat"><span class="refentrytitle">g_hitmodeFat</span>(cvar)</a>,
+    <a class="xref" href="cvar.g_hitmodeGhosting.html" title="g_hitmodeGhosting"><span class="refentrytitle">g_hitmodeGhosting</span>(cvar)</a>,
+    <a class="xref" href="cvar.g_hitmodeReference.html" title="g_hitmodeReference"><span class="refentrytitle">g_hitmodeReference</span>(cvar)</a>,
+    <a class="xref" href="cvar.g_hitmodeZone.html" title="g_hitmodeZone"><span class="refentrytitle">g_hitmodeZone</span>(cvar)</a>,
+    <a class="xref" href="hitmode.html" title="Chapter 10. Hitmode System">Chapter 10, <em>Hitmode System</em></a>
+</p></div></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="cvar.g_heavyWeaponRestriction.html">Prev</a> </td><td width="20%" align="center"><a accesskey="u" href="ref.cvar.html">Up</a></td><td width="40%" align="right"> <a accesskey="n" href="cvar.g_hitmodeAntilag.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">g_heavyWeaponRestriction </td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top"> g_hitmodeAntilag</td></tr></table></div></body></html>

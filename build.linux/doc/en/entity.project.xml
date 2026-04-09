@@ -1,0 +1,11 @@
+<!-- Auto-generated from project/info.db -->
+<!ENTITY project:buildDate "2026-04-09">
+<!ENTITY project:buildStability "release">
+<!ENTITY project:name "ozbuild220">
+<!ENTITY project:packageBase "ozbuild220-2.2.0">
+<!ENTITY project:pk3 "ozbuild220-2.2.0.pk3">
+<!ENTITY project:repoLCRev "25399bd5">
+<!ENTITY project:repoUUID "25399bd572a8b72afddf15f98f6bba42062f3ac2">
+<!ENTITY project:title "ozbuild220 2.2.0">
+<!ENTITY project:version "2.2.0">
+<!ENTITY project:website "https://www.overzealousgamers.com">

@@ -37,6 +37,7 @@
 <!ENTITY hitmode   SYSTEM "hitmode.xml">
 <!ENTITY mapscript SYSTEM "mapscript.xml">
 <!ENTITY omni      SYSTEM "omni.xml">
+<!ENTITY reference.complete SYSTEM "reference.complete.xml">
 
 <!ENTITY changelog    SYSTEM "changelog.xml">
 <!ENTITY changelog210 SYSTEM "changelog210.xml">
@@ -110,6 +111,8 @@
             <title>CVAR Reference</title>
             &ref.cvar.all;
         </chapter>
+
+        &reference.complete;
     </part>
 
     &changelog;

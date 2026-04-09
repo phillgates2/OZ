@@ -1,0 +1,729 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>Appendix A. Changelog</title><link rel="stylesheet" type="text/css" href="../styles/main.css" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="home" href="index.html" title="ozbuild220 2.2.0" /><link rel="up" href="index.html" title="ozbuild220 2.2.0" /><link rel="prev" href="ref.complete.html" title="Chapter 14. Complete Cvar and Command Registry" /><link rel="next" href="credits.html" title="Appendix B. Thanks and Credits" /></head><body><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">Appendix A. Changelog</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="ref.complete.html">Prev</a> </td><th width="60%" align="center"> </th><td width="20%" align="right"> <a accesskey="n" href="credits.html">Next</a></td></tr></table><hr /></div><div class="appendix"><div class="titlepage"><div><div><h1 class="title"><a id="changelog"></a>Appendix A. Changelog</h1></div></div></div><div class="toc"><p><strong>Table of Contents</strong></p><dl class="toc"><dt><span class="section"><a href="changelog.html#changelog.220">2.2.0</a></span></dt><dt><span class="section"><a href="changelog.html#changelog.2110">beta 2.1.10</a></span></dt><dt><span class="section"><a href="changelog.html#changelog.219">beta 2.1.9</a></span></dt><dt><span class="section"><a href="changelog.html#changelog.218">beta 2.1.8</a></span></dt><dt><span class="section"><a href="changelog.html#changelog.217">beta 2.1.7</a></span></dt><dt><span class="section"><a href="changelog.html#changelog.216">beta 2.1.6</a></span></dt><dt><span class="section"><a href="changelog.html#changelog.215">beta 2.1.5</a></span></dt><dt><span class="section"><a href="changelog.html#changelog.214">beta 2.1.4</a></span></dt><dt><span class="section"><a href="changelog.html#changelog.213">beta 2.1.3</a></span></dt><dt><span class="section"><a href="changelog.html#changelog.212">beta 2.1.2</a></span></dt><dt><span class="section"><a href="changelog.html#changelog.211">beta 2.1.1</a></span></dt><dt><span class="section"><a href="changelog.html#changelog.210">beta 2.1.0</a></span></dt></dl></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a id="changelog.220"></a>2.2.0</h2></div></div></div><div class="orderedlist"><ol class="orderedlist compact" type="1"><li class="listitem">
+    <span class="touch">Fixed:</span>
+    covert ops can no longer start with a Thompson or MP40.
+</li><li class="listitem">
+    <span class="add">Fixed:</span>
+    problems with display caused by widescreen support on 5:4 displays.  Those resolutions will now maintain the standard 4:3 aspect ratio.
+</li><li class="listitem">
+    <span class="add">Added:</span>
+    extended ASCII character exploit prevention.
+</li></ol></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a id="changelog.2110"></a>beta 2.1.10</h2></div></div></div><div class="orderedlist"><ol class="orderedlist compact" type="1"><li class="listitem">
+    <span class="touch">Fixed:</span>
+    bug allowing muted players to still use the say_teamnl command.
+</li></ol></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a id="changelog.219"></a>beta 2.1.9</h2></div></div></div><div class="orderedlist"><ol class="orderedlist compact" type="1"><li class="listitem">
+    <span class="add">Added:</span>
+    IP address validation checks.
+</li><li class="listitem">
+    <span class="add">Added:</span>
+    q3fill exploit check.
+</li><li class="listitem">
+    <span class="touch">Changed:</span>
+    the amount of anonymous users in the user db to double its old value.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    several center aligned screen elements to properly support wide screen displays.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    <span class="subject">mortar recticle</span> drawing to support wide screen displays.
+</li></ol></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a id="changelog.218"></a>beta 2.1.8</h2></div></div></div><div class="orderedlist"><ol class="orderedlist compact" type="1"><li class="listitem">
+    <span class="touch">Fixed:</span>
+    crash bug found with the initial 2.1.8 pre-release.
+</li><li class="listitem">
+    <span class="touch">Added:</span>
+    1 second delay to team switching to avoid a potential exploit.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    panzerfaust damage.  Players that are hit directly with a panzerfaust missile will always gib.  Splash damage is unchanged.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    several potential userinfo exploits.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    callvote exploit bug.
+</li><li class="listitem">
+    <span class="add">Added:</span>
+    Athlon64, K10, and Core2 server specialty builds.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    artillery and airstrike bug that caused screen shaking in the incorrect location.
+</li><li class="listitem">
+    <span class="add">Added:</span>
+    Omnibot 0.81 support.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    shotgun spread bug.  This was only a visual shot tracer bug and does not affect gameplay.
+</li><li class="listitem">
+    <span class="add">Added:</span>
+    widescreen display support.  It is quite possible that I missed a few things, so please post on the ozbuild220 forums if something looks out of place.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    extra long wait on k43 reload (this should get rid of all long rifle reload problems).
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    private message bug that resulted in unintended recipients receiving the message.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    extra long wait on kar98 reload.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    the !war commands now splat all players.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    <span class="subject">segmentation-fault</span> introduced in nightly 2007-09-22.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    <span class="subject">!splat</span> overflow when no arguments given.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    <span class="subject">censor.db</span> file-handle leak.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    <span class="subject">!banuser</span> will now also drop the user
+    (disconnect) if they happen to be connected.
+</li><li class="listitem">
+    <span class="touch">Changed</span>
+    various <span class="subject">colors</span> for PM output and !commands to standout more.
+    Those commands which only output to client console are left unchanged.
+</li><li class="listitem">
+    <span class="touch">Enhanced</span>
+    <span class="subject">!dbload</span> to also load map.db and censor.db (if enabled).
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    <a class="xref" href="cvar.g_skills.html" title="g_skills"><span class="refentrytitle">g_skills</span>(cvar)</a>
+    now correctly enforces <span class="subject">adrenaline carry-over</span> flag.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    <a class="xref" href="cvar.g_medics.html" title="g_medics"><span class="refentrytitle">g_medics</span>(cvar)</a>
+    now permits only Medic class to <span class="subject">share-adrenaline</span>. 
+</li></ol></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a id="changelog.217"></a>beta 2.1.7</h2></div></div></div><div class="orderedlist"><ol class="orderedlist compact" type="1"><li class="listitem">
+    <span class="touch">Enhanced</span>
+    <span class="subject">lagometer</span> to show rate of server snapshots received per second,
+    sampled over the last 5 seconds.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    visual indication when a class is disabled in the limbo menu.  The class will be mostly transparent.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    broken medic regeneration introduced in 2.1.6.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    <span class="subject">rank icons</span> to fireteam window.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    <span class="subject">shove</span> bug that would allow dead and playdead players to shove.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    <span class="subject">killer</span> view lock for 5 seconds after death.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    <a class="xref" href="cvar.g_medicSelfHealDelay.html" title="g_medicSelfHealDelay"><span class="refentrytitle">g_medicSelfHealDelay</span>(cvar)</a> for more control over Medic self-healing.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    various g_hitmodeDebug and g_bulletmodeDebug hexadecimal/positional
+    <span class="subject">client formatting</span>.
+</li><li class="listitem">
+    <span class="security">Security Fix:</span>
+    authorization flag '9' not enforced correctly.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    Haste's fixed physics code.  This removes frame-dependent rounding errors that cause certain
+	fps settings to move slightly farther.  This feature attempts to give this advantage
+	to everyone regardless of their frames settings.  New cvars are
+	<a class="xref" href="cvar.g_fixedPhysics.html" title="g_fixedPhysics"><span class="refentrytitle">g_fixedPhysics</span>(cvar)</a> and <a class="xref" href="cvar.g_fixedPhysicsFPS.html" title="g_fixedPhysicsFPS"><span class="refentrytitle">g_fixedPhysicsFPS</span>(cvar)</a>.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    leaning bug that would allow a player to cancel an in-progress panzerfaust shot.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    overbounce bug.  Fix found from a mod by Icculus.
+</li><li class="listitem">
+    <span class="security">Security Fix:</span>
+    ban enforcement glitch manifesting as failed www download.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    command <span class="subject">!seen</span> not reporting correct results.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    optional reason for <span class="subject">!mute</span> and details are displayed using !finger command.
+</li><li class="listitem">
+    <span class="touch">Enhanced</span>
+    <a class="xref" href="cvar.g_adminLog.html" title="g_adminLog"><span class="refentrytitle">g_adminLog</span>(cvar)</a> to be more efficient and log format is now
+    +/- [TIMESTAMP] [SLOT#] [GUID/player] COMMAND...
+</li><li class="listitem">
+    <span class="touch">Enhanced</span>
+    !commands to support partial command-name qualification if command-name is sufficient to be unique.
+</li><li class="listitem">
+    <span class="touch">Changed</span>
+    all !commands to use consistent colors and output styles.
+</li><li class="listitem">
+    <span class="add">Added</span> name-filter multi-matching to
+    <span class="subject">!lol, !pip, !pop, !shake, !slap, !smite</span> commands.
+</li><li class="listitem">
+    <span class="touch">Enhanced</span>
+    !listplayers to show spectators across 2-columns when possible.
+</li><li class="listitem">
+    <span class="touch">Enhanced</span>
+    kick/ban and ban-enforcement popup-messages given to clients.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    optional distance argument to
+    <span class="subject">!fling, !flinga, !launch, !launcha, !throw, !throwa</span> commands.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    new command <span class="subject">!lsusers</span> to search user database.
+</li><li class="listitem">
+    <span class="touch">Enhanced</span>
+    command <span class="subject">!setlevel</span>
+    to suppoort setting by level name (or best match).
+</li><li class="listitem">
+    <span class="touch">Updated</span>
+    command <span class="subject">!ban</span>
+    to support online/offline banning with -player or -user argument.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    poison-gas should not give damage under water.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    g_bannerTime defaults to a 5 second minimum instead of becoming disabled.
+</li><li class="listitem">
+    <span class="significant">Database Change:</span> as per new ACL system,
+    <span class="subject">level.db</span> 'flags' migrates to 'acl'.
+    When run for the first time against an older db, the values will automatically be
+    converted to the new ACL format. Downward-conversion is not supported.
+</li><li class="listitem">
+    <span class="significant">Database Change:</span> as per new ACL system,
+    <span class="subject">user.db</span> 'authflags' migrates to 'acl'.
+    When run for the first time against an older db, the values will automatically be
+    converted to the new ACL format. Downward-conversion is not supported.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    <span class="subject">!userdelete, !useredit, !userinfo, !userlist</span>
+    for online manipulation of <span class="subject">user.db</span> records.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    chapter documenting the new <span class="subject">Admin System</span> to docs.
+</li><li class="listitem">
+    <span class="significant">Renamed</span> cvars as follows:
+    <div class="orderedlist"><ol class="orderedlist compact" type="a"><li class="listitem"><span class="subject">g_shrubbot</span> --&gt; <a class="xref" href="cvar.g_admin.html" title="g_admin"><span class="refentrytitle">g_admin</span>(cvar)</a></li><li class="listitem"><span class="subject">g_logAdmin</span> --&gt; <a class="xref" href="cvar.g_adminLog.html" title="g_adminLog"><span class="refentrytitle">g_adminLog</span>(cvar)</a></li><li class="listitem"><span class="subject">g_dropMsg</span> --&gt; <a class="xref" href="cvar.g_protestMessage.html" title="g_protestMessage"><span class="refentrytitle">g_protestMessage</span>(cvar)</a></li></ol></div>
+</li><li class="listitem">
+    <span class="significant">Renamed</span> admin commands as follows:
+    <div class="orderedlist"><ol class="orderedlist compact" type="a"><li class="listitem"><span class="subject">!showbans</span> --&gt; <span class="subject">!lbanlist</span></li><li class="listitem"><span class="subject">!listlevels</span> --&gt; <span class="subject">!levlist</span></li><li class="listitem"><span class="subject">!readconfig</span> --&gt; <span class="subject">!dbload</span></li></ol></div>
+</li><li class="listitem">
+    <span class="add">Added</span> new admin system commands
+    <span class="subject">!levadd, !levdelete, !levedit, !levinfo</span>
+    for online manipulation of <span class="subject">level.db</span> records.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    new command <span class="subject">!page</span> to display pages from previous !commands
+    with very long output.
+</li><li class="listitem">
+    <span class="significant">Dropped</span> redundant cvar
+    <span class="subject">g_doWarmup</span>,
+    use <a class="xref" href="cvar.g_warmup.html" title="g_warmup"><span class="refentrytitle">g_warmup</span>(cvar)</a> instead.
+</li><li class="listitem">
+    <span class="significant">Altered</span> cvar
+    <span class="subject">sv_tempBanMessage</span> to read-only as it is now
+    re-computed as a result of changes to <a class="xref" href="cvar.g_kickTime.html" title="g_kickTime"><span class="refentrytitle">g_kickTime</span>(cvar)</a>.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    countdown tick sound to <span class="subject">gamestate</span> display on client.
+    Only in effect when announcer is enabled.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    gametype/gamestate enum display to <span class="subject">!status</span> command.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    command <span class="subject">!dbsave</span>.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    <span class="subject">!putteam</span> would fail when teams were at maximum capacity per their settings.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    antiwarp for <span class="subject">limbo'd</span> players.
+    Bug manifested when antiwarp is enabled for limbo'd players.
+    This should fix the infamous <span class="subject">missing scoreboard</span>
+    issue players have experienced since antiwarp was introduced (thanks to zinx and density for passing on).
+</li><li class="listitem">
+    <span class="add">Added:</span>
+    support for ETPro's <span class="subject">delete</span>
+    mapscript command. (thank you |Rain|).
+</li><li class="listitem">
+    <span class="significant">Fixed:</span>
+    Omni-bot bug that would crash the server if an objective didn't have a name.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    <span class="subject">!chicken</span> admin command.  This will taunt
+	the specified player.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    <span class="subject">g_proneDelay</span> from ETPro.  When enabled,
+	players will have a slight temporary penalty in accuracy and will have to
+	wait longer to get back up.
+</li><li class="listitem">
+    <span class="significant">Added</span>
+    incendiary weapon <span class="subject">Molotov Cocktail</span> under the same
+    weapon-bank as grenade (weapon-bank 4).
+    Requires g_weapon flag 4096 to be enabled.
+    Requires level 2 light-weapons skill or higher.
+    Requires player to be one of { engineer, field-ops, soldier }.
+    Hint: try throwing at/through breakables such as windows or fences.
+    We're still touching it up cosmetically but most of the visual/audio rendering is in place.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    <a class="xref" href="cvar.g_weapons.html" title="g_weapons"><span class="refentrytitle">g_weapons</span>(cvar)</a> flag for <span class="subject">no-adrenaline</span> 
+    should now work reliably.
+</li><li class="listitem">
+    <span class="touch">Enhanced</span>
+    <span class="subject">thrown-knife</span> to rotate end-over-end,
+    and added small trail for better visual tracking.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    Omni-bot to no longer user relative omni-bot/ directory in search path and
+    elevated fs_homepath and fs_basepath to be first in search list, respectively.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    simplistic <span class="subject">notes</span> for user records.
+    The arguments { -nadd, -ndelete, -nedit, -ninsert } are used to respectively
+    { add, delete, edit, insert }.
+    The maximum number of notes allowed is 9 and notes can be viewed using
+    either !finger or !userinfo commands.
+</li></ol></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a id="changelog.216"></a>beta 2.1.6</h2></div></div></div><div class="orderedlist"><ol class="orderedlist compact" type="1"><li class="listitem">
+    <span class="touch">Changed</span>
+    the <span class="subject">team_max weapons cvars</span>.  They now accept a percentage as well as a hard number limit.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    <span class="subject">team_max class cvars</span>.  They accept a percentage or a hard number limit.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    <span class="subject">Fight!</span> and <span class="subject">Prepare to Fight!</span> sounds.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    a separate <span class="subject">Goomba</span> sound so that sound can be replaced in a soundpack
+	without also changing a regular map sound.  The current sound is the same as what's been used.  The sound
+	is located at <span class="subject">sound/ozbuild220/goomba.wav</span>.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    <span class="subject">goat sound</span> for knife kills.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    a couple enhancements for <span class="subject">antiwarp</span>.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    flag 32 to <a class="xref" href="cvar.g_medics.html" title="g_medics"><span class="refentrytitle">g_medics</span>(cvar)</a> - do not allow medics to regenerate health until they
+	have not taken damage for 5 seconds.
+</li><li class="listitem">
+    <span class="touch">Replaced</span>
+    flag 8 of <a class="xref" href="cvar.g_medics.html" title="g_medics"><span class="refentrytitle">g_medics</span>(cvar)</a> - it now completely disables medic regeneration.
+</li><li class="listitem">
+    <span class="touch">Changed</span>
+    XP awarded for poison and goomba damage/kills.  Poison used to give medic XP, while goomba
+	did not result in XP.  Both now give XP to the Battle Sense skill.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    <span class="subject">breath bar</span> for players when they are underwater.  It draws
+	instead of the stamina bar when underwater.  When the meter is out, and damage begins to occur,
+	the bar will flash red indicating that the player needs to surface immediately.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    <span class="subject">24-hour format</span> to the local time.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    <span class="subject">shove sound</span>.  It uses the grenade throw sound by default,
+	but can be changed through a soundpack.  The sound is located at sound/ozbuild220/push.wav.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    <span class="subject">goomba</span> to the weapons stats screen.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    <span class="subject">speedometer</span>.  It can be turned on in the display menu.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    <span class="subject">auto rate</span> adjustment.  The client's rate will adjust to help
+	ease heavy network load up to the server's max rate.  There is also an option to simply use
+	the server's maximum rate.
+</li><li class="listitem">
+    <span class="touch">Patched</span>
+    interface for <span class="subject">Omni-bot 0.66</span>.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    cannot hear own <span class="subject">admin greeting</span>.
+    The greeting will now be delayed until the client is fully connected.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    cannot select a new client to spectate while the player you were
+	spectating died with flag <code class="literal">4</code> of <a class="xref" href="cvar.g_spectator.html" title="g_spectator"><span class="refentrytitle">g_spectator</span>(cvar)</a> enabled.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    can occassionally spectate the other team while in limbo.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    <span class="subject">class icons</span> to fireteam window.  They replace the
+	single letter class abbreviations.  This should make it somewhat easier to identify
+	what class your fireteam members are playing as.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    an exploit that would allow solders with less than level 4 heavy weapons to spawn with
+	an SMG or M97.
+</li><li class="listitem">
+    <span class="touch">Optimized</span>
+    a few server to client commands that typically eat a lot of bandwidth on busy servers.
+</li></ol></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a id="changelog.215"></a>beta 2.1.5</h2></div></div></div><div class="orderedlist"><ol class="orderedlist compact" type="1"><li class="listitem">
+    <span class="touch">Fixed:</span>
+    missing counters from <span class="subject">!readconfig</span> which shows number of records loaded.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    support for <span class="subject">antiwarp</span> feature from ETPro.
+    See <a class="xref" href="cvar.g_antiwarp.html" title="g_antiwarp"><span class="refentrytitle">g_antiwarp</span>(cvar)</a>.
+</li><li class="listitem">
+    <span class="touch">Merged</span>
+    new interface for <span class="subject">Omni-bot 0.65</span>.
+</li><li class="listitem">
+	<span class="add">Added</span>
+	flag 2 to <a class="xref" href="cvar.g_xpSave.html" title="g_xpSave"><span class="refentrytitle">g_xpSave</span>(cvar)</a> - resets all XP at the beginning of a new campaign.
+</li><li class="listitem">
+	<span class="touch">Fixed:</span>
+	XP save for stopwatch mode.  The game will no longer save any XP regardless of settings
+	in stopwatch mode.
+</li></ol></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a id="changelog.214"></a>beta 2.1.4</h2></div></div></div><div class="orderedlist"><ol class="orderedlist compact" type="1"><li class="listitem">
+    <span class="touch">Fixed:</span>
+    Linux signal management to work properly when CVAR <span class="subject">ttycon=1</span>.
+    This bug comes about when server operators (namely gaming-server providers) use non-canonical (character)
+    terminal mode with ET on Linux. A GSP has tested our fix with their screen/loop scripts
+    and indicate our fix looks good.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    regression in <span class="subject">Omni-bot library loading</span>
+    introduced in ozbuild220 2.1.3 where the loader consistently fails for Windows platform.
+    Loading logic has been rewritten for both Linux and Windows with added log verbosity
+    for the library search path.
+</li></ol></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a id="changelog.213"></a>beta 2.1.3</h2></div></div></div><div class="orderedlist"><ol class="orderedlist compact" type="1"><li class="listitem">
+    <span class="add">Added</span>
+    server frame rate to <span class="subject">!status</span>.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    wasted <span class="subject">bandwidth</span> when bullet-debugging is disabled.
+</li><li class="listitem">
+    <span class="touch">Optimized</span>
+    general <span class="subject">bandwidth</span> usage to be similar to pre-2.1.0 days.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    friendly-fire <span class="subject">poison syringes</span> have no effect.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    <span class="subject">poison syringes</span> have no effect when share-adrenaline is disabled.
+</li><li class="listitem">
+    <span class="touch">Antilagged</span>
+    <span class="subject">poison syringes</span>.
+</li><li class="listitem">
+    <span class="touch">Changed</span>
+    Linux signal management.
+    <span class="subject">SIGHUP</span> now behaves identical to
+    <span class="subject">SIGTERM</span> in that it will cause safe server shutdown.
+    This is done to promote maximum compatibility with screen-style server management scripts.
+    <span class="subject">SIGUSR1</span>
+    is now caught and queued to cause same behavior as !readconfig command.
+</li><li class="listitem">
+    <span class="touch">Changed</span>
+    serverctl script command <span class="subject">readconfig</span>
+    to <span class="subject">reload</span>.
+</li></ol></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a id="changelog.212"></a>beta 2.1.2</h2></div></div></div><div class="orderedlist"><ol class="orderedlist compact" type="1"><li class="listitem">
+    <span class="touch">Fixed:</span>
+    mortar <span class="subject">reticle shader</span> bug.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    <span class="subject">convert_shrub</span> dependency on unpopular module
+    and loss of MAC information during conversion.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    Linux shutdown signal management.
+    <span class="subject">SIGTERM</span>
+    is caught and queued to cause safe server shutdown via { killserver, quit } command sequence.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    Linux readconfig signal management.
+    <span class="subject">SIGHUP</span>
+    is caught and queued to cause same behavior as !readconfig command.
+</li><li class="listitem">
+    <span class="touch">Overhauled</span>
+    critical-code sections to block Linux <span class="subject">signals</span>.
+</li><li class="listitem">
+    <span class="touch">Enhanced</span>
+    <span class="subject">serverctl</span> to offer 'readconfig' argument.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    unavailable <span class="subject">poison-syringes</span> when g_friendlyFire=1.
+</li><li class="listitem">
+    <span class="rm">Removed</span>
+    legacy cvar <span class="subject">g_motd</span> as it does nothing.
+</li><li class="listitem">
+    <span class="rm">Removed</span>
+    legacy voting for cvar <span class="subject">g_antilag</span> as it is now a read-only
+    and used solely for serverinfo purposes.
+</li><li class="listitem">
+    <span class="touch">Enhanced</span>
+    all <span class="subject">hitmodes</span> to perform better during close-proximity combat.
+</li><li class="listitem">
+    <span class="touch">Enhanced</span>
+    <span class="subject">g_hitmode=5</span> from 7 -&gt; 9  box model.
+    Generally, slightly easier to hit when target is facing head-on, slightly harder to hit when target
+    is sideways.
+</li><li class="listitem">
+    <span class="touch">Enhanced</span>
+    correctness of <span class="subject">fair-rifles</span> parity for all relevant weapons characteristics.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    <span class="subject">g_hitmode=6</span> which introduces
+    <span class="bold"><strong>oriented</strong></span> boxes. Generally, this is as tight (and realistic)
+    as we can get without going to a full-blown animated mesh hitmodel.
+    It is unknown at this time how much CPU this mode will consume on busy servers.
+</li><li class="listitem">
+    <span class="touch">Renamed</span>
+    new-style <span class="subject">listplayers</span> -&gt; <span class="subject">lsplayers</span>.
+</li><li class="listitem">
+    <span class="add">Restored</span>
+    old-style <span class="subject">listplayers</span> from 2.0.X days.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    player <span class="subject">name-change</span> counting (reset after each connection).
+    Value is shown in last-column output for lsplayers.
+</li><li class="listitem">
+    <span class="touch">Enhanced</span>
+    <span class="subject">!status</span> to display config-string information.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    client 2D-desktop <span class="subject">XP</span> display
+    to show more positive values -535..65000 instead of -32768..32767 .
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    client-crash when closing <span class="subject">fireteam menu</span>.
+    This crash usually happens when you hit ENTER to popup fireteam menu,
+    and then subsequently hit ENTER again to close it. Bug is known to exist on 2.1.0 and 2.1.1 .
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    missing icons on the <span class="subject">command map</span>.  There was an issue with Windows
+    NVidia drivers when texture bits were set to 16 that caused the icons to not appear on the expanded
+    command map.
+</li><li class="listitem">
+    <span class="touch">Enhanced</span>
+    client console command <span class="subject">ozbuild220info</span> to show more information.
+</li><li class="listitem">
+    <span class="touch">Merged</span>
+    new interface for <span class="subject">Omni-bot 0.61</span>.
+</li><li class="listitem">
+    <span class="touch">Added</span>
+    support for <span class="subject">map locations</span>.  ozbuild220 is bundled with the map
+    locations for the standard 6 maps.  The menus have been updated accordingly.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    an issue where <span class="subject">player names</span> would not appear for poisoned players.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    the bug where the new <span class="subject">landmines</span> would cause other mines
+    (even planted ones) to shift around and make very audible noise when thrown on the ground.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    missing M97 <span class="subject">text-shortcut</span> where it would show up as "unknown".
+</li><li class="listitem">
+    <span class="security">Security Fix:</span>
+    client-side command can be abused to cause server crashes.
+</li></ol></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a id="changelog.211"></a>beta 2.1.1</h2></div></div></div><div class="orderedlist"><ol class="orderedlist compact" type="1"><li class="listitem">
+    <span class="touch">Added</span>
+    OSX universal binary support for
+    <span class="subject">i386</span>
+    and
+    <span class="subject">PPC</span>
+    architectures.
+</li></ol></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a id="changelog.210"></a>beta 2.1.0</h2></div></div></div><div class="orderedlist"><ol class="orderedlist compact" type="1"><li class="listitem">
+    <span class="add">Added</span>
+    Added: <a class="link" href="cvar.g_misc.html" title="g_misc">g_misc</a> 64 bitflag for more realistic aim-spread which factors environment
+    (ground, water, air) and player-state (crouch/prone) for stability.
+</li><li class="listitem">
+    <span class="add">Greater</span>
+    overall server efficiency w/ 10% CPU workload reduction (as seen on a server with 40+ players)
+    even with our most accurate hitmodel=4 enabled. 
+</li><li class="listitem">
+    <span class="touch">Overhauled</span>
+    server-side ban logging.
+</li><li class="listitem">
+    <span class="touch">Overhauled</span>
+    !finger.
+</li><li class="listitem">
+    <span class="touch">Overhauled</span>
+    !baninfo.
+</li><li class="listitem">
+    <span class="touch">Overhauled</span>
+    !showbans.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    <a class="link" href="cmd.status.html" title="status">!status</a>.
+</li><li class="listitem">
+    <span class="touch">Optimized</span>
+    entity information to help reduce likelihood of truncated server commands on big servers.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    satchel and dynamite bug: corpses are now blown up.
+</li><li class="listitem">
+    <span class="touch">Adjusted</span>
+    M97 to not give extra damage for headshot.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    ozbuild220 2.0 shrubbot -&gt; ozbuild220 2.1 user/level database converter (perl).
+</li><li class="listitem">
+    <span class="add">Added</span>
+    automatic purging of oldest anonymous-users (level=0) when &gt; ~8000.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    weaponbank icons to remain sharp w/ r_picmip for m97, binocs, syringe, adren, mortar, mg42, satchel, radio, poison-gas, and all landmines.
+</li><li class="listitem">
+    <span class="add">Replaced</span>
+    !listlevels.
+</li><li class="listitem">
+    <span class="rm">Removed</span>
+    legacy debug hitboxes. New hitbox implementation has integrated visual/text debugging system.
+</li><li class="listitem">
+    <span class="rm">Removed</span>
+    legacy bullet-hit system.
+</li><li class="listitem">
+    <span class="rm">Removed</span>
+    legacy anti-lag system.
+</li><li class="listitem">
+    <span class="touch">Improved</span>
+    landmine game efficiency by an order of magnitude.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    mounted-MG42 anti-lag support.
+</li><li class="listitem">
+    <span class="add">New</span>
+    anti-lag implementation integrated with new hitboxes.
+</li><li class="listitem">
+    <span class="add">New</span>
+    hitbox implementation w/ 5 levels of <a class="link" href="cvar.g_hitmode.html" title="g_hitmode">g_hitmode</a> to choose from.
+</li><li class="listitem">
+    <span class="touch">Improved</span>
+    !listplayers to show more information about each player.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    poison-gas landmines to be reclaimed when player leaves team/disconnects.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    poison-gas landmines to also be included for "landmines reported in this area".
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    poison-gas landmines to trigger against tanks (movers).
+</li><li class="listitem">
+    <span class="touch">Improved</span>
+    playdead significantly. Many bugs are fixed, including a nasty bounding box issue,
+    added hitboxes to head and legs while playing dead, made the face static (doesn't animate anymore),
+    players can walk through a playdead player, and much more.
+</li><li class="listitem">
+    <span class="rm">Removed</span>
+    previous shrubbot system.
+</li><li class="listitem">
+    <span class="rm">Removed</span>
+    previous xp save system.
+</li><li class="listitem">
+    <span class="rm">Removed</span>
+    previous longest spree record.
+</li><li class="listitem">
+    <span class="rm">Removed</span>
+    previous censor implementation.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    user database. This replaces part of the old shrubbot system, and xp save.
+    Data is stored in text, and for every player that connects, basic information is recorded and saved,
+    including tracking information such as ip, guid, and mac. XP info is saved in text format but is
+    encrypted so that admins may not edit it.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    level database. This replaces the levels aspect of the old shrubbot system.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    map database. This currently replaces the longest spree system, and will be expanded on to keep
+    records of stats of maps.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    censor database. This replaces the old censor code, with unlimited words (there was a 50 word limit),
+    and it is significantly more effecient. Also, formatting of words will not be lost, whereas before
+    censored text would have color removed.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    greeting audio at both the level and admin level.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    a nasty sticky movement bug.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    throwing knife while using binocs bug.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    throwing knife charging while playdead bug.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    several spawn weapons bugs, including soldier spawning with a single pistol bug.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    several class switching bugs.
+</li><li class="listitem">
+    <span class="touch">Improved</span>
+    weapons switching when switching classes. Ammo is now taken from the reserve ammo the player had.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    mines so that the owner of the mine is updated if the player who armed it is not the one who threw it.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    mute icon to the scoreboard for muted players.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    new stat for VSP chat parser workaround. Since the stats parser is closed source and cannot be changed,
+    the stat is ignored in the logs now.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    akimbo reload bug. You can now reload if only one shot was fired.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    color to disguised names.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    g_covertops flag 32 - do not cut off disguised covert ops disguise names when close to a player.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    med kit throwing animation (thanks Jaquboss!).
+</li><li class="listitem">
+    <span class="add">Added</span>
+    reverse scrolling through players when spectating. The button bound to +attack2 will do this.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    stuck poll after joining a game.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    chat icons (team graphic next to chat, for example).
+</li><li class="listitem">
+    <span class="add">Added</span>
+    userinfo server logging. This includes the GUID.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    flag 4 to <a class="link" href="cvar.g_engineers.html" title="g_engineers">g_engineers</a> for shared construction xp.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    compass. Icons will no longer extend outside of the compass (support for fixed ETPro shaders).
+</li><li class="listitem">
+    <span class="add">Added</span>
+    menu item for compass scale.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    new time format to appropriate CVARS. Time can be specified with D, H, M, and S modifiers,
+    with the default being S.
+</li><li class="listitem">
+    <span class="touch">Adjusted</span>
+    some on-screen HUD text elements. The fonts are smaller and should take up less space.
+</li><li class="listitem">
+    <span class="touch">Fixed:</span>
+    #43 - players could launch arty, then quickly switch teams and get kills against their old teammates.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    #42 - /kill counts as a death.
+</li><li class="listitem">
+    <span class="add">Added</span>
+    timed muting.
+</li></ol></div></div></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ref.complete.html">Prev</a> </td><td width="20%" align="center"> </td><td width="40%" align="right"> <a accesskey="n" href="credits.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">Chapter 14. Complete Cvar and Command Registry </td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top"> Appendix B. Thanks and Credits</td></tr></table></div></body></html>

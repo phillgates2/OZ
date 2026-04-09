@@ -1,0 +1,11 @@
+=== GENERATING: build.osx-release/make/project.mk
+=== GENERATING: build.osx-release/m4/project.m4
+=== GENERATING: build.osx-release/base/project.h
+=== CREATING: build.osx-release/ozbuild220-2.2.0/ozbuild220-2.2.0.pk3
+(cd ./build.osx-release/pak/ && zip -qr - *) > build.osx-release/ozbuild220-2.2.0/ozbuild220-2.2.0.pk3
+=== CREATING: build.osx-release/ozbuild220-2.2.0.tar.gz
+unzip -o -d ./build.osx-release/ozbuild220-2.2.0/ ./build.osx-release/game/qagame_mac
+Archive:  ./build.osx-release/game/qagame_mac
+  inflating: ./build.osx-release/ozbuild220-2.2.0/qagame_mac.bundle/Contents/Info.plist  
+  inflating: ./build.osx-release/ozbuild220-2.2.0/qagame_mac.bundle/Contents/MacOS/qagame_mac  
+tar czf build.osx-release/ozbuild220-2.2.0.tar.gz -C build.osx-release/ ozbuild220-2.2.0

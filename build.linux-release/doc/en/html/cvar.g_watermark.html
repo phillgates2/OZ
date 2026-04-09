@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>g_watermark</title><link rel="stylesheet" type="text/css" href="../styles/main.css" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="home" href="index.html" title="ozbuild220 2.2.0" /><link rel="up" href="ref.cvar.html" title="Chapter 13. CVAR Reference" /><link rel="prev" href="cvar.g_warmup.html" title="g_warmup" /><link rel="next" href="cvar.g_watermarkFadeAfter.html" title="g_watermarkFadeAfter" /></head><body><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">g_watermark</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="cvar.g_warmup.html">Prev</a> </td><th width="60%" align="center">Chapter 13. CVAR Reference</th><td width="20%" align="right"> <a accesskey="n" href="cvar.g_watermarkFadeAfter.html">Next</a></td></tr></table><hr /></div><div class="refentry"><a id="cvar.g_watermark"></a><div class="titlepage"></div><div class="refnamediv"><h2>Name</h2><p>g_watermark — set server watermark used for client display</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p><code class="command">g_watermark</code>  [ <em class="replaceable"><code>"image"</code></em>  |   <em class="replaceable"><code>"shader"</code></em> ]</p></div></div><div class="refsection"><a id="id8575"></a><h2>Default</h2><div class="cmdsynopsis"><p><code class="command">g_watermark</code>   <code class="literal">"ozbuild220"</code> </p></div></div><div class="refsection"><a id="id8581"></a><h2>Description</h2><p>
+    <span class="command"><strong>g_watermark</strong></span>
+    sets the sever watermark used for client display.
+    An empty value <code class="literal">""</code> will disable watermarking.
+</p><p>
+    Watermarks can be either an <em class="replaceable"><code>image</code></em> or a <em class="replaceable"><code>shader</code></em>.
+</p><p>
+    An <em class="replaceable"><code>image</code></em> is either in <code class="filename">.tga</code> or <code class="filename">.jpg</code> format.
+    A <code class="filename">.tga</code> file is useful when alpha-channels for transparency effects are desired,
+    (as long as you save them as 32-bit targa format).
+</p><p>
+    </p><div class="important" style="margin-left: 0.5in; margin-right: 0.5in;"><table border="0" summary="Important"><tr><td rowspan="2" align="center" valign="top" width="25"><img alt="[Important]" src="../images/important.png" /></td><th align="left">Important</th></tr><tr><td align="left" valign="top">
+        The image pixel dimensions must be a power-of-2.
+        Square images of { 32x32, 64x64 or 128x128 } pixels are good for watermarking.
+        Images such as { 30x30, 20x20, 128x100 } are all bad and will not be loaded by ET.
+    </td></tr></table></div><p>
+</p><p>
+    A <em class="replaceable"><code>shader</code></em> gives many more advanced options. An example shader:
+</p><a id="g_watermark.shader"></a><pre class="screen">// shader name
+watermark/bluecherry/bc
+{
+    nocompress
+    nomipmaps
+    nopicmip
+    {
+        // image filename
+        map watermark/bluecherry/bc.tga
+        blendFunc blend
+        rgbGen vertex
+        alphaGen vertex
+    }
+}
+</pre><p>
+    Of course, replace <code class="filename">bluecherry/bc.tga</code> with your actual file name.
+    When you set a watermark, the game will requires that it be placed in the <code class="filename">watermark/</code>
+    subdirectory. For example, <span class="command"><strong>g_watermark “clanfu.jpg”</strong></span> will attempt to load
+    <code class="filename">watermark/clanfu.jpg</code>. Make sure you remember this when you make your .pk3.
+</p><p>
+    For more information on using watermarks, check out Rain's
+    <a class="ulink" href="http://bani.anime.net/banimod/forums/viewtopic.php?t=2033" target="_top">post</a> on ETPro forums.
+</p></div><div class="refsection"><a id="id8606"></a><h2>See Also</h2><p>
+    <a class="xref" href="cvar.g_watermarkFadeAfter.html" title="g_watermarkFadeAfter"><span class="refentrytitle">g_watermarkFadeAfter</span>(cvar)</a>,
+    <a class="xref" href="cvar.g_watermarkFadeTime.html" title="g_watermarkFadeTime"><span class="refentrytitle">g_watermarkFadeTime</span>(cvar)</a>
+</p></div></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="cvar.g_warmup.html">Prev</a> </td><td width="20%" align="center"><a accesskey="u" href="ref.cvar.html">Up</a></td><td width="40%" align="right"> <a accesskey="n" href="cvar.g_watermarkFadeAfter.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">g_warmup </td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top"> g_watermarkFadeAfter</td></tr></table></div></body></html>
