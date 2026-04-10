@@ -114,8 +114,10 @@ LevelDB::load()
         level._level = 0;
         level.name = "default";
         level.namex = level.name;
+        level.privGranted.insert( cmd::builtins::adminTest._privilege );
         level.privGranted.insert( cmd::builtins::listPlayers._privilege );
         level.privGranted.insert( cmd::builtins::resetmyXp._privilege );
+        level.privGranted.insert( cmd::builtins::time._privilege );
 
         _mapLEVEL[ level._level ] = level;
     }

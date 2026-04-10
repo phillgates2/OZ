@@ -50,6 +50,7 @@ namespace priv {
             censorImmunity,
             commandChat,
             commandSilent,
+            multiview,
             reasonNone,
             specChat,
             voteAny,

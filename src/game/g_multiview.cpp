@@ -8,6 +8,16 @@
 qboolean G_smvCommands(gentity_t *ent, char *cmd)
 {
 #ifdef MV_SUPPORT
+	// Require explicit privilege for all multiview commands.
+	if(!cmd::entityHasPermission(ent, priv::base::multiview)) {
+		if(!Q_stricmp(cmd, "mvadd") || !Q_stricmp(cmd, "mvdel") ||
+		   !Q_stricmp(cmd, "mvallies") || !Q_stricmp(cmd, "mvaxis") ||
+		   !Q_stricmp(cmd, "mvall") || !Q_stricmp(cmd, "mvnone")) {
+			CP("print \"[lof]** [lon]You do not have permission to use multiview commands[lof]!\n\"");
+			return(qtrue);
+		}
+	}
+
 	if(!Q_stricmp(cmd, "mvadd")) G_smvAdd_cmd(ent);
 	else if(!Q_stricmp(cmd, "mvdel")) G_smvDel_cmd(ent);
 	else if(!Q_stricmp(cmd, "mvallies")) G_smvAddTeam_cmd(ent, TEAM_ALLIES);

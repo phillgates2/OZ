@@ -126,8 +126,17 @@ def generate_header(info, platform=None):
         lines.append(f'#define PROJECT_VERSION_MINOR {minor}')
         lines.append(f'#define PROJECT_VERSION_POINT {point}')
     
-    # Platform-specific defines
-    if platform:
+    # Platform-specific defines (use provided platform, otherwise infer host platform).
+    selected_platform = platform.lower() if platform else None
+    if not selected_platform:
+        if sys.platform.startswith('linux'):
+            selected_platform = 'linux'
+        elif sys.platform.startswith('win'):
+            selected_platform = 'windows'
+        elif sys.platform == 'darwin':
+            selected_platform = 'osx'
+
+    if selected_platform:
         # Map platform identifiers to C macro names
         platform_defines = {
             'linux': 'OZBUILD220_LINUX',
@@ -138,7 +147,7 @@ def generate_header(info, platform=None):
             'windows': 'OZBUILD220_WINDOWS',
         }
         
-        platform_macro = platform_defines.get(platform.lower())
+        platform_macro = platform_defines.get(selected_platform)
         if platform_macro:
             build_name = info.get('name', 'OZBUILD220').upper()
             # Define the platform-specific macro with the project name prefix
@@ -146,6 +155,45 @@ def generate_header(info, platform=None):
             macro_base = build_name.replace('-', '_').replace('.', '_')
             # Use the simplified macro name that matches the expected pattern
             lines.append(f'#define {platform_macro} 1')
+
+    # Legacy ozbuild220 metadata macros consumed by game/cgame/ui code.
+    name = info.get('name', 'ozbuild220')
+    namex = info.get('namex', name)
+    major = info.get('versionMajor', '0')
+    minor = info.get('versionMinor', '0')
+    point = info.get('versionPoint', '0')
+    version = f'{major}.{minor}.{point}'
+    package_base = f'{name}-{version}'
+    pk3 = f'{package_base}.pk3'
+    title = f'{name} {version}'
+    titlex = f'{namex} {version}'
+    website = info.get('website', '')
+    irc = info.get('irc', '')
+
+    build_release = info.get('release.buildRelease', info.get('buildRelease', 'false')).lower() == 'true'
+    build_stability = 'release' if build_release else 'development'
+    build_target = f'{selected_platform or "unknown"}-{"release" if build_release else "debug"}'
+    build_date = datetime.date.today().isoformat() if info.get('buildDate', 'disable').lower() == 'enable' else ''
+
+    repo_uuid = _git_value(['git', 'rev-parse', 'HEAD']) if info.get('repoUUID', 'disable').lower() == 'enable' else ''
+    repo_lc_rev = _git_value(['git', 'rev-parse', '--short', 'HEAD']) if info.get('repoLCRev', 'disable').lower() == 'enable' else ''
+    repo_lc_date = _git_value(['git', 'log', '-1', '--format=%cs']) if info.get('repoLCDate', 'disable').lower() == 'enable' else ''
+
+    lines.append(f'#define OZBUILD220_name "{_c_escape(name)}"')
+    lines.append(f'#define OZBUILD220_namex "{_c_escape(namex)}"')
+    lines.append(f'#define OZBUILD220_version "{_c_escape(version)}"')
+    lines.append(f'#define OZBUILD220_packageBase "{_c_escape(package_base)}"')
+    lines.append(f'#define OZBUILD220_pk3 "{_c_escape(pk3)}"')
+    lines.append(f'#define OZBUILD220_title "{_c_escape(title)}"')
+    lines.append(f'#define OZBUILD220_titlex "{_c_escape(titlex)}"')
+    lines.append(f'#define OZBUILD220_website "{_c_escape(website)}"')
+    lines.append(f'#define OZBUILD220_irc "{_c_escape(irc)}"')
+    lines.append(f'#define OZBUILD220_buildStability "{_c_escape(build_stability)}"')
+    lines.append(f'#define OZBUILD220_buildTarget "{_c_escape(build_target)}"')
+    lines.append(f'#define OZBUILD220_buildDate "{_c_escape(build_date)}"')
+    lines.append(f'#define OZBUILD220_repoUUID "{_c_escape(repo_uuid)}"')
+    lines.append(f'#define OZBUILD220_repoLCRev "{_c_escape(repo_lc_rev)}"')
+    lines.append(f'#define OZBUILD220_repoLCDate "{_c_escape(repo_lc_date)}"')
     
     return '\n'.join(lines) + '\n'
 
@@ -182,6 +230,11 @@ def _git_value(args):
         return out
     except Exception:
         return ""
+
+
+def _c_escape(value):
+    """Escape a Python string for use as a C string literal body."""
+    return str(value).replace('\\', '\\\\').replace('"', '\\"')
 
 def generate_xml_entities(info):
     """Generate DocBook XML entities expected by doc/book sources."""
